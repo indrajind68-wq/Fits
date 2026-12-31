@@ -86,12 +86,15 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
+import com.example.data.FitnessCatalogRepository
 import com.example.model.AthleteReview
 import com.example.model.Product
+import com.example.model.ProductImageSource
 import com.example.model.StoreCategory
 import com.example.model.StoreSortOption
 import com.example.ui.StoreUiState
 import com.example.ui.components.ProductCard
+import com.example.ui.components.ProductPhoto
 import com.example.ui.theme.FwwAccent
 import com.example.ui.theme.FwwAccentCoral
 import com.example.ui.theme.FwwBackground
@@ -442,6 +445,13 @@ fun ShopScreen(
                     }
                 }
             }
+        }
+
+        // Studio Lookbook Gallery (All 34 Real Photos)
+        item {
+            StudioLookbookSection(
+                onProductClick = onQuickView
+            )
         }
 
         // Athlete Reviews Section
@@ -822,6 +832,155 @@ private fun CategoryTileCard(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
+        }
+    }
+}
+
+@Composable
+private fun StudioLookbookSection(
+    onProductClick: (Product) -> Unit
+) {
+    var selectedFilter by remember { mutableStateOf("All") }
+    val allEntries = remember {
+        val seen = HashSet<String>()
+        buildList {
+            FitnessCatalogRepository.catalog.forEach { product ->
+                val filterKey = when (product.id) {
+                    109 -> "Women's Shorts"
+                    110 -> "Men's Shorts"
+                    102 -> "Leggings"
+                    else -> "Other"
+                }
+                val sources = if (product.colorOptions.isNotEmpty()) {
+                    product.colorOptions.flatMap { color ->
+                        color.gallery.filterIsInstance<ProductImageSource.Asset>().map { color.name to it }
+                    }
+                } else {
+                    product.gallery.filterIsInstance<ProductImageSource.Asset>().map { "" to it }
+                }
+                sources.forEach { (colorName, asset) ->
+                    if (seen.add(asset.assetPath)) {
+                        add(Triple(product, colorName, asset) to filterKey)
+                    }
+                }
+            }
+        }
+    }
+
+    val filtered = remember(selectedFilter, allEntries) {
+        if (selectedFilter == "All") allEntries
+        else allEntries.filter { it.second == selectedFilter }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 24.dp)
+            .background(FwwSurface)
+            .padding(vertical = 22.dp)
+    ) {
+        Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+            Text(
+                text = "FWW STUDIO GALLERY (${allEntries.size} PHOTOS)",
+                style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Black),
+                color = FwwText
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = "All colors, fit angles, feature callouts & size guides",
+                style = MaterialTheme.typography.bodyMedium,
+                color = FwwMuted
+            )
+        }
+
+        Spacer(Modifier.height(12.dp))
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            listOf("All", "Women's Shorts", "Men's Shorts", "Leggings").forEach { tab ->
+                val selected = tab == selectedFilter
+                FilterChip(
+                    selected = selected,
+                    onClick = { selectedFilter = tab },
+                    label = { Text(tab, style = MaterialTheme.typography.labelMedium) },
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = FwwDark,
+                        selectedLabelColor = Color.White,
+                        containerColor = Color.White,
+                        labelColor = FwwText
+                    ),
+                    border = FilterChipDefaults.filterChipBorder(
+                        enabled = true,
+                        selected = selected,
+                        borderColor = FwwBorder,
+                        selectedBorderColor = FwwDark
+                    )
+                )
+            }
+        }
+
+        Spacer(Modifier.height(12.dp))
+
+        LazyRow(
+            contentPadding = PaddingValues(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            items(filtered, key = { it.first.third.assetPath }) { (triple, _) ->
+                val (product, colorName, asset) = triple
+                Surface(
+                    onClick = { onProductClick(product) },
+                    shape = RoundedCornerShape(14.dp),
+                    color = Color.White,
+                    border = BorderStroke(1.dp, FwwBorder),
+                    modifier = Modifier.width(190.dp)
+                ) {
+                    Column {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .aspectRatio(0.92f)
+                                .background(Color.White)
+                                .padding(6.dp)
+                        ) {
+                            ProductPhoto(
+                                source = asset,
+                                contentDescription = asset.caption,
+                                contentScale = ContentScale.Fit,
+                                alignment = Alignment.Center,
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        }
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .background(FwwSurface)
+                                .padding(10.dp)
+                        ) {
+                            if (colorName.isNotBlank()) {
+                                Text(
+                                    text = colorName.uppercase(),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = FwwAccent,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                            Text(
+                                text = asset.caption,
+                                style = MaterialTheme.typography.titleSmall,
+                                color = FwwText,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
+            }
         }
     }
 }

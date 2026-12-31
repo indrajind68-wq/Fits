@@ -132,11 +132,11 @@
     nav.desktop-menu {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 22px;
     }
 
     nav.desktop-menu a {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.4px;
@@ -270,7 +270,7 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.12fr 0.88fr;
       gap: 44px;
       align-items: center;
     }
@@ -338,51 +338,99 @@
     .hero-showcase {
       position: relative;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
     }
 
     .hero-frame {
       position: relative;
       width: 100%;
-      max-width: 440px;
-      aspect-ratio: 4/4.8;
+      max-width: 450px;
+      aspect-ratio: 4/4.5;
       border-radius: 20px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
-      background: var(--dark-card);
+      background: #ffffff;
+      cursor: pointer;
     }
 
     .hero-frame img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      background: #ffffff;
+      transition: opacity 0.35s ease;
     }
+
+    .hero-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(11, 14, 20, 0.78);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      z-index: 3;
+      transition: var(--transition);
+    }
+
+    .hero-nav-btn:hover { background: var(--accent); }
+    .hero-nav-btn.prev { left: 10px; }
+    .hero-nav-btn.next { right: 10px; }
 
     .hero-badge-card {
       position: absolute;
-      bottom: 18px;
-      left: 18px;
-      right: 18px;
-      background: rgba(11, 14, 20, 0.86);
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      background: rgba(11, 14, 20, 0.88);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 12px;
-      padding: 14px 18px;
+      padding: 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
+      text-align: left;
     }
 
-    .hero-badge-card strong { display: block; font-size: 14.5px; color: #fff; }
-    .hero-badge-card small { font-size: 12px; color: #94a3b8; }
+    .hero-badge-card strong { display: block; font-size: 14px; color: #fff; }
+    .hero-badge-card small { font-size: 11.5px; color: #cbd5e1; }
     .hero-badge-card .tag {
       background: var(--accent);
       color: #fff;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 7px;
+      white-space: nowrap;
+    }
+
+    .hero-dots {
+      display: flex;
+      gap: 7px;
+      justify-content: center;
+    }
+
+    .hero-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.3);
+      transition: var(--transition);
+    }
+
+    .hero-dot.active {
+      width: 24px;
+      background: var(--accent);
     }
 
     /* ================= FEATURES BAR ================= */
@@ -537,94 +585,160 @@
 
     .p-img-box {
       position: relative;
-      aspect-ratio: 4/4.3;
-      background: var(--surface);
+      aspect-ratio: 4/4.4;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
       overflow: hidden;
+      cursor: pointer;
+    }
+
+    .p-img-box.is-studio {
+      padding: 6px;
+      background: #ffffff;
     }
 
     .p-img-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: top center;
-      transition: transform 0.45s ease;
+      object-position: center;
+      transition: transform 0.35s ease;
     }
 
-    .p-card:hover .p-img-box img { transform: scale(1.06); }
+    .p-img-box.is-studio img {
+      object-fit: contain;
+    }
+
+    .p-card:hover .p-img-box img { transform: scale(1.03); }
+
+    .card-nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(11, 14, 20, 0.78);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      z-index: 3;
+      transition: var(--transition);
+    }
+
+    .card-nav-arrow:hover { background: var(--accent); }
+    .card-nav-arrow.prev { left: 8px; }
+    .card-nav-arrow.next { right: 8px; }
 
     .badge-tag {
       position: absolute;
-      top: 12px;
-      left: 12px;
+      top: 10px;
+      left: 10px;
       background: var(--accent);
       color: #fff;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 5px;
       text-transform: uppercase;
+      z-index: 2;
     }
 
     .badge-off {
       position: absolute;
-      top: 12px;
-      left: 62px;
+      top: 10px;
+      left: 56px;
       background: var(--dark);
       color: #fff;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
-      padding: 4px 8px;
+      padding: 4px 7px;
       border-radius: 5px;
+      z-index: 2;
     }
 
     .photo-count-badge {
       position: absolute;
-      bottom: 48px;
-      left: 10px;
-      background: rgba(11, 14, 20, 0.78);
+      bottom: 8px;
+      left: 8px;
+      background: rgba(11, 14, 20, 0.84);
       color: #fff;
       font-size: 10.5px;
       font-weight: 700;
       padding: 4px 8px;
       border-radius: 6px;
+      z-index: 2;
     }
 
     .wish-circle {
       position: absolute;
-      top: 10px;
-      right: 10px;
+      top: 8px;
+      right: 8px;
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
       display: grid;
       place-items: center;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
       transition: var(--transition);
+      z-index: 3;
     }
 
     .wish-circle:hover { transform: scale(1.1); }
 
-    .qv-btn {
+    .qv-pill-btn {
       position: absolute;
-      bottom: 10px;
-      left: 10px;
-      right: 10px;
-      background: rgba(11, 14, 20, 0.88);
+      bottom: 8px;
+      right: 8px;
+      background: rgba(255, 59, 31, 0.92);
       color: #fff;
-      font-size: 12px;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 9px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    /* Mini thumbnail strip directly on card */
+    .card-thumb-strip {
+      display: flex;
+      gap: 6px;
+      padding: 8px 10px 4px;
+      overflow-x: auto;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: thin;
+    }
+
+    .card-thumb-btn {
+      width: 44px;
+      height: 44px;
       border-radius: 7px;
-      opacity: 0;
-      transform: translateY(8px);
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: #fff;
+      flex-shrink: 0;
+      padding: 2px;
       transition: var(--transition);
     }
 
-    .p-card:hover .qv-btn { opacity: 1; transform: translateY(0); }
+    .card-thumb-btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 2px 6px rgba(255, 59, 31, 0.25);
+    }
+
+    .card-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
 
     .p-body {
-      padding: 16px;
+      padding: 14px 16px 16px;
       display: flex;
       flex-direction: column;
       flex: 1;
@@ -643,12 +757,13 @@
       font-size: 14.5px;
       font-weight: 700;
       line-height: 1.35;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
       min-height: 40px;
+      cursor: pointer;
     }
 
     .p-stars {
@@ -668,8 +783,8 @@
     }
 
     .swatch-dot {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       border: 2px solid #fff;
       box-shadow: 0 0 0 1px var(--border);
@@ -682,8 +797,8 @@
     }
 
     .swatch-label {
-      font-size: 11px;
-      color: var(--muted);
+      font-size: 11.5px;
+      color: var(--text);
       font-weight: 600;
     }
 
@@ -692,7 +807,7 @@
       align-items: baseline;
       gap: 8px;
       margin-top: auto;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .p-now { font-size: 18px; font-weight: 800; color: var(--text); }
@@ -712,6 +827,89 @@
     }
 
     .btn-add-cart:hover { background: var(--accent); }
+
+    /* ================= FULL LOOKBOOK GALLERY (ALL 34 PHOTOS) ================= */
+    .lookbook-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 66px 0;
+    }
+
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .look-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .look-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: var(--accent);
+    }
+
+    .look-img-wrap {
+      aspect-ratio: 4/4.5;
+      background: #ffffff;
+      padding: 6px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .look-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.35s ease;
+    }
+
+    .look-card:hover .look-img-wrap img { transform: scale(1.03); }
+
+    .look-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(11, 14, 20, 0.85);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .look-meta {
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .look-meta strong {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .look-meta span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
 
     /* ================= INTERACTIVE FITNESS CALCULATOR ================= */
     .calc-section {
@@ -956,9 +1154,9 @@
       width: 66px;
       height: 74px;
       border-radius: 8px;
-      object-fit: cover;
-      object-position: top center;
-      background: var(--surface);
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid var(--border);
     }
 
     .qty-box {
@@ -1027,7 +1225,7 @@
     .modal-box {
       background: #fff;
       border-radius: 16px;
-      max-width: 860px;
+      max-width: 900px;
       width: 100%;
       max-height: 92vh;
       overflow-y: auto;
@@ -1058,11 +1256,12 @@
     }
     .qv-main-wrap {
       position: relative;
-      aspect-ratio: 1/1;
+      aspect-ratio: 4/4.4;
       border-radius: 12px;
       overflow: hidden;
       background: #fff;
       border: 1px solid var(--border);
+      padding: 6px;
     }
     .qv-main-wrap img {
       width: 100%;
@@ -1087,15 +1286,15 @@
       padding-bottom: 4px;
     }
     .qv-thumb {
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       border-radius: 8px;
-      object-fit: cover;
-      object-position: top center;
+      object-fit: contain;
       border: 2px solid transparent;
       cursor: pointer;
       flex-shrink: 0;
       background: #fff;
+      padding: 2px;
     }
     .qv-thumb.active { border-color: var(--accent); }
     .qv-info { padding: 28px; display: flex; flex-direction: column; justify-content: center; }
@@ -1153,7 +1352,7 @@
 
     /* ================= RESPONSIVE ================= */
     @media (max-width: 1024px) {
-      .products-grid { grid-template-columns: repeat(3, 1fr); }
+      .products-grid, .lookbook-grid { grid-template-columns: repeat(3, 1fr); }
       .cat-grid { grid-template-columns: repeat(3, 1fr); }
       .features-grid { grid-template-columns: repeat(2, 1fr); }
       .footer-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1165,16 +1364,16 @@
       .hero-grid { grid-template-columns: 1fr; text-align: center; }
       .hero p { margin: 0 auto 24px; }
       .hero-ctas, .hero-metrics { justify-content: center; }
-      .products-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .products-grid, .lookbook-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
       .calc-wrapper { grid-template-columns: 1fr; }
       .programs-grid, .reviews-grid { grid-template-columns: 1fr; }
       .qv-layout { grid-template-columns: 1fr; }
-      .qv-btn { opacity: 1; transform: none; }
     }
 
     @media (max-width: 480px) {
       .cat-grid { grid-template-columns: repeat(2, 1fr); }
       .products-grid { grid-template-columns: 1fr; }
+      .lookbook-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .form-grid-2 { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr; }
     }
@@ -1208,7 +1407,7 @@
         <a href="#home">Home</a>
         <a href="#shop" onclick="filterGear('all')">Shop All</a>
         <a href="#shop" onclick="filterGear('Activewear')">Activewear</a>
-        <a href="#shop" onclick="filterGear('Equipment')">Equipment</a>
+        <a href="#lookbook">All 34 Photos</a>
         <a href="#calculator">BMI & Calories</a>
         <a href="#programs">Programs</a>
         <a href="#footer">Contact</a>
@@ -1248,7 +1447,7 @@
 
         <div class="hero-ctas">
           <a href="#shop" class="btn-primary">Shop Gear & Apparel →</a>
-          <a href="#calculator" class="btn-ghost-light">Free BMI & Diet Tool</a>
+          <a href="#lookbook" class="btn-ghost-light">View All 34 Photos</a>
         </div>
 
         <div class="hero-metrics">
@@ -1268,16 +1467,19 @@
       </div>
 
       <div class="hero-showcase">
-        <div class="hero-frame">
-          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=85" alt="FitnessWorksWorld Gym Athlete" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22440%22 height=%22520%22><rect width=%22100%%22 height=%22100%%22 fill=%22%23141923%22/><text x=%2250%%22 y=%2250%%22 fill=%22%23fff%22 font-family=%22sans-serif%22 font-size=%2220%22 text-anchor=%22middle%22>FITNESSWORKSWORLD</text></svg>'">
+        <div class="hero-frame" onclick="openHeroProduct()">
+          <img id="hero-slide-img" src="./public/assets/aistudio/IMG-20261230-WA0062_d1d5384f.jpg" alt="FitnessWorksWorld Featured Collection">
+          <button class="hero-nav-btn prev" onclick="event.stopPropagation(); stepHeroSlide(-1)" aria-label="Previous featured photo">‹</button>
+          <button class="hero-nav-btn next" onclick="event.stopPropagation(); stepHeroSlide(1)" aria-label="Next featured photo">›</button>
           <div class="hero-badge-card">
             <div>
-              <strong>Pro Performance Drop</strong>
-              <small>Apparel • Lifting Belts • Bands</small>
+              <strong id="hero-slide-title">Men's 2-in-1 Dual Layer Shorts</strong>
+              <small id="hero-slide-sub">Charcoal Grey • Jet Black • Olive Green</small>
             </div>
             <span class="tag">Up to 65% OFF</span>
           </div>
         </div>
+        <div class="hero-dots" id="hero-dots"></div>
       </div>
     </div>
   </section>
@@ -1322,7 +1524,7 @@
       <div class="sec-head">
         <div>
           <h2>🔥 Trending Fitness Gear & Activewear</h2>
-          <p>Engineered for heavy lifts, cardio sessions, and everyday athletic comfort</p>
+          <p>Swipe photos directly on each product card, switch colors, or open Quick View for full size charts</p>
         </div>
       </div>
 
@@ -1375,6 +1577,30 @@
 
       <!-- Products Grid -->
       <div class="products-grid" id="store-grid"></div>
+    </div>
+  </section>
+
+  <!-- COMPLETE 34-PHOTO LOOKBOOK & SIZE GUIDES -->
+  <section class="lookbook-section" id="lookbook">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2>📸 FWW Official Photo Gallery & Size Guides</h2>
+          <p>Every angle, color variant, feature breakdown, and size chart from our studio collection</p>
+        </div>
+      </div>
+
+      <div class="toolbar" style="background:#fff;">
+        <div class="pill-group" id="look-filters">
+          <button class="filter-pill active" onclick="filterLookbook('all', this)">All Photos (34)</button>
+          <button class="filter-pill" onclick="filterLookbook('women-shorts', this)">Women's 2-in-1 Shorts (16)</button>
+          <button class="filter-pill" onclick="filterLookbook('men-shorts', this)">Men's 2-in-1 Shorts (11)</button>
+          <button class="filter-pill" onclick="filterLookbook('leggings', this)">Sculpt Leggings (7)</button>
+          <button class="filter-pill" onclick="filterLookbook('guides', this)">Size & Feature Guides</button>
+        </div>
+      </div>
+
+      <div class="lookbook-grid" id="lookbook-grid"></div>
     </div>
   </section>
 
@@ -1505,12 +1731,12 @@
       <div class="reviews-grid">
         <div class="review-card">
           <div class="stars">★★★★★</div>
-          <p>"The compression tee and lifting straps are crazy good for the price. Sweat dries super fast even during heavy leg days!"</p>
+          <p>"The dual-layer 2-in-1 shorts and lifting straps are crazy good for the price. Phone stays locked in the inner pocket during sprints!"</p>
           <div class="reviewer">Rohan Verma <span>• Delhi NCR</span></div>
         </div>
         <div class="review-card">
           <div class="stars">★★★★★</div>
-          <p>"Ordered the high-waist gym leggings and resistance band kit. Zero transparency and delivered in just 2 days."</p>
+          <p>"Ordered the maroon high-waist gym leggings and women's 2-in-1 shorts. Zero transparency on squats and delivered in just 2 days."</p>
           <div class="reviewer">Ananya Sharma <span>• Bengaluru</span></div>
         </div>
         <div class="review-card">
@@ -1539,6 +1765,7 @@
           <h4>Shop Categories</h4>
           <ul>
             <li><a href="#shop" onclick="filterGear('Activewear')">Men & Women Activewear</a></li>
+            <li><a href="#lookbook">All 34 Studio Photos</a></li>
             <li><a href="#shop" onclick="filterGear('Equipment')">Home Gym Equipment</a></li>
             <li><a href="#shop" onclick="filterGear('Accessories')">Belts, Gloves & Straps</a></li>
             <li><a href="#shop" onclick="filterGear('Nutrition')">Shakers & Hydration</a></li>
@@ -1602,6 +1829,7 @@
     <a href="#home" onclick="toggleMobileNav()">Home</a>
     <a href="#shop" onclick="filterGear('all'); toggleMobileNav()">Shop All Gear</a>
     <a href="#shop" onclick="filterGear('Activewear'); toggleMobileNav()">Activewear</a>
+    <a href="#lookbook" onclick="toggleMobileNav()">All 34 Studio Photos</a>
     <a href="#shop" onclick="filterGear('Equipment'); toggleMobileNav()">Gym Equipment</a>
     <a href="#calculator" onclick="toggleMobileNav()">BMI & Calorie Tool</a>
     <a href="#programs" onclick="toggleMobileNav()">Training Plans</a>
@@ -1621,7 +1849,11 @@
 
   <script>
     const IMG_BASE = "./public/assets/aistudio/";
-    const pImg = (file, caption = "") => ({ src: IMG_BASE + file, caption });
+    const pImg = (file, caption = "", isGuide = false) => ({
+      src: IMG_BASE + file,
+      caption,
+      isGuide
+    });
 
     // ================= PRODUCT CATALOG (ALL 34 UPLOADED PHOTOS) =================
     const catalog = [
@@ -1633,6 +1865,7 @@
         mrp: 1599,
         rating: 4.9,
         badge: "NEW",
+        isStudio: true,
         variants: ["S", "M", "L", "XL", "XXL"],
         image: IMG_BASE + "IMG-20261230-WA0080_eb1db85f.jpg",
         desc: "Featherlight 4-way stretch outer shorts paired with an inner compression liner for squat-proof coverage, moisture wicking, and chafe-free training.",
@@ -1645,8 +1878,8 @@
               pImg("IMG-20261230-WA0077_02844f69.jpg", "Front Close-Up • Heather Grey"),
               pImg("IMG-20261230-WA0073_d3ac6fd5.jpg", "Back Fit • Heather Grey"),
               pImg("IMG-20261230-WA0090_b507b9ff.jpg", "Squat Mobility Test"),
-              pImg("IMG-20261230-WA0074_d5821a92.jpg", "2-in-1 Dual Layer Features"),
-              pImg("IMG-20261230-WA0087_82008509.jpg", "Women's 2-in-1 Size Guide")
+              pImg("IMG-20261230-WA0074_d5821a92.jpg", "2-in-1 Dual Layer Features", true),
+              pImg("IMG-20261230-WA0087_82008509.jpg", "Women's 2-in-1 Size Guide", true)
             ]
           },
           {
@@ -1657,8 +1890,8 @@
               pImg("IMG-20261230-WA0086_787e3ec3.jpg", "Front Close-Up • Jet Black"),
               pImg("IMG-20261230-WA0081_68cf6ae0.jpg", "Back Fit • Jet Black"),
               pImg("IMG-20261230-WA0083_975bbdcd.jpg", "Squat Mobility Test"),
-              pImg("IMG-20261230-WA0078_4c38ea2e.jpg", "2-in-1 Dual Layer Features"),
-              pImg("IMG-20261230-WA0079_e5a71d71.jpg", "Women's 2-in-1 Size Guide")
+              pImg("IMG-20261230-WA0078_4c38ea2e.jpg", "2-in-1 Dual Layer Features", true),
+              pImg("IMG-20261230-WA0079_e5a71d71.jpg", "Women's 2-in-1 Size Guide", true)
             ]
           },
           {
@@ -1667,9 +1900,9 @@
             gallery: [
               pImg("IMG-20261230-WA0089_fce7e5a1.jpg", "Athlete Fit • Olive Green"),
               pImg("IMG-20261230-WA0075_9b41c07b.jpg", "Back Fit • Olive Green"),
-              pImg("IMG-20261230-WA0085_2f51a6d0.jpg", "2-in-1 Dual Layer Features"),
+              pImg("IMG-20261230-WA0085_2f51a6d0.jpg", "2-in-1 Dual Layer Features", true),
               pImg("IMG-20261230-WA0088_66615d1f.jpg", "Plyo Box Jump • Fabric Matrix"),
-              pImg("IMG-20261230-WA0087_82008509.jpg", "Women's 2-in-1 Size Guide")
+              pImg("IMG-20261230-WA0087_82008509.jpg", "Women's 2-in-1 Size Guide", true)
             ]
           }
         ]
@@ -1682,6 +1915,7 @@
         mrp: 1699,
         rating: 4.9,
         badge: "HOT",
+        isStudio: true,
         variants: ["S", "M", "L", "XL", "XXL"],
         image: IMG_BASE + "IMG-20261230-WA0062_d1d5384f.jpg",
         desc: "Engineered for heavy leg days, HIIT, and sprints. Features a breathable split-hem outer shell, supportive compression liner, and bounce-free inner phone pocket.",
@@ -1691,14 +1925,14 @@
             hex: "#4b5563",
             gallery: [
               pImg("IMG-20261230-WA0062_d1d5384f.jpg", "Built For More • Charcoal Grey"),
-              pImg("IMG-20261230-WA0060_858b62c1.jpg", "Hidden Inner Phone Pocket"),
-              pImg("IMG-20261230-WA0061_7684806c.jpg", "Elite Athlete • Detail Callouts"),
-              pImg("IMG-20261230-WA0058_c86c0a15.jpg", "Knit Liner Technology"),
+              pImg("IMG-20261230-WA0060_858b62c1.jpg", "Hidden Inner Phone Pocket", true),
+              pImg("IMG-20261230-WA0061_7684806c.jpg", "Elite Athlete • Detail Callouts", true),
+              pImg("IMG-20261230-WA0058_c86c0a15.jpg", "Knit Liner Technology", true),
               pImg("IMG-20261230-WA0059_bfaef105.jpg", "Split-Hem Design • Charcoal"),
               pImg("IMG-20261230-WA0064_490c7106.jpg", "Lunge Performance Test"),
               pImg("IMG-20261230-WA0057_ee5f4314.jpg", "Move Freely • Premium Comfort"),
               pImg("IMG-20261230-WA0056_639ccbf7.jpg", "Back Fit • Charcoal Grey"),
-              pImg("IMG-20261230-WA0063_b25b7c90.jpg", "Men's Shorts Size Chart & Measure Guide")
+              pImg("IMG-20261230-WA0063_b25b7c90.jpg", "Men's Shorts Size Chart", true)
             ]
           },
           {
@@ -1706,8 +1940,8 @@
             hex: "#111827",
             gallery: [
               pImg("IMG-20261230-WA0051_d9b7e6ac.jpg", "Dual Layer • Jet Black"),
-              pImg("IMG-20261230-WA0060_858b62c1.jpg", "Hidden Inner Phone Pocket"),
-              pImg("IMG-20261230-WA0063_b25b7c90.jpg", "Men's Shorts Size Chart & Measure Guide")
+              pImg("IMG-20261230-WA0060_858b62c1.jpg", "Hidden Inner Phone Pocket", true),
+              pImg("IMG-20261230-WA0063_b25b7c90.jpg", "Men's Shorts Size Chart", true)
             ]
           },
           {
@@ -1715,19 +1949,20 @@
             hex: "#3f4a2c",
             gallery: [
               pImg("IMG-20261230-WA0065_ed227fc4.jpg", "Phone Pocket • Olive Green"),
-              pImg("IMG-20261230-WA0063_b25b7c90.jpg", "Men's Shorts Size Chart & Measure Guide")
+              pImg("IMG-20261230-WA0063_b25b7c90.jpg", "Men's Shorts Size Chart", true)
             ]
           }
         ]
       },
       {
         id: 102,
-        name: "Sculpt High-Waist Squat-Proof Gym Leggings",
+        name: "FWW Sculpt High-Waist Squat-Proof Leggings",
         category: "Activewear",
         price: 699,
         mrp: 1799,
-        rating: 4.8,
+        rating: 4.9,
         badge: "BEST",
+        isStudio: true,
         variants: ["S", "M", "L", "XL", "XXL"],
         image: IMG_BASE + "IMG-20261230-WA0072_269eb2b3.jpg",
         desc: "Zero-transparency high-rise maroon leggings with buttery soft polyester-spandex stretch, 4-way mobility, and breathable quick-dry comfort.",
@@ -1736,13 +1971,13 @@
             name: "Deep Maroon",
             hex: "#6b0f26",
             gallery: [
-              pImg("IMG-20261230-WA0072_269eb2b3.jpg", "Front Fit • Maroon"),
-              pImg("IMG-20261230-WA0067_7fd09e39.jpg", "Back Fit • Maroon"),
-              pImg("IMG-20261230-WA0066_b294674a.jpg", "Move Freely • Key Benefits"),
-              pImg("IMG-20261230-WA0068_b8e01e38.jpg", "Performance Fabric Breakdown"),
+              pImg("IMG-20261230-WA0072_269eb2b3.jpg", "Front Fit • Deep Maroon"),
+              pImg("IMG-20261230-WA0067_7fd09e39.jpg", "Back Fit • Deep Maroon"),
+              pImg("IMG-20261230-WA0066_b294674a.jpg", "Move Freely • Key Benefits", true),
+              pImg("IMG-20261230-WA0068_b8e01e38.jpg", "Performance Fabric Breakdown", true),
               pImg("IMG-20261230-WA0070_17246989.jpg", "Mobility & Hip Flexor Stretch"),
               pImg("IMG-20261230-WA0069_fd860592.jpg", "Gym Lifestyle • Strong Today"),
-              pImg("IMG-20261230-WA0071_2421ee6f.jpg", "Women's Leggings Size Chart")
+              pImg("IMG-20261230-WA0071_2421ee6f.jpg", "Women's Leggings Size Chart", true)
             ]
           }
         ]
@@ -1833,15 +2068,100 @@
       }
     ];
 
+    // ================= ALL 34 UNIQUE PHOTOS FOR LOOKBOOK GALLERY =================
+    const lookbookPhotos = [
+      // Women's 2-in-1 Shorts (16 unique)
+      { file: "IMG-20261230-WA0080_eb1db85f.jpg", tag: "Women's • Grey", title: "Athlete Fit • Heather Grey", group: "women-shorts", guide: false, prodId: 109, colorIdx: 0, imgIdx: 0 },
+      { file: "IMG-20261230-WA0077_02844f69.jpg", tag: "Women's • Grey", title: "Front Close-Up • Heather Grey", group: "women-shorts", guide: false, prodId: 109, colorIdx: 0, imgIdx: 1 },
+      { file: "IMG-20261230-WA0073_d3ac6fd5.jpg", tag: "Women's • Grey", title: "Back Fit • Heather Grey", group: "women-shorts", guide: false, prodId: 109, colorIdx: 0, imgIdx: 2 },
+      { file: "IMG-20261230-WA0090_b507b9ff.jpg", tag: "Women's • Grey", title: "Squat Mobility Test • Grey", group: "women-shorts", guide: false, prodId: 109, colorIdx: 0, imgIdx: 3 },
+      { file: "IMG-20261230-WA0074_d5821a92.jpg", tag: "Features • Grey", title: "2-in-1 Dual Layer Features", group: "women-shorts", guide: true, prodId: 109, colorIdx: 0, imgIdx: 4 },
+      { file: "IMG-20261230-WA0087_82008509.jpg", tag: "Size Chart", title: "Women's 2-in-1 Shorts Size Guide", group: "women-shorts", guide: true, prodId: 109, colorIdx: 0, imgIdx: 5 },
+      { file: "IMG-20261230-WA0076_2c03c5f6.jpg", tag: "Women's • Black", title: "Athlete Fit • Jet Black", group: "women-shorts", guide: false, prodId: 109, colorIdx: 1, imgIdx: 0 },
+      { file: "IMG-20261230-WA0086_787e3ec3.jpg", tag: "Women's • Black", title: "Front Close-Up • Jet Black", group: "women-shorts", guide: false, prodId: 109, colorIdx: 1, imgIdx: 1 },
+      { file: "IMG-20261230-WA0081_68cf6ae0.jpg", tag: "Women's • Black", title: "Back Fit • Jet Black", group: "women-shorts", guide: false, prodId: 109, colorIdx: 1, imgIdx: 2 },
+      { file: "IMG-20261230-WA0083_975bbdcd.jpg", tag: "Women's • Black", title: "Squat Mobility Test • Black", group: "women-shorts", guide: false, prodId: 109, colorIdx: 1, imgIdx: 3 },
+      { file: "IMG-20261230-WA0078_4c38ea2e.jpg", tag: "Features • Black", title: "Dual Layer Callouts • Black", group: "women-shorts", guide: true, prodId: 109, colorIdx: 1, imgIdx: 4 },
+      { file: "IMG-20261230-WA0079_e5a71d71.jpg", tag: "Size Chart", title: "Women's Shorts Size Chart • Black", group: "women-shorts", guide: true, prodId: 109, colorIdx: 1, imgIdx: 5 },
+      { file: "IMG-20261230-WA0089_fce7e5a1.jpg", tag: "Women's • Olive", title: "Athlete Fit • Olive Green", group: "women-shorts", guide: false, prodId: 109, colorIdx: 2, imgIdx: 0 },
+      { file: "IMG-20261230-WA0075_9b41c07b.jpg", tag: "Women's • Olive", title: "Back Fit • Olive Green", group: "women-shorts", guide: false, prodId: 109, colorIdx: 2, imgIdx: 1 },
+      { file: "IMG-20261230-WA0085_2f51a6d0.jpg", tag: "Features • Olive", title: "Dual Layer Features • Olive", group: "women-shorts", guide: true, prodId: 109, colorIdx: 2, imgIdx: 2 },
+      { file: "IMG-20261230-WA0088_66615d1f.jpg", tag: "Women's • Olive", title: "Plyo Box Jump • Fabric Matrix", group: "women-shorts", guide: false, prodId: 109, colorIdx: 2, imgIdx: 3 },
+
+      // Men's 2-in-1 Shorts (11 unique)
+      { file: "IMG-20261230-WA0062_d1d5384f.jpg", tag: "Men's • Charcoal", title: "Built For More • Charcoal Grey", group: "men-shorts", guide: false, prodId: 110, colorIdx: 0, imgIdx: 0 },
+      { file: "IMG-20261230-WA0060_858b62c1.jpg", tag: "Feature • Pocket", title: "Hidden Inner Phone Pocket", group: "men-shorts", guide: true, prodId: 110, colorIdx: 0, imgIdx: 1 },
+      { file: "IMG-20261230-WA0061_7684806c.jpg", tag: "Feature • Details", title: "Elite Athlete • Detail Callouts", group: "men-shorts", guide: true, prodId: 110, colorIdx: 0, imgIdx: 2 },
+      { file: "IMG-20261230-WA0058_c86c0a15.jpg", tag: "Feature • Liner", title: "Knit Compression Liner Tech", group: "men-shorts", guide: true, prodId: 110, colorIdx: 0, imgIdx: 3 },
+      { file: "IMG-20261230-WA0059_bfaef105.jpg", tag: "Men's • Charcoal", title: "Split-Hem Design • Charcoal", group: "men-shorts", guide: false, prodId: 110, colorIdx: 0, imgIdx: 4 },
+      { file: "IMG-20261230-WA0064_490c7106.jpg", tag: "Men's • Charcoal", title: "Lunge Performance Test", group: "men-shorts", guide: false, prodId: 110, colorIdx: 0, imgIdx: 5 },
+      { file: "IMG-20261230-WA0057_ee5f4314.jpg", tag: "Men's • Charcoal", title: "Move Freely • Comfort Fit", group: "men-shorts", guide: false, prodId: 110, colorIdx: 0, imgIdx: 6 },
+      { file: "IMG-20261230-WA0056_639ccbf7.jpg", tag: "Men's • Charcoal", title: "Back Fit • Charcoal Grey", group: "men-shorts", guide: false, prodId: 110, colorIdx: 0, imgIdx: 7 },
+      { file: "IMG-20261230-WA0063_b25b7c90.jpg", tag: "Size Chart", title: "Men's 2-in-1 Shorts Size Chart", group: "men-shorts", guide: true, prodId: 110, colorIdx: 0, imgIdx: 8 },
+      { file: "IMG-20261230-WA0051_d9b7e6ac.jpg", tag: "Men's • Black", title: "Dual Layer Shorts • Jet Black", group: "men-shorts", guide: false, prodId: 110, colorIdx: 1, imgIdx: 0 },
+      { file: "IMG-20261230-WA0065_ed227fc4.jpg", tag: "Men's • Olive", title: "Phone Pocket • Olive Green", group: "men-shorts", guide: false, prodId: 110, colorIdx: 2, imgIdx: 0 },
+
+      // Women's Maroon Sculpt Leggings (7 unique)
+      { file: "IMG-20261230-WA0072_269eb2b3.jpg", tag: "Leggings • Maroon", title: "Front Fit • Deep Maroon", group: "leggings", guide: false, prodId: 102, colorIdx: 0, imgIdx: 0 },
+      { file: "IMG-20261230-WA0067_7fd09e39.jpg", tag: "Leggings • Maroon", title: "Back Fit • Deep Maroon", group: "leggings", guide: false, prodId: 102, colorIdx: 0, imgIdx: 1 },
+      { file: "IMG-20261230-WA0066_b294674a.jpg", tag: "Benefits", title: "Move Freely • Key Benefits", group: "leggings", guide: true, prodId: 102, colorIdx: 0, imgIdx: 2 },
+      { file: "IMG-20261230-WA0068_b8e01e38.jpg", tag: "Fabric Tech", title: "Performance Fabric Breakdown", group: "leggings", guide: true, prodId: 102, colorIdx: 0, imgIdx: 3 },
+      { file: "IMG-20261230-WA0070_17246989.jpg", tag: "Leggings • Maroon", title: "Mobility & Hip Flexor Stretch", group: "leggings", guide: false, prodId: 102, colorIdx: 0, imgIdx: 4 },
+      { file: "IMG-20261230-WA0069_fd860592.jpg", tag: "Leggings • Maroon", title: "Gym Lifestyle • Strong Today", group: "leggings", guide: false, prodId: 102, colorIdx: 0, imgIdx: 5 },
+      { file: "IMG-20261230-WA0071_2421ee6f.jpg", tag: "Size Chart", title: "Women's Leggings Size Chart", group: "leggings", guide: true, prodId: 102, colorIdx: 0, imgIdx: 6 }
+    ];
+
+    const heroSlides = [
+      { file: "IMG-20261230-WA0062_d1d5384f.jpg", title: "Men's 2-in-1 Dual Layer Shorts", sub: "Charcoal Grey • Jet Black • Olive Green", prodId: 110, colorIdx: 0 },
+      { file: "IMG-20261230-WA0080_eb1db85f.jpg", title: "Women's 2-in-1 Athletic Shorts", sub: "Heather Grey • Compression Liner", prodId: 109, colorIdx: 0 },
+      { file: "IMG-20261230-WA0076_2c03c5f6.jpg", title: "Women's 2-in-1 Shorts • Jet Black", sub: "Squat-Proof 4-Way Stretch", prodId: 109, colorIdx: 1 },
+      { file: "IMG-20261230-WA0089_fce7e5a1.jpg", title: "Women's 2-in-1 Shorts • Olive", sub: "Featherlight Moisture-Wicking Knit", prodId: 109, colorIdx: 2 },
+      { file: "IMG-20261230-WA0072_269eb2b3.jpg", title: "Sculpt High-Waist Maroon Leggings", sub: "Zero-Transparency Core Support", prodId: 102, colorIdx: 0 }
+    ];
+
     const fallbackImg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='420'><rect width='100%' height='100%' fill='%23f1f5f9'/><text x='50%' y='50%' fill='%23475569' font-family='sans-serif' font-size='16' font-weight='bold' text-anchor='middle'>FITNESSWORKSWORLD</text></svg>";
 
+    let heroIdx = 0;
     let activeCat = 'all';
+    let activeLookFilter = 'all';
     let cart = JSON.parse(localStorage.getItem('fww_cart')) || [];
     let wishlist = JSON.parse(localStorage.getItem('fww_wish')) || [];
     let selectedCardColor = {};
+    let selectedCardImage = {};
     let activeVariant = '';
     let activeColorName = '';
+    let qvGalleryState = [];
+    let qvIdx = 0;
 
+    // ================= HERO SLIDER =================
+    function renderHeroSlide() {
+      const s = heroSlides[heroIdx];
+      document.getElementById('hero-slide-img').src = IMG_BASE + s.file;
+      document.getElementById('hero-slide-title').textContent = s.title;
+      document.getElementById('hero-slide-sub').textContent = s.sub;
+      document.getElementById('hero-dots').innerHTML = heroSlides.map((_, idx) => `
+        <button class="hero-dot ${idx === heroIdx ? 'active' : ''}" onclick="setHeroSlide(${idx})" aria-label="Featured photo ${idx + 1}"></button>
+      `).join('');
+    }
+
+    function stepHeroSlide(delta) {
+      heroIdx = (heroIdx + delta + heroSlides.length) % heroSlides.length;
+      renderHeroSlide();
+    }
+
+    function setHeroSlide(idx) {
+      heroIdx = idx;
+      renderHeroSlide();
+    }
+
+    function openHeroProduct() {
+      const s = heroSlides[heroIdx];
+      openQV(s.prodId, s.colorIdx, 0);
+    }
+
+    setInterval(() => stepHeroSlide(1), 5000);
+
+    // ================= PRODUCT CARD GALLERY HELPERS =================
     function getProductGallery(p, colorIdx = 0) {
       if (p.colors && p.colors.length) {
         return (p.colors[colorIdx] || p.colors[0]).gallery;
@@ -1851,6 +2171,22 @@
 
     function pickCardColor(prodId, colorIdx) {
       selectedCardColor[prodId] = colorIdx;
+      selectedCardImage[prodId] = 0;
+      renderStore();
+    }
+
+    function pickCardImage(prodId, imgIdx) {
+      selectedCardImage[prodId] = imgIdx;
+      renderStore();
+    }
+
+    function stepCardImage(prodId, delta) {
+      const prod = catalog.find(x => x.id === prodId);
+      if (!prod) return;
+      const cIdx = selectedCardColor[prodId] || 0;
+      const gallery = getProductGallery(prod, cIdx);
+      const cur = selectedCardImage[prodId] || 0;
+      selectedCardImage[prodId] = (cur + delta + gallery.length) % gallery.length;
       renderStore();
     }
 
@@ -1892,23 +2228,39 @@
         const wished = wishlist.includes(p.id);
         const cIdx = selectedCardColor[p.id] || 0;
         const gallery = getProductGallery(p, cIdx);
-        const cover = gallery[0].src;
+        const iIdx = Math.min(selectedCardImage[p.id] || 0, gallery.length - 1);
+        const activePhoto = gallery[iIdx];
         const colorObj = p.colors ? p.colors[cIdx] : null;
         const colorLabel = colorObj ? colorObj.name : '';
 
         return `
           <div class="p-card">
-            <div class="p-img-box">
-              <img src="${cover}" alt="${p.name}" loading="lazy" onerror="this.src='${fallbackImg}'">
+            <div class="p-img-box ${p.isStudio ? 'is-studio' : ''}" onclick="openQV(${p.id}, ${cIdx}, ${iIdx})">
+              <img src="${activePhoto.src}" alt="${activePhoto.caption || p.name}" loading="lazy" onerror="this.src='${fallbackImg}'">
               <span class="badge-tag">${p.badge}</span>
               <span class="badge-off">-${off}%</span>
-              ${gallery.length > 1 ? `<span class="photo-count-badge">📷 ${gallery.length} Photos</span>` : ''}
-              <button class="wish-circle" onclick="toggleWish(${p.id})" title="Wishlist">${wished ? '❤️' : '🤍'}</button>
-              <button class="qv-btn" onclick="openQV(${p.id})">Quick View & Gallery</button>
+              <button class="wish-circle" onclick="event.stopPropagation(); toggleWish(${p.id})" title="Wishlist">${wished ? '❤️' : '🤍'}</button>
+              ${gallery.length > 1 ? `
+                <button class="card-nav-arrow prev" onclick="event.stopPropagation(); stepCardImage(${p.id}, -1)" aria-label="Previous photo">‹</button>
+                <button class="card-nav-arrow next" onclick="event.stopPropagation(); stepCardImage(${p.id}, 1)" aria-label="Next photo">›</button>
+                <span class="photo-count-badge">📷 ${iIdx + 1}/${gallery.length}</span>
+              ` : ''}
+              <span class="qv-pill-btn">Zoom / Details</span>
             </div>
+
+            ${gallery.length > 1 ? `
+              <div class="card-thumb-strip">
+                ${gallery.map((g, idx) => `
+                  <button class="card-thumb-btn ${idx === iIdx ? 'active' : ''}" onclick="pickCardImage(${p.id}, ${idx})" title="${g.caption || p.name}">
+                    <img src="${g.src}" alt="${g.caption || p.name}" loading="lazy">
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+
             <div class="p-body">
               <div class="p-cat">${p.category}</div>
-              <h3 class="p-title">${p.name}</h3>
+              <h3 class="p-title" onclick="openQV(${p.id}, ${cIdx}, ${iIdx})">${p.name}</h3>
               <div class="p-stars">★ ${p.rating.toFixed(1)} <span>/ 5.0</span></div>
               ${p.colors ? `
                 <div class="swatch-row">
@@ -1929,13 +2281,45 @@
       }).join('');
     }
 
+    // ================= RENDER ALL 34 STUDIO LOOKBOOK PHOTOS =================
+    function filterLookbook(group, btn = null) {
+      activeLookFilter = group;
+      if (btn) {
+        document.querySelectorAll('#look-filters .filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      renderLookbook();
+    }
+
+    function renderLookbook() {
+      const grid = document.getElementById('lookbook-grid');
+      const items = lookbookPhotos.filter(item => {
+        if (activeLookFilter === 'all') return true;
+        if (activeLookFilter === 'guides') return item.guide;
+        return item.group === activeLookFilter;
+      });
+
+      grid.innerHTML = items.map(item => `
+        <div class="look-card" onclick="openQV(${item.prodId}, ${item.colorIdx}, ${item.imgIdx})">
+          <div class="look-img-wrap">
+            <img src="${IMG_BASE + item.file}" alt="${item.title}" loading="lazy" onerror="this.src='${fallbackImg}'">
+            <span class="look-tag">${item.tag}</span>
+          </div>
+          <div class="look-meta">
+            <strong>${item.title}</strong>
+            <span>View →</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
     function filterGear(cat, btn = null) {
       activeCat = cat;
       document.getElementById('search-field').value = '';
-      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#pill-group .filter-pill').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
       else {
-        const found = Array.from(document.querySelectorAll('.filter-pill')).find(b => b.textContent.toLowerCase().includes(cat.toLowerCase()) || (cat === 'all' && b.textContent === 'All'));
+        const found = Array.from(document.querySelectorAll('#pill-group .filter-pill')).find(b => b.textContent.toLowerCase().includes(cat.toLowerCase()) || (cat === 'all' && b.textContent === 'All'));
         if (found) found.classList.add('active');
       }
       renderStore();
@@ -2052,24 +2436,31 @@
     }
 
     // ================= QUICK VIEW WITH MULTI-IMAGE GALLERY =================
-    function openQV(id, colorIdx = null) {
+    function openQV(id, colorIdx = null, imageIdx = 0) {
       const p = catalog.find(x => x.id === id);
       if (!p) return;
       const cIdx = colorIdx !== null ? colorIdx : (selectedCardColor[id] || 0);
-      const gallery = getProductGallery(p, cIdx);
+      qvGalleryState = getProductGallery(p, cIdx);
+      qvIdx = Math.min(Math.max(0, imageIdx), qvGalleryState.length - 1);
       activeVariant = p.variants[0];
       activeColorName = p.colors ? p.colors[cIdx].name : '';
+
+      const activeImg = qvGalleryState[qvIdx];
 
       document.getElementById('qv-body').innerHTML = `
         <div class="qv-gallery">
           <div class="qv-main-wrap">
-            <img id="qv-main-img" src="${gallery[0].src}" alt="${p.name}" onerror="this.src='${fallbackImg}'">
-            <span class="qv-caption" id="qv-img-caption">${gallery[0].caption || p.name}</span>
+            <img id="qv-main-img" src="${activeImg.src}" alt="${p.name}" onerror="this.src='${fallbackImg}'">
+            ${qvGalleryState.length > 1 ? `
+              <button class="card-nav-arrow prev" onclick="stepQVImage(-1)" aria-label="Previous image">‹</button>
+              <button class="card-nav-arrow next" onclick="stepQVImage(1)" aria-label="Next image">›</button>
+            ` : ''}
+            <span class="qv-caption" id="qv-img-caption">${qvIdx + 1}/${qvGalleryState.length} • ${activeImg.caption || p.name}</span>
           </div>
-          ${gallery.length > 1 ? `
-            <div class="qv-thumbs">
-              ${gallery.map((g, i) => `
-                <img src="${g.src}" class="qv-thumb ${i === 0 ? 'active' : ''}" onclick="setQVImage(this, '${g.src}', '${(g.caption || p.name).replace(/'/g, "\\'")}')">
+          ${qvGalleryState.length > 1 ? `
+            <div class="qv-thumbs" id="qv-thumbs-bar">
+              ${qvGalleryState.map((g, i) => `
+                <img src="${g.src}" class="qv-thumb ${i === qvIdx ? 'active' : ''}" onclick="setQVIndex(${i})" alt="${g.caption || p.name}">
               `).join('')}
             </div>
           ` : ''}
@@ -2086,7 +2477,7 @@
             <strong style="font-size:12px; text-transform:uppercase;">Color: ${activeColorName}</strong>
             <div class="variant-pills">
               ${p.colors.map((c, idx) => `
-                <button class="v-pill ${idx === cIdx ? 'active' : ''}" onclick="openQV(${p.id}, ${idx})">${c.name}</button>
+                <button class="v-pill ${idx === cIdx ? 'active' : ''}" onclick="openQV(${p.id}, ${idx}, 0)">${c.name}</button>
               `).join('')}
             </div>
           ` : ''}
@@ -2102,11 +2493,19 @@
       document.getElementById('qv-modal').classList.add('open');
     }
 
-    function setQVImage(el, src, caption) {
-      document.getElementById('qv-main-img').src = src;
-      document.getElementById('qv-img-caption').textContent = caption;
-      document.querySelectorAll('.qv-thumb').forEach(t => t.classList.remove('active'));
-      el.classList.add('active');
+    function stepQVImage(delta) {
+      if (!qvGalleryState.length) return;
+      setQVIndex((qvIdx + delta + qvGalleryState.length) % qvGalleryState.length);
+    }
+
+    function setQVIndex(idx) {
+      qvIdx = idx;
+      const g = qvGalleryState[qvIdx];
+      document.getElementById('qv-main-img').src = g.src;
+      document.getElementById('qv-img-caption').textContent = `${qvIdx + 1}/${qvGalleryState.length} • ${g.caption || ''}`;
+      document.querySelectorAll('#qv-thumbs-bar .qv-thumb').forEach((t, i) => {
+        t.classList.toggle('active', i === qvIdx);
+      });
     }
 
     function setVariant(el, val) {
@@ -2202,9 +2601,10 @@
 
     // ================= INIT =================
     document.getElementById('wish-count').textContent = wishlist.length;
+    renderHeroSlide();
     renderStore();
+    renderLookbook();
     refreshCart();
   </script>
 </body>
 </html>
-```

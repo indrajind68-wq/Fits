@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -167,9 +169,12 @@ fun ProductCard(
     modifier: Modifier = Modifier
 ) {
     var selectedColorIdx by remember(product.id) { mutableIntStateOf(0) }
+    var selectedImageIdx by remember(product.id) { mutableIntStateOf(0) }
     val activeColor = product.colorOptions.getOrNull(selectedColorIdx)
     val activeGallery = activeColor?.gallery ?: product.gallery
-    val primaryImage = activeGallery.firstOrNull()
+    val safeImageIdx = selectedImageIdx.coerceIn(0, (activeGallery.size - 1).coerceAtLeast(0))
+    val primaryImage = activeGallery.getOrNull(safeImageIdx)
+    val isStudioAsset = primaryImage is ProductImageSource.Asset
 
     Surface(
         modifier = modifier
@@ -185,16 +190,18 @@ fun ProductCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(0.92f)
-                    .background(FwwSurface)
+                    .background(if (isStudioAsset) Color.White else FwwSurface)
                     .clickable(onClick = onQuickView)
             ) {
                 if (primaryImage != null) {
                     ProductPhoto(
                         source = primaryImage,
                         contentDescription = product.name,
-                        contentScale = ContentScale.Crop,
-                        alignment = Alignment.TopCenter,
-                        modifier = Modifier.fillMaxSize()
+                        contentScale = if (isStudioAsset) ContentScale.Fit else ContentScale.Crop,
+                        alignment = if (isStudioAsset) Alignment.Center else Alignment.TopCenter,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(if (isStudioAsset) 4.dp else 0.dp)
                     )
                 } else {
                     Box(
@@ -270,7 +277,7 @@ fun ProductCard(
                     }
                 }
 
-                // Gallery count & Quick View hint bar
+                // Gallery count badge
                 if (activeGallery.size > 1) {
                     Surface(
                         modifier = Modifier
@@ -291,9 +298,44 @@ fun ProductCard(
                                 modifier = Modifier.size(13.dp)
                             )
                             Text(
-                                text = "${activeGallery.size} Photos",
+                                text = "${safeImageIdx + 1}/${activeGallery.size} Photos",
                                 color = Color.White,
                                 style = MaterialTheme.typography.labelSmall
+                            )
+                        }
+                    }
+                }
+            }
+
+            if (activeGallery.size > 1) {
+                LazyRow(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(FwwSurface),
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    itemsIndexed(activeGallery) { idx, img ->
+                        val isThumbSelected = idx == safeImageIdx
+                        Box(
+                            modifier = Modifier
+                                .size(48.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                                .border(
+                                    width = if (isThumbSelected) 2.dp else 1.dp,
+                                    color = if (isThumbSelected) FwwAccent else FwwBorder,
+                                    shape = RoundedCornerShape(8.dp)
+                                )
+                                .background(Color.White)
+                                .clickable { selectedImageIdx = idx }
+                                .padding(2.dp)
+                        ) {
+                            ProductPhoto(
+                                source = img,
+                                contentDescription = null,
+                                contentScale = ContentScale.Fit,
+                                alignment = Alignment.Center,
+                                modifier = Modifier.fillMaxSize()
                             )
                         }
                     }
@@ -366,7 +408,10 @@ fun ProductCard(
                                     .padding(2.dp)
                                     .clip(CircleShape)
                                     .background(colorOption.swatchColor)
-                                    .clickable { selectedColorIdx = idx }
+                                    .clickable {
+                                        selectedColorIdx = idx
+                                        selectedImageIdx = 0
+                                    }
                             )
                         }
                         activeColor?.let {
