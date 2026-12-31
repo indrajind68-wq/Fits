@@ -164,7 +164,7 @@ fun ShopScreen(
                     Spacer(Modifier.width(8.dp))
                     Surface(
                         onClick = {
-                            clipboard.setText(AnnotatedString("FWW25"))
+                            clipboard.setText(AnnotatedString("FW25"))
                             onCopyCoupon()
                         },
                         shape = RoundedCornerShape(99.dp),
@@ -184,7 +184,7 @@ fun ShopScreen(
                                 modifier = Modifier.size(13.dp)
                             )
                             Text(
-                                text = "CODE: FWW25",
+                                text = "CODE: FW25",
                                 color = Color.White,
                                 style = MaterialTheme.typography.labelSmall
                             )
@@ -475,7 +475,7 @@ fun ShopScreen(
                 onOpenBmi = onOpenCalculatorTab,
                 onOpenPrograms = onOpenProgramsTab,
                 onCopyCoupon = {
-                    clipboard.setText(AnnotatedString("FWW25"))
+                    clipboard.setText(AnnotatedString("FW25"))
                     onCopyCoupon()
                 }
             )
@@ -881,7 +881,7 @@ private fun StudioLookbookSection(
     ) {
         Column(modifier = Modifier.padding(horizontal = 16.dp)) {
             Text(
-                text = "FWW STUDIO GALLERY (${allEntries.size} PHOTOS)",
+                text = "FITNESS WORKS GALLERY (${allEntries.size} PHOTOS)",
                 style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Black),
                 color = FwwText
             )
@@ -999,7 +999,7 @@ private fun ReviewsSection(reviews: List<AthleteReview>) {
                 color = FwwText
             )
             Text(
-                text = "Real feedback from the FitnessWorksWorld community across India",
+                text = "Real feedback from the Fitness Works community across India",
                 style = MaterialTheme.typography.bodyMedium,
                 color = FwwMuted
             )
@@ -1071,7 +1071,7 @@ private fun FooterSection(
                 .padding(horizontal = 18.dp, vertical = 28.dp)
         ) {
             Text(
-                text = "FITNESSWORKSWORLD",
+                text = "FITNESS WORKS",
                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Black),
                 color = Color.White
             )
@@ -1137,7 +1137,7 @@ private fun FooterSection(
                         modifier = Modifier.clickable(onClick = onOpenPrograms).padding(vertical = 4.dp)
                     )
                     Text(
-                        text = "Copy Coupon FWW25",
+                        text = "Copy Coupon FW25",
                         style = MaterialTheme.typography.bodySmall,
                         color = FwwAccentCoral,
                         modifier = Modifier.clickable(onClick = onCopyCoupon).padding(vertical = 4.dp)
@@ -1160,7 +1160,7 @@ private fun FooterSection(
             )
             Spacer(Modifier.height(14.dp))
             Text(
-                text = "© 2026 FitnessWorksWorld. Built for Strength, Discipline & Everyday Fitness.",
+                text = "© 2026 Fitness Works. Built for Strength, Discipline & Everyday Fitness.",
                 style = MaterialTheme.typography.bodySmall,
                 color = FwwSlateMid
             )

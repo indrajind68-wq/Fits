@@ -256,7 +256,7 @@ fun FitnessWorksApp(
                             isExpandedWidth = isExpandedWidth,
                             formatPrice = viewModel::formatInr,
                             onCopyCoupon = {
-                                viewModel.emitMessage("Coupon FWW25 copied! 25% OFF applied automatically in cart.")
+                                viewModel.emitMessage("Coupon FW25 copied! 25% OFF applied automatically in cart.")
                             },
                             onSearchChange = viewModel::updateSearchQuery,
                             onSelectCategory = viewModel::selectCategory,
@@ -273,7 +273,7 @@ fun FitnessWorksApp(
                                 if (email.isBlank()) {
                                     viewModel.emitMessage("Please enter a valid email address.")
                                 } else {
-                                    viewModel.emitMessage("Welcome to FitnessWorksWorld! Check your inbox for FWW25.")
+                                    viewModel.emitMessage("Welcome to Fitness Works! Check your inbox for FW25.")
                                 }
                             }
                         )

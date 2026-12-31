@@ -142,12 +142,12 @@ fun OrderConfirmedDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "Thank you for training with FitnessWorksWorld.",
+                    text = "Thank you for training with Fitness Works.",
                     style = MaterialTheme.typography.bodyLarge,
                     color = FwwText
                 )
                 Text(
-                    text = "Payable Total: $totalFormatted (FWW25 25% OFF applied)",
+                    text = "Payable Total: $totalFormatted (FW25 25% OFF applied)",
                     style = MaterialTheme.typography.titleSmall,
                     color = FwwSuccess
                 )

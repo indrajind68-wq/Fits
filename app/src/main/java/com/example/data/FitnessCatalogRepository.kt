@@ -17,7 +17,7 @@ object FitnessCatalogRepository {
     val catalog: List<Product> = listOf(
         Product(
             id = 109,
-            name = "FWW Women's 2-in-1 Dual Layer Athletic Shorts",
+            name = "FW Women's 2-in-1 Dual Layer Athletic Shorts",
             category = StoreCategory.ACTIVEWEAR,
             price = 649,
             mrp = 1599,
@@ -78,7 +78,7 @@ object FitnessCatalogRepository {
         ),
         Product(
             id = 110,
-            name = "FWW Men's 2-in-1 Dual Layer Workout Shorts",
+            name = "FW Men's 2-in-1 Dual Layer Workout Shorts",
             category = StoreCategory.ACTIVEWEAR,
             price = 699,
             mrp = 1699,
@@ -139,7 +139,7 @@ object FitnessCatalogRepository {
         ),
         Product(
             id = 102,
-            name = "FWW Sculpt High-Waist Squat-Proof Leggings",
+            name = "FW Sculpt High-Waist Squat-Proof Leggings",
             category = StoreCategory.ACTIVEWEAR,
             price = 699,
             mrp = 1799,
@@ -179,7 +179,7 @@ object FitnessCatalogRepository {
         ),
         Product(
             id = 101,
-            name = "FWW Pro Compression Dry-Fit T-Shirt",
+            name = "FW Pro Compression Dry-Fit T-Shirt",
             category = StoreCategory.ACTIVEWEAR,
             price = 599,
             mrp = 1499,
@@ -247,7 +247,7 @@ object FitnessCatalogRepository {
         ),
         Product(
             id = 106,
-            name = "FWW Tapered Athletic Track Pants",
+            name = "FW Tapered Athletic Track Pants",
             category = StoreCategory.ACTIVEWEAR,
             price = 649,
             mrp = 1699,

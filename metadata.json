@@ -1,6 +1,6 @@
 {
-  "name": "FitnessWorksWorld",
-  "description": "FitnessWorksWorld — Gear, Activewear, BMI & Calorie Calculator, and Training Blueprints Android app",
+  "name": "Fitness Works",
+  "description": "Fitness Works — Gear, Activewear, BMI & Calorie Calculator, and Training Blueprints Android app",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

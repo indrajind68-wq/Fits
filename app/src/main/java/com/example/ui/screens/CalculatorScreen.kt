@@ -113,7 +113,7 @@ fun CalculatorScreen(
             Spacer(Modifier.height(10.dp))
 
             Text(
-                text = "Calculate your exact Body Mass Index (BMI), daily calorie target, and optimal protein intake in seconds—completely free for the FitnessWorksWorld community.",
+                text = "Calculate your exact Body Mass Index (BMI), daily calorie target, and optimal protein intake in seconds—completely free for the Fitness Works community.",
                 style = MaterialTheme.typography.bodyLarge,
                 color = FwwSlateLight
             )

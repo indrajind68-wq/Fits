@@ -96,10 +96,10 @@ fun BrandLogoMark(modifier: Modifier = Modifier) {
         Text(
             text = buildAnnotatedString {
                 withStyle(SpanStyle(color = FwwText, fontWeight = FontWeight.Black)) {
-                    append("FITNESSWORKS")
+                    append("FITNESS ")
                 }
                 withStyle(SpanStyle(color = FwwAccent, fontWeight = FontWeight.Black)) {
-                    append("WORLD")
+                    append("WORKS")
                 }
             },
             style = MaterialTheme.typography.titleMedium.copy(
@@ -211,7 +211,7 @@ fun ProductCard(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "FWW",
+                            text = "FW",
                             color = Color.White,
                             style = MaterialTheme.typography.headlineMedium
                         )

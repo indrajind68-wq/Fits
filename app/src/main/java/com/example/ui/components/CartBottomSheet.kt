@@ -161,7 +161,7 @@ fun CartBottomSheet(
                     CartSummaryLine("Subtotal", formatPrice(uiState.subtotal), FwwText)
                     Spacer(Modifier.height(6.dp))
                     CartSummaryLine(
-                        label = "Discount (FWW25 - 25% OFF)",
+                        label = "Discount (FW25 - 25% OFF)",
                         value = "-${formatPrice(uiState.discountAmount)}",
                         color = FwwSuccess
                     )
@@ -211,7 +211,7 @@ fun CartBottomSheet(
                                 val listText = uiState.cartItems.joinToString("\n") {
                                     "• ${it.product.name} (${it.displayVariant}) x${it.qty} = ${formatPrice(it.lineTotal)}"
                                 }
-                                val msg = "Hi FitnessWorksWorld! I want to order:\n$listText\n\nTotal after FWW25: ${formatPrice(uiState.totalPayable)}"
+                                val msg = "Hi Fitness Works! I want to order:\n$listText\n\nTotal after FW25: ${formatPrice(uiState.totalPayable)}"
                                 val uri = Uri.parse("https://wa.me/919800000000?text=${Uri.encode(msg)}")
                                 val intent = Intent(Intent.ACTION_VIEW, uri)
                                 runCatching { context.startActivity(intent) }
