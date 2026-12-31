@@ -5,7 +5,9 @@ import com.example.R
 import com.example.model.AthleteReview
 import com.example.model.Product
 import com.example.model.ProductColorOption
+import com.example.model.ProductDepartment
 import com.example.model.ProductImageSource
+import com.example.model.ProductSubCategory
 import com.example.model.StoreCategory
 import com.example.model.TrainingProgram
 
@@ -19,6 +21,8 @@ object FitnessCatalogRepository {
             id = 109,
             name = "FW Women's 2-in-1 Dual Layer Athletic Shorts",
             category = StoreCategory.ACTIVEWEAR,
+            department = ProductDepartment.WOMEN,
+            subCategory = ProductSubCategory.WOMEN_SHORTS,
             price = 649,
             mrp = 1599,
             rating = 4.9,
@@ -55,6 +59,7 @@ object FitnessCatalogRepository {
                     name = "Jet Black",
                     swatchColor = Color(0xFF18181B),
                     gallery = listOf(
+                        asset("IMG-20261231-WA0013_c0a4678d.jpg", "Dual Layer Close-Up • Jet Black"),
                         asset("IMG-20261230-WA0076_2c03c5f6.jpg", "Athlete Fit • Jet Black"),
                         asset("IMG-20261230-WA0086_787e3ec3.jpg", "Front Close-Up • Jet Black"),
                         asset("IMG-20261230-WA0081_68cf6ae0.jpg", "Back Fit • Jet Black"),
@@ -67,6 +72,7 @@ object FitnessCatalogRepository {
                     name = "Olive Green",
                     swatchColor = Color(0xFF4B5535),
                     gallery = listOf(
+                        asset("IMG-20261231-WA0017_3b37ede3.jpg", "Dual Layer Close-Up • Olive Green"),
                         asset("IMG-20261230-WA0089_fce7e5a1.jpg", "Athlete Fit • Olive Green"),
                         asset("IMG-20261230-WA0075_9b41c07b.jpg", "Back Fit • Olive Green"),
                         asset("IMG-20261230-WA0085_2f51a6d0.jpg", "2-in-1 Dual Layer Features"),
@@ -77,9 +83,41 @@ object FitnessCatalogRepository {
             )
         ),
         Product(
+            id = 113,
+            name = "FW Women's 2-in-1 Pleated Athletic Skort",
+            category = StoreCategory.ACTIVEWEAR,
+            department = ProductDepartment.WOMEN,
+            subCategory = ProductSubCategory.WOMEN_SHORTS,
+            price = 749,
+            mrp = 1799,
+            rating = 4.9,
+            badge = "NEW",
+            variants = listOf("XS", "S", "M", "L", "XL"),
+            description = "Flared high-waist athletic skort with built-in compression shorts for tennis, running, and high-mobility studio workouts.",
+            highlights = listOf(
+                "2-in-1 pleated skirt with inner compression shorts",
+                "High-rise contoured waistband",
+                "Lightweight 4-way stretch breathable knit"
+            ),
+            gallery = listOf(
+                asset("IMG-20261231-WA0020_9ef1952b.jpg", "2-in-1 Pleated Skort • Jet Black")
+            ),
+            colorOptions = listOf(
+                ProductColorOption(
+                    name = "Jet Black",
+                    swatchColor = Color(0xFF18181B),
+                    gallery = listOf(
+                        asset("IMG-20261231-WA0020_9ef1952b.jpg", "2-in-1 Pleated Skort • Jet Black")
+                    )
+                )
+            )
+        ),
+        Product(
             id = 110,
             name = "FW Men's 2-in-1 Dual Layer Workout Shorts",
             category = StoreCategory.ACTIVEWEAR,
+            department = ProductDepartment.MENS,
+            subCategory = ProductSubCategory.SHORTS,
             price = 699,
             mrp = 1699,
             rating = 4.9,
@@ -93,7 +131,8 @@ object FitnessCatalogRepository {
             ),
             gallery = listOf(
                 asset("IMG-20261230-WA0062_d1d5384f.jpg", "Built For More • Charcoal Grey"),
-                asset("IMG-20261230-WA0060_858b62c1.jpg", "Hidden Inner Phone Pocket"),
+                asset("IMG-20261231-WA0026_7d7d268c.jpg", "Hidden Phone Pocket • Heather Grey"),
+                asset("IMG-20261230-WA0060_858b62c1.jpg", "Inner Phone Pocket Close-Up"),
                 asset("IMG-20261230-WA0061_7684806c.jpg", "Elite Athlete • Detail Callouts"),
                 asset("IMG-20261230-WA0058_c86c0a15.jpg", "Knit Liner Technology"),
                 asset("IMG-20261230-WA0059_bfaef105.jpg", "Split-Hem Design • Charcoal"),
@@ -108,7 +147,8 @@ object FitnessCatalogRepository {
                     swatchColor = Color(0xFF4B5563),
                     gallery = listOf(
                         asset("IMG-20261230-WA0062_d1d5384f.jpg", "Built For More • Charcoal Grey"),
-                        asset("IMG-20261230-WA0060_858b62c1.jpg", "Hidden Inner Phone Pocket"),
+                        asset("IMG-20261231-WA0026_7d7d268c.jpg", "Hidden Phone Pocket • Heather Grey"),
+                        asset("IMG-20261230-WA0060_858b62c1.jpg", "Inner Phone Pocket Close-Up"),
                         asset("IMG-20261230-WA0061_7684806c.jpg", "Elite Athlete • Detail Callouts"),
                         asset("IMG-20261230-WA0058_c86c0a15.jpg", "Knit Liner Technology"),
                         asset("IMG-20261230-WA0059_bfaef105.jpg", "Split-Hem Design • Charcoal"),
@@ -122,8 +162,18 @@ object FitnessCatalogRepository {
                     name = "Jet Black",
                     swatchColor = Color(0xFF111827),
                     gallery = listOf(
+                        asset("IMG-20261231-WA0008_de75eb94.jpg", "Inner Phone Pocket • Jet Black"),
                         asset("IMG-20261230-WA0051_d9b7e6ac.jpg", "Dual Layer • Jet Black"),
                         asset("IMG-20261230-WA0060_858b62c1.jpg", "Hidden Inner Phone Pocket"),
+                        asset("IMG-20261230-WA0063_b25b7c90.jpg", "Men's Shorts Size Chart & Measure Guide")
+                    )
+                ),
+                ProductColorOption(
+                    name = "Crisp White",
+                    swatchColor = Color(0xFFF3F4F6),
+                    gallery = listOf(
+                        asset("IMG-20261231-WA0016_ebba7ee8.jpg", "Premium Dual Shorts • Crisp White"),
+                        asset("IMG-20261231-WA0025_da8ade17.jpg", "Compression & Dual Shorts Collection"),
                         asset("IMG-20261230-WA0063_b25b7c90.jpg", "Men's Shorts Size Chart & Measure Guide")
                     )
                 ),
@@ -141,12 +191,14 @@ object FitnessCatalogRepository {
             id = 102,
             name = "FW Sculpt High-Waist Squat-Proof Leggings",
             category = StoreCategory.ACTIVEWEAR,
+            department = ProductDepartment.WOMEN,
+            subCategory = ProductSubCategory.LEGGINGS,
             price = 699,
             mrp = 1799,
             rating = 4.9,
             badge = "BEST",
             variants = listOf("S", "M", "L", "XL", "XXL"),
-            description = "Zero-transparency high-rise maroon leggings crafted from a buttery-soft polyester-spandex blend with 4-way stretch, core support, and quick-dry comfort.",
+            description = "Zero-transparency high-rise leggings crafted from a buttery-soft polyester-spandex blend with 4-way stretch, core support, and quick-dry comfort.",
             highlights = listOf(
                 "High-waist tummy & core support waistband",
                 "4-way stretch polyester + spandex blend",
@@ -174,23 +226,188 @@ object FitnessCatalogRepository {
                         asset("IMG-20261230-WA0069_fd860592.jpg", "Gym Lifestyle • Strong Today"),
                         asset("IMG-20261230-WA0071_2421ee6f.jpg", "Women's Leggings Size Chart")
                     )
+                ),
+                ProductColorOption(
+                    name = "Jet Black",
+                    swatchColor = Color(0xFF18181B),
+                    gallery = listOf(
+                        asset("IMG-20261231-WA0019_f56e28d7.jpg", "Front Fit • Jet Black"),
+                        asset("IMG-20261231-WA0014_c66f29e6.jpg", "Women's Performance Leggings Editorial"),
+                        asset("IMG-20261230-WA0071_2421ee6f.jpg", "Women's Leggings Size Chart")
+                    )
+                )
+            )
+        ),
+        Product(
+            id = 114,
+            name = "FW Women's High-Waist Pocket Flare Leggings",
+            category = StoreCategory.ACTIVEWEAR,
+            department = ProductDepartment.WOMEN,
+            subCategory = ProductSubCategory.LEGGINGS,
+            price = 899,
+            mrp = 2099,
+            rating = 4.9,
+            badge = "NEW",
+            variants = listOf("XS", "S", "M", "L", "XL"),
+            description = "Clean-line high-rise flared yoga & gym leggings with deep side thigh pocket and sculpted silhouette.",
+            highlights = listOf(
+                "High-rise sculpted waistband & flare hem",
+                "Deep side pocket for smartphone & cards",
+                "Squat-proof 4-way stretch studio fabric"
+            ),
+            gallery = listOf(
+                asset("IMG-20261231-WA0012_15c20bd0.jpg", "Pocket Flare Leggings • Jet Black"),
+                asset("IMG-20261231-WA0009_48a74c69.jpg", "Women's Flare Leggings Showcase")
+            ),
+            colorOptions = listOf(
+                ProductColorOption(
+                    name = "Jet Black",
+                    swatchColor = Color(0xFF18181B),
+                    gallery = listOf(
+                        asset("IMG-20261231-WA0012_15c20bd0.jpg", "Pocket Flare Leggings • Jet Black"),
+                        asset("IMG-20261231-WA0009_48a74c69.jpg", "Women's Flare Leggings Showcase")
+                    )
                 )
             )
         ),
         Product(
             id = 101,
-            name = "FW Pro Compression Dry-Fit T-Shirt",
+            name = "FW Pro Compression Full-Sleeve Dry-Fit T-Shirt",
             category = StoreCategory.ACTIVEWEAR,
+            department = ProductDepartment.MENS,
+            subCategory = ProductSubCategory.T_SHIRTS,
             price = 599,
             mrp = 1499,
             rating = 4.9,
             badge = "HOT",
-            variants = listOf("S", "M", "L", "XL"),
-            description = "4-way stretch moisture-wicking compression tee built for intense lifting and cardio.",
+            variants = listOf("S", "M", "L", "XL", "XXL"),
+            description = "4-way stretch moisture-wicking compression tee built for intense lifting, pump-fit aesthetics, and cardio.",
+            highlights = listOf(
+                "Second-skin athletic compression fit",
+                "Rapid-dry breathable moisture-wicking knit",
+                "Flatlock chafe-free shoulder seams"
+            ),
+            gallery = listOf(
+                asset("IMG-20261231-WA0018_4afc6e10.jpg", "Full-Sleeve Compression • Jet Black"),
+                asset("IMG-20261231-WA0025_da8ade17.jpg", "Compression & Shorts Features")
+            ),
+            colorOptions = listOf(
+                ProductColorOption(
+                    name = "Jet Black",
+                    swatchColor = Color(0xFF111827),
+                    gallery = listOf(
+                        asset("IMG-20261231-WA0018_4afc6e10.jpg", "Full-Sleeve Compression • Jet Black"),
+                        asset("IMG-20261231-WA0025_da8ade17.jpg", "Compression & Shorts Features")
+                    )
+                ),
+                ProductColorOption(
+                    name = "Charcoal Black",
+                    swatchColor = Color(0xFF27272A),
+                    gallery = listOf(
+                        asset("IMG-20261231-WA0021_f9063f00.jpg", "Full-Sleeve Compression • Charcoal"),
+                        asset("IMG-20261231-WA0025_da8ade17.jpg", "Compression & Shorts Features")
+                    )
+                )
+            )
+        ),
+        Product(
+            id = 115,
+            name = "FW Men's Performance Sleeveless Tank",
+            category = StoreCategory.ACTIVEWEAR,
+            department = ProductDepartment.MENS,
+            subCategory = ProductSubCategory.T_SHIRTS,
+            price = 499,
+            mrp = 1199,
+            rating = 4.8,
+            badge = "NEW",
+            variants = listOf("S", "M", "L", "XL", "XXL"),
+            description = "Ultra-breathable dry-fit gym tank top with athletic armhole cut for unrestricted shoulder & chest workouts.",
+            highlights = listOf(
+                "Sweat-wicking featherlight knit",
+                "Athletic armhole cut for full range of motion",
+                "Signature FW chest emblem"
+            ),
+            gallery = listOf(
+                asset("IMG-20261231-WA0015_05a12ff5.jpg", "Performance Tank • Optic White"),
+                asset("IMG-20261231-WA0010_2eb43758.jpg", "Men's Performance Tank Showcase")
+            ),
+            colorOptions = listOf(
+                ProductColorOption(
+                    name = "Optic White",
+                    swatchColor = Color(0xFFF8FAFC),
+                    gallery = listOf(
+                        asset("IMG-20261231-WA0015_05a12ff5.jpg", "Performance Tank • Optic White"),
+                        asset("IMG-20261231-WA0010_2eb43758.jpg", "Men's Performance Tank Showcase")
+                    )
+                ),
+                ProductColorOption(
+                    name = "Jet Black",
+                    swatchColor = Color(0xFF18181B),
+                    gallery = listOf(
+                        asset("IMG-20261231-WA0010_2eb43758.jpg", "Performance Tank • Jet Black"),
+                        asset("IMG-20261231-WA0015_05a12ff5.jpg", "Performance Tank • Optic White")
+                    )
+                )
+            )
+        ),
+        Product(
+            id = 111,
+            name = "FW Heavyweight Performance Gym Hoodie",
+            category = StoreCategory.ACTIVEWEAR,
+            department = ProductDepartment.MENS,
+            subCategory = ProductSubCategory.HOODIES,
+            price = 1199,
+            mrp = 2499,
+            rating = 4.9,
+            badge = "NEW",
+            variants = listOf("S", "M", "L", "XL", "XXL"),
+            description = "380 GSM French-terry athletic gym hoodie with dropped shoulder pump-fit and warm-up stretch.",
             gallery = listOf(
                 ProductImageSource.Remote(
-                    "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80",
-                    "Compression Fit"
+                    "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80",
+                    "Mens Performance Hoodie"
+                )
+            )
+        ),
+        Product(
+            id = 112,
+            name = "FW Women's Activewear T-Shirt & Full-Sleeve Top",
+            category = StoreCategory.ACTIVEWEAR,
+            department = ProductDepartment.WOMEN,
+            subCategory = ProductSubCategory.CROP_TOP_TEES,
+            price = 549,
+            mrp = 1299,
+            rating = 4.9,
+            badge = "HOT",
+            variants = listOf("XS", "S", "M", "L", "XL"),
+            description = "Lightweight, breathable women's fitted athletic t-shirt and full-sleeve compression tee for gym & all-day wear.",
+            highlights = listOf(
+                "Available in Short Sleeve & Full Sleeve options",
+                "Contoured dry-fit sweat-wicking stretch fabric",
+                "Signature FW Fitness Works emblem"
+            ),
+            gallery = listOf(
+                asset("IMG-20261231-WA0011_e955088f.jpg", "Short-Sleeve Tee • Jet Black"),
+                asset("IMG-20261231-WA0024_69c60260.jpg", "Women's T-Shirt Editorial"),
+                asset("IMG-20261231-WA0022_63e1d6f7.jpg", "Full-Sleeve Top • Jet Black"),
+                asset("IMG-20261231-WA0023_9f0a139b.jpg", "Full Sleeves T-Shirt Editorial")
+            ),
+            colorOptions = listOf(
+                ProductColorOption(
+                    name = "Short Sleeve • Black",
+                    swatchColor = Color(0xFF18181B),
+                    gallery = listOf(
+                        asset("IMG-20261231-WA0011_e955088f.jpg", "Short-Sleeve Tee • Jet Black"),
+                        asset("IMG-20261231-WA0024_69c60260.jpg", "Women's T-Shirt Editorial")
+                    )
+                ),
+                ProductColorOption(
+                    name = "Full Sleeve • Black",
+                    swatchColor = Color(0xFF374151),
+                    gallery = listOf(
+                        asset("IMG-20261231-WA0022_63e1d6f7.jpg", "Full-Sleeve Top • Jet Black"),
+                        asset("IMG-20261231-WA0023_9f0a139b.jpg", "Full Sleeves T-Shirt Editorial")
+                    )
                 )
             )
         ),
@@ -249,6 +466,8 @@ object FitnessCatalogRepository {
             id = 106,
             name = "FW Tapered Athletic Track Pants",
             category = StoreCategory.ACTIVEWEAR,
+            department = ProductDepartment.MENS,
+            subCategory = ProductSubCategory.TRACK_PANT,
             price = 649,
             mrp = 1699,
             rating = 4.7,
@@ -304,7 +523,7 @@ object FitnessCatalogRepository {
             tag = "12 Weeks • Muscle Gain",
             title = "Push-Pull-Legs Hypertrophy",
             summary = "6-day progressive overload split focused on compound strength and aesthetic muscle growth.",
-            imageRes = R.drawable.img_program_ppl_1798695624904,
+            imageRes = R.drawable.img_program_ppl_1798717128727,
             schedule = listOf(
                 "Mon & Thu — Push (Bench Press 4x6-8, Overhead Press 3x8, Lateral Raises 4x12-15)",
                 "Tue & Fri — Pull (Deadlifts 3x5, Weighted Pull-Ups 4x8, Barbell Rows 4x10)",
@@ -318,7 +537,7 @@ object FitnessCatalogRepository {
             tag = "8 Weeks • Fat Shred",
             title = "Metabolic Conditioning & Core",
             summary = "High-tempo kettlebell, dumbbell, and HIIT circuits to torch stubborn fat while keeping strength.",
-            imageRes = R.drawable.img_program_hiit_1798695625896,
+            imageRes = R.drawable.img_program_hiit_1798717128437,
             schedule = listOf(
                 "Day 1 — Full-Body Dumbbell EMOM (40s Work / 20s Rest x 5 Rounds)",
                 "Day 2 — Upper Strength + Core Tabata Circuit",
@@ -333,7 +552,7 @@ object FitnessCatalogRepository {
             tag = "6 Weeks • Home Fitness",
             title = "Resistance Band Full-Body Flow",
             summary = "Zero-gym home routine using resistance bands and bodyweight for flexibility and lean tone.",
-            imageRes = R.drawable.img_program_bands_1798695625140,
+            imageRes = R.drawable.img_program_bands_1798717129406,
             schedule = listOf(
                 "Mon & Thu — Upper Push/Pull (Band Chest Press, Seated Row, Face Pulls 3x15)",
                 "Tue & Fri — Lower Sculpt (Banded Squats, Glute Bridges, Lateral Walks 4x15)",

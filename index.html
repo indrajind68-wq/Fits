@@ -141,10 +141,11 @@
     nav.desktop-menu {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 18px;
     }
 
-    nav.desktop-menu a {
+    nav.desktop-menu > a,
+    nav.desktop-menu .nav-trigger {
       font-size: 13px;
       font-weight: 700;
       text-transform: uppercase;
@@ -152,10 +153,92 @@
       color: var(--text);
       transition: var(--transition);
       position: relative;
-      padding: 8px 0;
+      padding: 8px 11px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
-    nav.desktop-menu a:hover { color: var(--accent); }
+    nav.desktop-menu > a:hover,
+    nav.desktop-menu > a.nav-active,
+    nav.desktop-menu .nav-trigger:hover,
+    .nav-dropdown.open .nav-trigger {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .nav-chevron {
+      width: 13px;
+      height: 13px;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-dropdown:hover .nav-chevron,
+    .nav-dropdown.open .nav-chevron {
+      transform: rotate(180deg);
+    }
+
+    .nav-sub-menu {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      min-width: 215px;
+      background: #141418;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      box-shadow: 0 22px 48px rgba(11, 14, 20, 0.28);
+      padding: 6px 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      z-index: 150;
+      overflow: hidden;
+    }
+
+    .nav-dropdown:hover .nav-sub-menu,
+    .nav-dropdown.open .nav-sub-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .nav-sub-item {
+      width: 100%;
+      text-align: left;
+      padding: 12px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #f8fafc;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .nav-sub-item:last-child {
+      border-bottom: none;
+    }
+
+    .nav-sub-item:hover {
+      background: rgba(255, 59, 31, 0.18);
+      color: #ff8a78;
+      padding-left: 22px;
+    }
+
+    .nav-sub-item.is-all {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #ff8a78;
+      background: rgba(255, 255, 255, 0.04);
+    }
 
     .nav-actions {
       display: flex;
@@ -567,6 +650,45 @@
       font-size: 13px;
       font-weight: 600;
       outline: none;
+    }
+
+    .subfilter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: -16px 0 26px;
+      padding: 10px 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .subfilter-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      margin-right: 4px;
+    }
+
+    .dept-pill {
+      padding: 6px 13px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: var(--transition);
+    }
+
+    .dept-pill:hover,
+    .dept-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
     }
 
     /* ================= PRODUCT CARDS ================= */
@@ -1322,21 +1444,73 @@
     .mobile-drawer {
       position: fixed;
       top: 0;
-      left: -290px;
-      width: 275px;
+      left: -310px;
+      width: 295px;
       height: 100vh;
       background: #fff;
       z-index: 220;
-      padding: 24px 20px;
+      padding: 22px 18px 36px;
+      overflow-y: auto;
       transition: left 0.3s ease;
     }
     .mobile-drawer.open { left: 0; }
-    .mobile-drawer a {
+    .mobile-drawer > a,
+    .mobile-menu-link {
       display: block;
+      width: 100%;
+      text-align: left;
       padding: 12px 0;
       border-bottom: 1px solid var(--border);
       font-weight: 700;
       font-size: 14px;
+      color: var(--text);
+    }
+    .mobile-product-group {
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .mobile-product-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--dark);
+      padding-bottom: 6px;
+    }
+    .mobile-dept-title {
+      display: block;
+      width: 100%;
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      margin: 10px 0 4px;
+    }
+    .mobile-sub-list {
+      display: flex;
+      flex-direction: column;
+      padding-left: 10px;
+      border-left: 2px solid var(--surface-2);
+      gap: 2px;
+    }
+    .mobile-sub-link {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 7px 8px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      transition: var(--transition);
+    }
+    .mobile-sub-link:hover {
+      background: var(--surface);
+      color: var(--accent);
     }
 
     /* Toast */
@@ -1411,13 +1585,40 @@
       </a>
 
       <nav class="desktop-menu">
-        <a href="#home">Home</a>
-        <a href="#shop" onclick="filterGear('all')">Shop All</a>
-        <a href="#shop" onclick="filterGear('Activewear')">Activewear</a>
-        <a href="#lookbook">All 34 Photos</a>
-        <a href="#calculator">BMI & Calories</a>
-        <a href="#programs">Programs</a>
-        <a href="#footer">Contact</a>
+        <a href="#home" class="nav-active" onclick="closeNavDropdowns()">Home</a>
+        <a href="#shop" onclick="selectProductMenu('all', 'all', 'all')">Products</a>
+
+        <div class="nav-dropdown" id="mens-nav-dropdown">
+          <button type="button" class="nav-trigger" onclick="toggleNavDropdown('mens-nav-dropdown', event)" aria-expanded="false">
+            Mens
+            <svg class="nav-chevron" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-sub-menu">
+            <button type="button" class="nav-sub-item" onclick="selectProductMenu('Mens', 'T-shirts')"><span>T-Shirts</span><span>›</span></button>
+            <button type="button" class="nav-sub-item" onclick="selectProductMenu('Mens', 'Hoodies')"><span>Hoodies</span><span>›</span></button>
+            <button type="button" class="nav-sub-item" onclick="selectProductMenu('Mens', 'Shorts')"><span>Shorts</span><span>›</span></button>
+            <button type="button" class="nav-sub-item" onclick="selectProductMenu('Mens', 'Track pant')"><span>Track Pant</span><span>›</span></button>
+            <button type="button" class="nav-sub-item is-all" onclick="selectProductMenu('Mens', 'all')"><span>View All Mens</span><span>→</span></button>
+          </div>
+        </div>
+
+        <div class="nav-dropdown" id="women-nav-dropdown">
+          <button type="button" class="nav-trigger" onclick="toggleNavDropdown('women-nav-dropdown', event)" aria-expanded="false">
+            Women
+            <svg class="nav-chevron" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-sub-menu">
+            <button type="button" class="nav-sub-item" onclick="selectProductMenu('Women', 'Women shorts')"><span>WomenShorts</span><span>›</span></button>
+            <button type="button" class="nav-sub-item" onclick="selectProductMenu('Women', 'Leggings')"><span>Leggings</span><span>›</span></button>
+            <button type="button" class="nav-sub-item" onclick="selectProductMenu('Women', 'Crop top/T-shirts')"><span>T-Shirts/CropTop</span><span>›</span></button>
+            <button type="button" class="nav-sub-item is-all" onclick="selectProductMenu('Women', 'all')"><span>View All Women</span><span>→</span></button>
+          </div>
+        </div>
+
+        <a href="#lookbook" onclick="closeNavDropdowns()">Gallery (53)</a>
+        <a href="#calculator" onclick="closeNavDropdowns()">BMI & Calories</a>
+        <a href="#programs" onclick="closeNavDropdowns()">Programs</a>
+        <a href="#footer" onclick="closeNavDropdowns()">Contact</a>
       </nav>
 
       <div class="nav-actions">
@@ -1454,7 +1655,7 @@
 
         <div class="hero-ctas">
           <a href="#shop" class="btn-primary">Shop Gear & Apparel →</a>
-          <a href="#lookbook" class="btn-ghost-light">View All 34 Photos</a>
+          <a href="#lookbook" class="btn-ghost-light">View All 53 Photos</a>
         </div>
 
         <div class="hero-metrics">
@@ -1582,27 +1783,43 @@
         </select>
       </div>
 
+      <!-- Mens / Women Sub-Category Filter Strip -->
+      <div class="subfilter-bar" id="dept-filter-bar">
+        <span class="subfilter-label">Browse:</span>
+        <button class="dept-pill active" data-dept="all" data-sub="all" onclick="selectProductMenu('all', 'all', 'all')">All</button>
+        <button class="dept-pill" data-dept="Mens" data-sub="all" onclick="selectProductMenu('Mens', 'all')">Mens</button>
+        <button class="dept-pill" data-dept="Mens" data-sub="T-shirts" onclick="selectProductMenu('Mens', 'T-shirts')">T-Shirts</button>
+        <button class="dept-pill" data-dept="Mens" data-sub="Hoodies" onclick="selectProductMenu('Mens', 'Hoodies')">Hoodies</button>
+        <button class="dept-pill" data-dept="Mens" data-sub="Shorts" onclick="selectProductMenu('Mens', 'Shorts')">Shorts</button>
+        <button class="dept-pill" data-dept="Mens" data-sub="Track pant" onclick="selectProductMenu('Mens', 'Track pant')">Track Pant</button>
+        <button class="dept-pill" data-dept="Women" data-sub="all" onclick="selectProductMenu('Women', 'all')">Women</button>
+        <button class="dept-pill" data-dept="Women" data-sub="Women shorts" onclick="selectProductMenu('Women', 'Women shorts')">WomenShorts</button>
+        <button class="dept-pill" data-dept="Women" data-sub="Leggings" onclick="selectProductMenu('Women', 'Leggings')">Leggings</button>
+        <button class="dept-pill" data-dept="Women" data-sub="Crop top/T-shirts" onclick="selectProductMenu('Women', 'Crop top/T-shirts')">T-Shirts/CropTop</button>
+      </div>
+
       <!-- Products Grid -->
       <div class="products-grid" id="store-grid"></div>
     </div>
   </section>
 
-  <!-- COMPLETE 34-PHOTO LOOKBOOK & SIZE GUIDES -->
+  <!-- COMPLETE 53-PHOTO LOOKBOOK & SIZE GUIDES -->
   <section class="lookbook-section" id="lookbook">
     <div class="container">
       <div class="sec-head">
         <div>
-          <h2>📸 Fitness Works Official Photo Gallery & Size Guides</h2>
+          <h2>📸 Fitness Works Official Studio Gallery (53 Photos)</h2>
           <p>Every angle, color variant, feature breakdown, and size chart from our studio collection</p>
         </div>
       </div>
 
       <div class="toolbar" style="background:#fff;">
         <div class="pill-group" id="look-filters">
-          <button class="filter-pill active" onclick="filterLookbook('all', this)">All Photos (34)</button>
-          <button class="filter-pill" onclick="filterLookbook('women-shorts', this)">Women's 2-in-1 Shorts (16)</button>
-          <button class="filter-pill" onclick="filterLookbook('men-shorts', this)">Men's 2-in-1 Shorts (11)</button>
-          <button class="filter-pill" onclick="filterLookbook('leggings', this)">Sculpt Leggings (7)</button>
+          <button class="filter-pill active" onclick="filterLookbook('all', this)">All Photos (53)</button>
+          <button class="filter-pill" onclick="filterLookbook('women-shorts', this)">WomenShorts (19)</button>
+          <button class="filter-pill" onclick="filterLookbook('men-shorts', this)">Men's Shorts (14)</button>
+          <button class="filter-pill" onclick="filterLookbook('leggings', this)">Leggings (11)</button>
+          <button class="filter-pill" onclick="filterLookbook('tees-tops', this)">T-Shirts & Tanks (9)</button>
           <button class="filter-pill" onclick="filterLookbook('guides', this)">Size & Feature Guides</button>
         </div>
       </div>
@@ -1775,7 +1992,7 @@
           <h4>Shop Categories</h4>
           <ul>
             <li><a href="#shop" onclick="filterGear('Activewear')">Men & Women Activewear</a></li>
-            <li><a href="#lookbook">All 34 Studio Photos</a></li>
+            <li><a href="#lookbook">All 53 Studio Photos</a></li>
             <li><a href="#shop" onclick="filterGear('Equipment')">Home Gym Equipment</a></li>
             <li><a href="#shop" onclick="filterGear('Accessories')">Belts, Gloves & Straps</a></li>
             <li><a href="#shop" onclick="filterGear('Nutrition')">Shakers & Hydration</a></li>
@@ -1840,9 +2057,30 @@
       <button onclick="toggleMobileNav()" style="font-size:22px;">×</button>
     </div>
     <a href="#home" onclick="toggleMobileNav()">Home</a>
-    <a href="#shop" onclick="filterGear('all'); toggleMobileNav()">Shop All Gear</a>
-    <a href="#shop" onclick="filterGear('Activewear'); toggleMobileNav()">Activewear</a>
-    <a href="#lookbook" onclick="toggleMobileNav()">All 34 Studio Photos</a>
+
+    <div class="mobile-product-group">
+      <button type="button" class="mobile-product-heading" onclick="selectProductMenu('all', 'all', 'all'); toggleMobileNav()">
+        <span>Products</span>
+        <span style="font-size:12px; color:var(--accent);">All →</span>
+      </button>
+
+      <button type="button" class="mobile-dept-title" onclick="selectProductMenu('Mens', 'all'); toggleMobileNav()">Mens</button>
+      <div class="mobile-sub-list">
+        <button type="button" class="mobile-sub-link" onclick="selectProductMenu('Mens', 'T-shirts'); toggleMobileNav()">T-Shirts</button>
+        <button type="button" class="mobile-sub-link" onclick="selectProductMenu('Mens', 'Hoodies'); toggleMobileNav()">Hoodies</button>
+        <button type="button" class="mobile-sub-link" onclick="selectProductMenu('Mens', 'Shorts'); toggleMobileNav()">Shorts</button>
+        <button type="button" class="mobile-sub-link" onclick="selectProductMenu('Mens', 'Track pant'); toggleMobileNav()">Track Pant</button>
+      </div>
+
+      <button type="button" class="mobile-dept-title" onclick="selectProductMenu('Women', 'all'); toggleMobileNav()">Women</button>
+      <div class="mobile-sub-list">
+        <button type="button" class="mobile-sub-link" onclick="selectProductMenu('Women', 'Women shorts'); toggleMobileNav()">WomenShorts</button>
+        <button type="button" class="mobile-sub-link" onclick="selectProductMenu('Women', 'Leggings'); toggleMobileNav()">Leggings</button>
+        <button type="button" class="mobile-sub-link" onclick="selectProductMenu('Women', 'Crop top/T-shirts'); toggleMobileNav()">T-Shirts/CropTop</button>
+      </div>
+    </div>
+
+    <a href="#lookbook" onclick="toggleMobileNav()">All 53 Studio Photos</a>
     <a href="#shop" onclick="filterGear('Equipment'); toggleMobileNav()">Gym Equipment</a>
     <a href="#calculator" onclick="toggleMobileNav()">BMI & Calorie Tool</a>
     <a href="#programs" onclick="toggleMobileNav()">Training Plans</a>
@@ -1868,12 +2106,14 @@
       isGuide
     });
 
-    // ================= PRODUCT CATALOG (ALL 34 UPLOADED PHOTOS) =================
+    // ================= PRODUCT CATALOG (ALL 53 STUDIO PHOTOS) =================
     const catalog = [
       {
         id: 109,
         name: "FW Women's 2-in-1 Dual Layer Athletic Shorts",
         category: "Activewear",
+        gender: "Women",
+        subCat: "Women shorts",
         price: 649,
         mrp: 1599,
         rating: 4.9,
@@ -1899,6 +2139,7 @@
             name: "Jet Black",
             hex: "#18181b",
             gallery: [
+              pImg("IMG-20261231-WA0013_c0a4678d.jpg", "Dual Layer Close-Up • Jet Black"),
               pImg("IMG-20261230-WA0076_2c03c5f6.jpg", "Athlete Fit • Jet Black"),
               pImg("IMG-20261230-WA0086_787e3ec3.jpg", "Front Close-Up • Jet Black"),
               pImg("IMG-20261230-WA0081_68cf6ae0.jpg", "Back Fit • Jet Black"),
@@ -1911,6 +2152,7 @@
             name: "Olive Green",
             hex: "#4b5535",
             gallery: [
+              pImg("IMG-20261231-WA0017_3b37ede3.jpg", "Dual Layer Close-Up • Olive Green"),
               pImg("IMG-20261230-WA0089_fce7e5a1.jpg", "Athlete Fit • Olive Green"),
               pImg("IMG-20261230-WA0075_9b41c07b.jpg", "Back Fit • Olive Green"),
               pImg("IMG-20261230-WA0085_2f51a6d0.jpg", "2-in-1 Dual Layer Features", true),
@@ -1921,9 +2163,35 @@
         ]
       },
       {
+        id: 113,
+        name: "FW Women's 2-in-1 Pleated Athletic Skort",
+        category: "Activewear",
+        gender: "Women",
+        subCat: "Women shorts",
+        price: 749,
+        mrp: 1799,
+        rating: 4.9,
+        badge: "NEW",
+        isStudio: true,
+        variants: ["XS", "S", "M", "L", "XL"],
+        image: IMG_BASE + "IMG-20261231-WA0020_9ef1952b.jpg",
+        desc: "Flared high-waist athletic skort with built-in compression shorts for tennis, running, and high-mobility studio workouts.",
+        colors: [
+          {
+            name: "Jet Black",
+            hex: "#18181b",
+            gallery: [
+              pImg("IMG-20261231-WA0020_9ef1952b.jpg", "2-in-1 Pleated Skort • Jet Black")
+            ]
+          }
+        ]
+      },
+      {
         id: 110,
         name: "FW Men's 2-in-1 Dual Layer Workout Shorts",
         category: "Activewear",
+        gender: "Mens",
+        subCat: "Shorts",
         price: 699,
         mrp: 1699,
         rating: 4.9,
@@ -1938,7 +2206,8 @@
             hex: "#4b5563",
             gallery: [
               pImg("IMG-20261230-WA0062_d1d5384f.jpg", "Built For More • Charcoal Grey"),
-              pImg("IMG-20261230-WA0060_858b62c1.jpg", "Hidden Inner Phone Pocket", true),
+              pImg("IMG-20261231-WA0026_7d7d268c.jpg", "Hidden Phone Pocket • Heather Grey", true),
+              pImg("IMG-20261230-WA0060_858b62c1.jpg", "Inner Phone Pocket Close-Up", true),
               pImg("IMG-20261230-WA0061_7684806c.jpg", "Elite Athlete • Detail Callouts", true),
               pImg("IMG-20261230-WA0058_c86c0a15.jpg", "Knit Liner Technology", true),
               pImg("IMG-20261230-WA0059_bfaef105.jpg", "Split-Hem Design • Charcoal"),
@@ -1952,8 +2221,18 @@
             name: "Jet Black",
             hex: "#111827",
             gallery: [
+              pImg("IMG-20261231-WA0008_de75eb94.jpg", "Inner Phone Pocket • Jet Black", true),
               pImg("IMG-20261230-WA0051_d9b7e6ac.jpg", "Dual Layer • Jet Black"),
               pImg("IMG-20261230-WA0060_858b62c1.jpg", "Hidden Inner Phone Pocket", true),
+              pImg("IMG-20261230-WA0063_b25b7c90.jpg", "Men's Shorts Size Chart", true)
+            ]
+          },
+          {
+            name: "Crisp White",
+            hex: "#f3f4f6",
+            gallery: [
+              pImg("IMG-20261231-WA0016_ebba7ee8.jpg", "Premium Dual Shorts • Crisp White"),
+              pImg("IMG-20261231-WA0025_da8ade17.jpg", "Compression & Dual Shorts Collection", true),
               pImg("IMG-20261230-WA0063_b25b7c90.jpg", "Men's Shorts Size Chart", true)
             ]
           },
@@ -1971,6 +2250,8 @@
         id: 102,
         name: "FW Sculpt High-Waist Squat-Proof Leggings",
         category: "Activewear",
+        gender: "Women",
+        subCat: "Leggings",
         price: 699,
         mrp: 1799,
         rating: 4.9,
@@ -1978,7 +2259,7 @@
         isStudio: true,
         variants: ["S", "M", "L", "XL", "XXL"],
         image: IMG_BASE + "IMG-20261230-WA0072_269eb2b3.jpg",
-        desc: "Zero-transparency high-rise maroon leggings with buttery soft polyester-spandex stretch, 4-way mobility, and breathable quick-dry comfort.",
+        desc: "Zero-transparency high-rise leggings with buttery soft polyester-spandex stretch, 4-way mobility, and breathable quick-dry comfort.",
         colors: [
           {
             name: "Deep Maroon",
@@ -1992,20 +2273,155 @@
               pImg("IMG-20261230-WA0069_fd860592.jpg", "Gym Lifestyle • Strong Today"),
               pImg("IMG-20261230-WA0071_2421ee6f.jpg", "Women's Leggings Size Chart", true)
             ]
+          },
+          {
+            name: "Jet Black",
+            hex: "#18181b",
+            gallery: [
+              pImg("IMG-20261231-WA0019_f56e28d7.jpg", "Front Fit • Jet Black"),
+              pImg("IMG-20261231-WA0014_c66f29e6.jpg", "Women's Performance Leggings Editorial"),
+              pImg("IMG-20261230-WA0071_2421ee6f.jpg", "Women's Leggings Size Chart", true)
+            ]
+          }
+        ]
+      },
+      {
+        id: 114,
+        name: "FW Women's High-Waist Pocket Flare Leggings",
+        category: "Activewear",
+        gender: "Women",
+        subCat: "Leggings",
+        price: 899,
+        mrp: 2099,
+        rating: 4.9,
+        badge: "NEW",
+        isStudio: true,
+        variants: ["XS", "S", "M", "L", "XL"],
+        image: IMG_BASE + "IMG-20261231-WA0012_15c20bd0.jpg",
+        desc: "Clean-line high-rise flared yoga & gym leggings with deep side thigh pocket and sculpted silhouette.",
+        colors: [
+          {
+            name: "Jet Black",
+            hex: "#18181b",
+            gallery: [
+              pImg("IMG-20261231-WA0012_15c20bd0.jpg", "Pocket Flare Leggings • Jet Black"),
+              pImg("IMG-20261231-WA0009_48a74c69.jpg", "Women's Flare Leggings Showcase")
+            ]
           }
         ]
       },
       {
         id: 101,
-        name: "FW Pro Compression Dry-Fit T-Shirt",
+        name: "FW Pro Compression Full-Sleeve Dry-Fit T-Shirt",
         category: "Activewear",
+        gender: "Mens",
+        subCat: "T-shirts",
         price: 599,
         mrp: 1499,
         rating: 4.9,
         badge: "HOT",
-        variants: ["S", "M", "L", "XL"],
-        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80",
-        desc: "4-way stretch moisture-wicking compression tee built for intense lifting and cardio."
+        isStudio: true,
+        variants: ["S", "M", "L", "XL", "XXL"],
+        image: IMG_BASE + "IMG-20261231-WA0018_4afc6e10.jpg",
+        desc: "4-way stretch moisture-wicking compression tee built for intense lifting, pump-fit aesthetics, and cardio.",
+        colors: [
+          {
+            name: "Jet Black",
+            hex: "#111827",
+            gallery: [
+              pImg("IMG-20261231-WA0018_4afc6e10.jpg", "Full-Sleeve Compression • Jet Black"),
+              pImg("IMG-20261231-WA0025_da8ade17.jpg", "Compression & Shorts Features", true)
+            ]
+          },
+          {
+            name: "Charcoal Black",
+            hex: "#27272a",
+            gallery: [
+              pImg("IMG-20261231-WA0021_f9063f00.jpg", "Full-Sleeve Compression • Charcoal"),
+              pImg("IMG-20261231-WA0025_da8ade17.jpg", "Compression & Shorts Features", true)
+            ]
+          }
+        ]
+      },
+      {
+        id: 115,
+        name: "FW Men's Performance Sleeveless Tank",
+        category: "Activewear",
+        gender: "Mens",
+        subCat: "T-shirts",
+        price: 499,
+        mrp: 1199,
+        rating: 4.8,
+        badge: "NEW",
+        isStudio: true,
+        variants: ["S", "M", "L", "XL", "XXL"],
+        image: IMG_BASE + "IMG-20261231-WA0015_05a12ff5.jpg",
+        desc: "Ultra-breathable dry-fit gym tank top with athletic armhole cut for unrestricted shoulder & chest workouts.",
+        colors: [
+          {
+            name: "Optic White",
+            hex: "#f8fafc",
+            gallery: [
+              pImg("IMG-20261231-WA0015_05a12ff5.jpg", "Performance Tank • Optic White"),
+              pImg("IMG-20261231-WA0010_2eb43758.jpg", "Men's Performance Tank Showcase")
+            ]
+          },
+          {
+            name: "Jet Black",
+            hex: "#18181b",
+            gallery: [
+              pImg("IMG-20261231-WA0010_2eb43758.jpg", "Performance Tank • Jet Black"),
+              pImg("IMG-20261231-WA0015_05a12ff5.jpg", "Performance Tank • Optic White")
+            ]
+          }
+        ]
+      },
+      {
+        id: 111,
+        name: "FW Heavyweight Performance Gym Hoodie",
+        category: "Activewear",
+        gender: "Mens",
+        subCat: "Hoodies",
+        price: 1199,
+        mrp: 2499,
+        rating: 4.9,
+        badge: "NEW",
+        variants: ["S", "M", "L", "XL", "XXL"],
+        image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80",
+        desc: "380 GSM French-terry athletic gym hoodie with dropped shoulder pump-fit and warm-up stretch."
+      },
+      {
+        id: 112,
+        name: "FW Women's Activewear T-Shirt & Full-Sleeve Top",
+        category: "Activewear",
+        gender: "Women",
+        subCat: "Crop top/T-shirts",
+        price: 549,
+        mrp: 1299,
+        rating: 4.9,
+        badge: "HOT",
+        isStudio: true,
+        variants: ["XS", "S", "M", "L", "XL"],
+        image: IMG_BASE + "IMG-20261231-WA0011_e955088f.jpg",
+        desc: "Lightweight, breathable women's fitted athletic t-shirt and full-sleeve compression tee for gym & all-day wear.",
+        colors: [
+          {
+            name: "Short Sleeve • Black",
+            hex: "#18181b",
+            gallery: [
+              pImg("IMG-20261231-WA0011_e955088f.jpg", "Short-Sleeve Tee • Jet Black"),
+              pImg("IMG-20261231-WA0024_69c60260.jpg", "Women's T-Shirt Editorial")
+            ]
+          },
+          {
+            name: "Full Sleeve • Black",
+            hex: "#374151",
+            gallery: [
+              pImg("IMG-20261231-WA0022_63e1d6f7.jpg", "Full-Sleeve Top • Jet Black"),
+              pImg("IMG-20261231-WA0023_9f0a139b.jpg", "Full Sleeves T-Shirt Editorial")
+            ]
+          }
+        ]
       },
       {
         id: 103,
@@ -2047,6 +2463,8 @@
         id: 106,
         name: "FW Tapered Athletic Track Pants",
         category: "Activewear",
+        gender: "Mens",
+        subCat: "Track pant",
         price: 649,
         mrp: 1699,
         rating: 4.7,
@@ -2081,61 +2499,85 @@
       }
     ];
 
-    // ================= ALL 34 UNIQUE PHOTOS FOR LOOKBOOK GALLERY =================
+    // ================= ALL 53 UNIQUE PHOTOS FOR LOOKBOOK GALLERY =================
     const lookbookPhotos = [
-      // Women's 2-in-1 Shorts (16 unique)
+      // Women's Shorts & Skorts (19 unique)
+      { file: "IMG-20261231-WA0020_9ef1952b.jpg", tag: "Women • Skort", title: "2-in-1 Pleated Athletic Skort • Black", group: "women-shorts", guide: false, prodId: 113, colorIdx: 0, imgIdx: 0 },
+      { file: "IMG-20261231-WA0013_c0a4678d.jpg", tag: "Women's • Black", title: "Dual Layer Close-Up • Jet Black", group: "women-shorts", guide: false, prodId: 109, colorIdx: 1, imgIdx: 0 },
+      { file: "IMG-20261231-WA0017_3b37ede3.jpg", tag: "Women's • Olive", title: "Dual Layer Close-Up • Olive Green", group: "women-shorts", guide: false, prodId: 109, colorIdx: 2, imgIdx: 0 },
       { file: "IMG-20261230-WA0080_eb1db85f.jpg", tag: "Women's • Grey", title: "Athlete Fit • Heather Grey", group: "women-shorts", guide: false, prodId: 109, colorIdx: 0, imgIdx: 0 },
       { file: "IMG-20261230-WA0077_02844f69.jpg", tag: "Women's • Grey", title: "Front Close-Up • Heather Grey", group: "women-shorts", guide: false, prodId: 109, colorIdx: 0, imgIdx: 1 },
       { file: "IMG-20261230-WA0073_d3ac6fd5.jpg", tag: "Women's • Grey", title: "Back Fit • Heather Grey", group: "women-shorts", guide: false, prodId: 109, colorIdx: 0, imgIdx: 2 },
       { file: "IMG-20261230-WA0090_b507b9ff.jpg", tag: "Women's • Grey", title: "Squat Mobility Test • Grey", group: "women-shorts", guide: false, prodId: 109, colorIdx: 0, imgIdx: 3 },
       { file: "IMG-20261230-WA0074_d5821a92.jpg", tag: "Features • Grey", title: "2-in-1 Dual Layer Features", group: "women-shorts", guide: true, prodId: 109, colorIdx: 0, imgIdx: 4 },
       { file: "IMG-20261230-WA0087_82008509.jpg", tag: "Size Chart", title: "Women's 2-in-1 Shorts Size Guide", group: "women-shorts", guide: true, prodId: 109, colorIdx: 0, imgIdx: 5 },
-      { file: "IMG-20261230-WA0076_2c03c5f6.jpg", tag: "Women's • Black", title: "Athlete Fit • Jet Black", group: "women-shorts", guide: false, prodId: 109, colorIdx: 1, imgIdx: 0 },
-      { file: "IMG-20261230-WA0086_787e3ec3.jpg", tag: "Women's • Black", title: "Front Close-Up • Jet Black", group: "women-shorts", guide: false, prodId: 109, colorIdx: 1, imgIdx: 1 },
-      { file: "IMG-20261230-WA0081_68cf6ae0.jpg", tag: "Women's • Black", title: "Back Fit • Jet Black", group: "women-shorts", guide: false, prodId: 109, colorIdx: 1, imgIdx: 2 },
-      { file: "IMG-20261230-WA0083_975bbdcd.jpg", tag: "Women's • Black", title: "Squat Mobility Test • Black", group: "women-shorts", guide: false, prodId: 109, colorIdx: 1, imgIdx: 3 },
-      { file: "IMG-20261230-WA0078_4c38ea2e.jpg", tag: "Features • Black", title: "Dual Layer Callouts • Black", group: "women-shorts", guide: true, prodId: 109, colorIdx: 1, imgIdx: 4 },
-      { file: "IMG-20261230-WA0079_e5a71d71.jpg", tag: "Size Chart", title: "Women's Shorts Size Chart • Black", group: "women-shorts", guide: true, prodId: 109, colorIdx: 1, imgIdx: 5 },
-      { file: "IMG-20261230-WA0089_fce7e5a1.jpg", tag: "Women's • Olive", title: "Athlete Fit • Olive Green", group: "women-shorts", guide: false, prodId: 109, colorIdx: 2, imgIdx: 0 },
-      { file: "IMG-20261230-WA0075_9b41c07b.jpg", tag: "Women's • Olive", title: "Back Fit • Olive Green", group: "women-shorts", guide: false, prodId: 109, colorIdx: 2, imgIdx: 1 },
-      { file: "IMG-20261230-WA0085_2f51a6d0.jpg", tag: "Features • Olive", title: "Dual Layer Features • Olive", group: "women-shorts", guide: true, prodId: 109, colorIdx: 2, imgIdx: 2 },
-      { file: "IMG-20261230-WA0088_66615d1f.jpg", tag: "Women's • Olive", title: "Plyo Box Jump • Fabric Matrix", group: "women-shorts", guide: false, prodId: 109, colorIdx: 2, imgIdx: 3 },
+      { file: "IMG-20261230-WA0076_2c03c5f6.jpg", tag: "Women's • Black", title: "Athlete Fit • Jet Black", group: "women-shorts", guide: false, prodId: 109, colorIdx: 1, imgIdx: 1 },
+      { file: "IMG-20261230-WA0086_787e3ec3.jpg", tag: "Women's • Black", title: "Front Close-Up • Jet Black", group: "women-shorts", guide: false, prodId: 109, colorIdx: 1, imgIdx: 2 },
+      { file: "IMG-20261230-WA0081_68cf6ae0.jpg", tag: "Women's • Black", title: "Back Fit • Jet Black", group: "women-shorts", guide: false, prodId: 109, colorIdx: 1, imgIdx: 3 },
+      { file: "IMG-20261230-WA0083_975bbdcd.jpg", tag: "Women's • Black", title: "Squat Mobility Test • Black", group: "women-shorts", guide: false, prodId: 109, colorIdx: 1, imgIdx: 4 },
+      { file: "IMG-20261230-WA0078_4c38ea2e.jpg", tag: "Features • Black", title: "Dual Layer Callouts • Black", group: "women-shorts", guide: true, prodId: 109, colorIdx: 1, imgIdx: 5 },
+      { file: "IMG-20261230-WA0079_e5a71d71.jpg", tag: "Size Chart", title: "Women's Shorts Size Chart • Black", group: "women-shorts", guide: true, prodId: 109, colorIdx: 1, imgIdx: 6 },
+      { file: "IMG-20261230-WA0089_fce7e5a1.jpg", tag: "Women's • Olive", title: "Athlete Fit • Olive Green", group: "women-shorts", guide: false, prodId: 109, colorIdx: 2, imgIdx: 1 },
+      { file: "IMG-20261230-WA0075_9b41c07b.jpg", tag: "Women's • Olive", title: "Back Fit • Olive Green", group: "women-shorts", guide: false, prodId: 109, colorIdx: 2, imgIdx: 2 },
+      { file: "IMG-20261230-WA0085_2f51a6d0.jpg", tag: "Features • Olive", title: "Dual Layer Features • Olive", group: "women-shorts", guide: true, prodId: 109, colorIdx: 2, imgIdx: 3 },
+      { file: "IMG-20261230-WA0088_66615d1f.jpg", tag: "Women's • Olive", title: "Plyo Box Jump • Fabric Matrix", group: "women-shorts", guide: false, prodId: 109, colorIdx: 2, imgIdx: 4 },
 
-      // Men's 2-in-1 Shorts (11 unique)
+      // Men's 2-in-1 Shorts (14 unique)
+      { file: "IMG-20261231-WA0016_ebba7ee8.jpg", tag: "Men's • White", title: "Premium Dual Shorts • Crisp White", group: "men-shorts", guide: false, prodId: 110, colorIdx: 2, imgIdx: 0 },
+      { file: "IMG-20261231-WA0008_de75eb94.jpg", tag: "Feature • Black", title: "Inner Phone Pocket • Jet Black", group: "men-shorts", guide: true, prodId: 110, colorIdx: 1, imgIdx: 0 },
+      { file: "IMG-20261231-WA0026_7d7d268c.jpg", tag: "Feature • Grey", title: "Inner Phone Pocket • Heather Grey", group: "men-shorts", guide: true, prodId: 110, colorIdx: 0, imgIdx: 1 },
       { file: "IMG-20261230-WA0062_d1d5384f.jpg", tag: "Men's • Charcoal", title: "Built For More • Charcoal Grey", group: "men-shorts", guide: false, prodId: 110, colorIdx: 0, imgIdx: 0 },
-      { file: "IMG-20261230-WA0060_858b62c1.jpg", tag: "Feature • Pocket", title: "Hidden Inner Phone Pocket", group: "men-shorts", guide: true, prodId: 110, colorIdx: 0, imgIdx: 1 },
-      { file: "IMG-20261230-WA0061_7684806c.jpg", tag: "Feature • Details", title: "Elite Athlete • Detail Callouts", group: "men-shorts", guide: true, prodId: 110, colorIdx: 0, imgIdx: 2 },
-      { file: "IMG-20261230-WA0058_c86c0a15.jpg", tag: "Feature • Liner", title: "Knit Compression Liner Tech", group: "men-shorts", guide: true, prodId: 110, colorIdx: 0, imgIdx: 3 },
-      { file: "IMG-20261230-WA0059_bfaef105.jpg", tag: "Men's • Charcoal", title: "Split-Hem Design • Charcoal", group: "men-shorts", guide: false, prodId: 110, colorIdx: 0, imgIdx: 4 },
-      { file: "IMG-20261230-WA0064_490c7106.jpg", tag: "Men's • Charcoal", title: "Lunge Performance Test", group: "men-shorts", guide: false, prodId: 110, colorIdx: 0, imgIdx: 5 },
-      { file: "IMG-20261230-WA0057_ee5f4314.jpg", tag: "Men's • Charcoal", title: "Move Freely • Comfort Fit", group: "men-shorts", guide: false, prodId: 110, colorIdx: 0, imgIdx: 6 },
-      { file: "IMG-20261230-WA0056_639ccbf7.jpg", tag: "Men's • Charcoal", title: "Back Fit • Charcoal Grey", group: "men-shorts", guide: false, prodId: 110, colorIdx: 0, imgIdx: 7 },
-      { file: "IMG-20261230-WA0063_b25b7c90.jpg", tag: "Size Chart", title: "Men's 2-in-1 Shorts Size Chart", group: "men-shorts", guide: true, prodId: 110, colorIdx: 0, imgIdx: 8 },
-      { file: "IMG-20261230-WA0051_d9b7e6ac.jpg", tag: "Men's • Black", title: "Dual Layer Shorts • Jet Black", group: "men-shorts", guide: false, prodId: 110, colorIdx: 1, imgIdx: 0 },
-      { file: "IMG-20261230-WA0065_ed227fc4.jpg", tag: "Men's • Olive", title: "Phone Pocket • Olive Green", group: "men-shorts", guide: false, prodId: 110, colorIdx: 2, imgIdx: 0 },
+      { file: "IMG-20261230-WA0060_858b62c1.jpg", tag: "Feature • Pocket", title: "Hidden Inner Phone Pocket", group: "men-shorts", guide: true, prodId: 110, colorIdx: 0, imgIdx: 2 },
+      { file: "IMG-20261230-WA0061_7684806c.jpg", tag: "Feature • Details", title: "Elite Athlete • Detail Callouts", group: "men-shorts", guide: true, prodId: 110, colorIdx: 0, imgIdx: 3 },
+      { file: "IMG-20261230-WA0058_c86c0a15.jpg", tag: "Feature • Liner", title: "Knit Compression Liner Tech", group: "men-shorts", guide: true, prodId: 110, colorIdx: 0, imgIdx: 4 },
+      { file: "IMG-20261230-WA0059_bfaef105.jpg", tag: "Men's • Charcoal", title: "Split-Hem Design • Charcoal", group: "men-shorts", guide: false, prodId: 110, colorIdx: 0, imgIdx: 5 },
+      { file: "IMG-20261230-WA0064_490c7106.jpg", tag: "Men's • Charcoal", title: "Lunge Performance Test", group: "men-shorts", guide: false, prodId: 110, colorIdx: 0, imgIdx: 6 },
+      { file: "IMG-20261230-WA0057_ee5f4314.jpg", tag: "Men's • Charcoal", title: "Move Freely • Comfort Fit", group: "men-shorts", guide: false, prodId: 110, colorIdx: 0, imgIdx: 7 },
+      { file: "IMG-20261230-WA0056_639ccbf7.jpg", tag: "Men's • Charcoal", title: "Back Fit • Charcoal Grey", group: "men-shorts", guide: false, prodId: 110, colorIdx: 0, imgIdx: 8 },
+      { file: "IMG-20261230-WA0063_b25b7c90.jpg", tag: "Size Chart", title: "Men's 2-in-1 Shorts Size Chart", group: "men-shorts", guide: true, prodId: 110, colorIdx: 0, imgIdx: 9 },
+      { file: "IMG-20261230-WA0051_d9b7e6ac.jpg", tag: "Men's • Black", title: "Dual Layer Shorts • Jet Black", group: "men-shorts", guide: false, prodId: 110, colorIdx: 1, imgIdx: 1 },
+      { file: "IMG-20261230-WA0065_ed227fc4.jpg", tag: "Men's • Olive", title: "Phone Pocket • Olive Green", group: "men-shorts", guide: false, prodId: 110, colorIdx: 3, imgIdx: 0 },
 
-      // Women's Maroon Sculpt Leggings (7 unique)
+      // Women's Sculpt & Flare Leggings (11 unique)
+      { file: "IMG-20261231-WA0019_f56e28d7.jpg", tag: "Leggings • Black", title: "Sculpt High-Waist • Jet Black", group: "leggings", guide: false, prodId: 102, colorIdx: 1, imgIdx: 0 },
+      { file: "IMG-20261231-WA0014_c66f29e6.jpg", tag: "Leggings • Banner", title: "Women's Performance Leggings", group: "leggings", guide: false, prodId: 102, colorIdx: 1, imgIdx: 1 },
+      { file: "IMG-20261231-WA0012_15c20bd0.jpg", tag: "Flare • Pocket", title: "Pocket Flare Leggings • Jet Black", group: "leggings", guide: false, prodId: 114, colorIdx: 0, imgIdx: 0 },
+      { file: "IMG-20261231-WA0009_48a74c69.jpg", tag: "Flare • Editorial", title: "Women's Flare Leggings Showcase", group: "leggings", guide: false, prodId: 114, colorIdx: 0, imgIdx: 1 },
       { file: "IMG-20261230-WA0072_269eb2b3.jpg", tag: "Leggings • Maroon", title: "Front Fit • Deep Maroon", group: "leggings", guide: false, prodId: 102, colorIdx: 0, imgIdx: 0 },
       { file: "IMG-20261230-WA0067_7fd09e39.jpg", tag: "Leggings • Maroon", title: "Back Fit • Deep Maroon", group: "leggings", guide: false, prodId: 102, colorIdx: 0, imgIdx: 1 },
       { file: "IMG-20261230-WA0066_b294674a.jpg", tag: "Benefits", title: "Move Freely • Key Benefits", group: "leggings", guide: true, prodId: 102, colorIdx: 0, imgIdx: 2 },
       { file: "IMG-20261230-WA0068_b8e01e38.jpg", tag: "Fabric Tech", title: "Performance Fabric Breakdown", group: "leggings", guide: true, prodId: 102, colorIdx: 0, imgIdx: 3 },
       { file: "IMG-20261230-WA0070_17246989.jpg", tag: "Leggings • Maroon", title: "Mobility & Hip Flexor Stretch", group: "leggings", guide: false, prodId: 102, colorIdx: 0, imgIdx: 4 },
       { file: "IMG-20261230-WA0069_fd860592.jpg", tag: "Leggings • Maroon", title: "Gym Lifestyle • Strong Today", group: "leggings", guide: false, prodId: 102, colorIdx: 0, imgIdx: 5 },
-      { file: "IMG-20261230-WA0071_2421ee6f.jpg", tag: "Size Chart", title: "Women's Leggings Size Chart", group: "leggings", guide: true, prodId: 102, colorIdx: 0, imgIdx: 6 }
+      { file: "IMG-20261230-WA0071_2421ee6f.jpg", tag: "Size Chart", title: "Women's Leggings Size Chart", group: "leggings", guide: true, prodId: 102, colorIdx: 0, imgIdx: 6 },
+
+      // Men's & Women's T-Shirts, Compression & Tanks (9 unique)
+      { file: "IMG-20261231-WA0018_4afc6e10.jpg", tag: "Men's • Compression", title: "Full-Sleeve Compression • Black", group: "tees-tops", guide: false, prodId: 101, colorIdx: 0, imgIdx: 0 },
+      { file: "IMG-20261231-WA0021_f9063f00.jpg", tag: "Men's • Compression", title: "Full-Sleeve Compression • Charcoal", group: "tees-tops", guide: false, prodId: 101, colorIdx: 1, imgIdx: 0 },
+      { file: "IMG-20261231-WA0025_da8ade17.jpg", tag: "Collection", title: "Compression & Dual Shorts Trio", group: "tees-tops", guide: true, prodId: 101, colorIdx: 0, imgIdx: 1 },
+      { file: "IMG-20261231-WA0015_05a12ff5.jpg", tag: "Men's • Tank", title: "Performance Tank • Optic White", group: "tees-tops", guide: false, prodId: 115, colorIdx: 0, imgIdx: 0 },
+      { file: "IMG-20261231-WA0010_2eb43758.jpg", tag: "Men's • Tank", title: "Men's Performance Tank Editorial", group: "tees-tops", guide: false, prodId: 115, colorIdx: 1, imgIdx: 0 },
+      { file: "IMG-20261231-WA0011_e955088f.jpg", tag: "Women • Tee", title: "Women's Short-Sleeve Tee • Black", group: "tees-tops", guide: false, prodId: 112, colorIdx: 0, imgIdx: 0 },
+      { file: "IMG-20261231-WA0024_69c60260.jpg", tag: "Women • Tee", title: "Women's T-Shirt Showcase", group: "tees-tops", guide: false, prodId: 112, colorIdx: 0, imgIdx: 1 },
+      { file: "IMG-20261231-WA0022_63e1d6f7.jpg", tag: "Women • Full Sleeve", title: "Full-Sleeve Active Top • Black", group: "tees-tops", guide: false, prodId: 112, colorIdx: 1, imgIdx: 0 },
+      { file: "IMG-20261231-WA0023_9f0a139b.jpg", tag: "Women • Full Sleeve", title: "Full Sleeves T-Shirt Editorial", group: "tees-tops", guide: false, prodId: 112, colorIdx: 1, imgIdx: 1 }
     ];
 
     const heroSlides = [
-      { file: "IMG-20261230-WA0062_d1d5384f.jpg", title: "Men's 2-in-1 Dual Layer Shorts", sub: "Charcoal Grey • Jet Black • Olive Green", prodId: 110, colorIdx: 0 },
-      { file: "IMG-20261230-WA0080_eb1db85f.jpg", title: "Women's 2-in-1 Athletic Shorts", sub: "Heather Grey • Compression Liner", prodId: 109, colorIdx: 0 },
-      { file: "IMG-20261230-WA0076_2c03c5f6.jpg", title: "Women's 2-in-1 Shorts • Jet Black", sub: "Squat-Proof 4-Way Stretch", prodId: 109, colorIdx: 1 },
-      { file: "IMG-20261230-WA0089_fce7e5a1.jpg", title: "Women's 2-in-1 Shorts • Olive", sub: "Featherlight Moisture-Wicking Knit", prodId: 109, colorIdx: 2 },
-      { file: "IMG-20261230-WA0072_269eb2b3.jpg", title: "Sculpt High-Waist Maroon Leggings", sub: "Zero-Transparency Core Support", prodId: 102, colorIdx: 0 }
+      { file: "IMG-20261231-WA0025_da8ade17.jpg", title: "Men's Compression & Dual Shorts", sub: "Sweat Hard • Stay Sharp • Quick Dry", prodId: 101, colorIdx: 0 },
+      { file: "IMG-20261231-WA0016_ebba7ee8.jpg", title: "Premium Dual Layer Shorts", sub: "Crisp White • Charcoal • Black • Olive", prodId: 110, colorIdx: 2 },
+      { file: "IMG-20261231-WA0014_c66f29e6.jpg", title: "Women's Performance Leggings", sub: "Jet Black & Deep Maroon • Squat-Proof", prodId: 102, colorIdx: 1 },
+      { file: "IMG-20261231-WA0009_48a74c69.jpg", title: "Women's High-Waist Flare Leggings", sub: "Clean Lines • Deep Side Pocket", prodId: 114, colorIdx: 0 },
+      { file: "IMG-20261231-WA0010_2eb43758.jpg", title: "Men's Performance Tanks & Tees", sub: "Optic White & Jet Black Dry-Fit", prodId: 115, colorIdx: 1 },
+      { file: "IMG-20261231-WA0020_9ef1952b.jpg", title: "Women's 2-in-1 Pleated Skort", sub: "Flared Outer + Compression Liner", prodId: 113, colorIdx: 0 }
     ];
 
     const fallbackImg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='420'><rect width='100%' height='100%' fill='%23f1f5f9'/><text x='50%' y='50%' fill='%23475569' font-family='sans-serif' font-size='16' font-weight='bold' text-anchor='middle'>FITNESS WORKS</text></svg>";
 
     let heroIdx = 0;
     let activeCat = 'all';
+    let activeGender = 'all';
+    let activeSubCat = 'all';
     let activeLookFilter = 'all';
     let cart = JSON.parse(localStorage.getItem('fww_cart')) || [];
     let wishlist = JSON.parse(localStorage.getItem('fww_wish')) || [];
@@ -2145,6 +2587,68 @@
     let activeColorName = '';
     let qvGalleryState = [];
     let qvIdx = 0;
+
+    // ================= PRODUCT MENU DROPDOWN HELPERS =================
+    function toggleNavDropdown(id, e) {
+      if (e) e.stopPropagation();
+      document.querySelectorAll('.nav-dropdown').forEach(dd => {
+        if (dd.id !== id) {
+          dd.classList.remove('open');
+          const tr = dd.querySelector('.nav-trigger');
+          if (tr) tr.setAttribute('aria-expanded', 'false');
+        }
+      });
+      const target = document.getElementById(id);
+      if (!target) return;
+      const isOpen = target.classList.toggle('open');
+      const trigger = target.querySelector('.nav-trigger');
+      if (trigger) trigger.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    function closeNavDropdowns() {
+      document.querySelectorAll('.nav-dropdown').forEach(dd => {
+        dd.classList.remove('open');
+        const tr = dd.querySelector('.nav-trigger');
+        if (tr) tr.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.nav-dropdown')) closeNavDropdowns();
+    });
+
+    function syncShopFiltersUI() {
+      document.querySelectorAll('#pill-group .filter-pill').forEach(b => {
+        const text = b.textContent.toLowerCase();
+        const match = (activeCat === 'all' && b.textContent === 'All') || (activeCat !== 'all' && text.includes(activeCat.toLowerCase()));
+        b.classList.toggle('active', match);
+      });
+
+      document.querySelectorAll('.cat-tile').forEach(tile => {
+        const onclickAttr = tile.getAttribute('onclick') || '';
+        const match = onclickAttr.includes(`'${activeCat}'`);
+        tile.classList.toggle('active', match);
+      });
+
+      document.querySelectorAll('#dept-filter-bar .dept-pill').forEach(btn => {
+        const d = btn.dataset.dept;
+        const s = btn.dataset.sub;
+        const isAllDefault = d === 'all' && s === 'all' && activeGender === 'all' && activeSubCat === 'all' && activeCat === 'all';
+        const isExact = (d === activeGender && s === activeSubCat && activeGender !== 'all');
+        btn.classList.toggle('active', isAllDefault || isExact);
+      });
+    }
+
+    function selectProductMenu(gender = 'all', subCat = 'all', categoryOverride = null) {
+      activeGender = gender;
+      activeSubCat = subCat;
+      activeCat = categoryOverride !== null ? categoryOverride : (gender === 'all' && subCat === 'all' ? 'all' : 'Activewear');
+      document.getElementById('search-field').value = '';
+      syncShopFiltersUI();
+      renderStore();
+      closeNavDropdowns();
+      document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+    }
 
     // ================= HERO SLIDER =================
     function renderHeroSlide() {
@@ -2215,10 +2719,20 @@
         items = items.filter(p => p.category.toLowerCase() === activeCat.toLowerCase());
       }
 
+      if (activeGender !== 'all') {
+        items = items.filter(p => (p.gender || '').toLowerCase() === activeGender.toLowerCase());
+      }
+
+      if (activeSubCat !== 'all') {
+        items = items.filter(p => (p.subCat || '').toLowerCase() === activeSubCat.toLowerCase());
+      }
+
       if (query) {
         items = items.filter(p =>
           p.name.toLowerCase().includes(query) ||
           p.category.toLowerCase().includes(query) ||
+          (p.gender || '').toLowerCase().includes(query) ||
+          (p.subCat || '').toLowerCase().includes(query) ||
           p.desc.toLowerCase().includes(query)
         );
       }
@@ -2272,7 +2786,7 @@
             ` : ''}
 
             <div class="p-body">
-              <div class="p-cat">${p.category}</div>
+              <div class="p-cat">${p.gender ? `${p.gender} • ${p.subCat}` : p.category}</div>
               <h3 class="p-title" onclick="openQV(${p.id}, ${cIdx}, ${iIdx})">${p.name}</h3>
               <div class="p-stars">★ ${p.rating.toFixed(1)} <span>/ 5.0</span></div>
               ${p.colors ? `
@@ -2328,12 +2842,13 @@
 
     function filterGear(cat, btn = null) {
       activeCat = cat;
+      activeGender = 'all';
+      activeSubCat = 'all';
       document.getElementById('search-field').value = '';
-      document.querySelectorAll('#pill-group .filter-pill').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      else {
-        const found = Array.from(document.querySelectorAll('#pill-group .filter-pill')).find(b => b.textContent.toLowerCase().includes(cat.toLowerCase()) || (cat === 'all' && b.textContent === 'All'));
-        if (found) found.classList.add('active');
+      syncShopFiltersUI();
+      if (btn) {
+        document.querySelectorAll('#pill-group .filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
       }
       renderStore();
     }

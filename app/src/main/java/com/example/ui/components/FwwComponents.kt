@@ -60,7 +60,9 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.example.model.Product
+import com.example.model.ProductDepartment
 import com.example.model.ProductImageSource
+import com.example.model.ProductSubCategory
 import com.example.ui.theme.FwwAccent
 import com.example.ui.theme.FwwBorder
 import com.example.ui.theme.FwwDark
@@ -351,7 +353,11 @@ fun ProductCard(
                     .padding(12.dp)
             ) {
                 Text(
-                    text = product.category.label.uppercase(),
+                    text = if (product.department != ProductDepartment.ALL && product.subCategory != ProductSubCategory.ALL) {
+                        "${product.department.label} • ${product.subCategory.label}".uppercase()
+                    } else {
+                        product.category.label.uppercase()
+                    },
                     color = FwwMuted,
                     style = MaterialTheme.typography.labelSmall,
                     maxLines = 1,

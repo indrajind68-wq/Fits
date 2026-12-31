@@ -22,8 +22,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -89,7 +91,9 @@ import com.example.R
 import com.example.data.FitnessCatalogRepository
 import com.example.model.AthleteReview
 import com.example.model.Product
+import com.example.model.ProductDepartment
 import com.example.model.ProductImageSource
+import com.example.model.ProductSubCategory
 import com.example.model.StoreCategory
 import com.example.model.StoreSortOption
 import com.example.ui.StoreUiState
@@ -116,6 +120,7 @@ fun ShopScreen(
     onCopyCoupon: () -> Unit,
     onSearchChange: (String) -> Unit,
     onSelectCategory: (StoreCategory) -> Unit,
+    onSelectMenuFilter: (ProductDepartment, ProductSubCategory, StoreCategory?) -> Unit,
     onSelectSort: (StoreSortOption) -> Unit,
     onResetFilters: () -> Unit,
     onToggleWishlist: (Int) -> Unit,
@@ -124,6 +129,7 @@ fun ShopScreen(
     onOpenCalculatorTab: () -> Unit,
     onOpenProgramsTab: () -> Unit,
     onSubscribeNewsletter: (String) -> Unit,
+    listState: LazyListState = rememberLazyListState(),
     modifier: Modifier = Modifier
 ) {
     val clipboard = LocalClipboardManager.current
@@ -137,6 +143,7 @@ fun ShopScreen(
     }
 
     LazyColumn(
+        state = listState,
         modifier = modifier
             .fillMaxSize()
             .background(FwwBackground),
@@ -383,6 +390,68 @@ fun ShopScreen(
             }
         }
 
+        // Mens & Women Sub-Category Filter Strip
+        item {
+            val menuOptions = remember {
+                listOf(
+                    Triple("All", ProductDepartment.ALL, ProductSubCategory.ALL),
+                    Triple("Mens", ProductDepartment.MENS, ProductSubCategory.ALL),
+                    Triple("T-Shirts", ProductDepartment.MENS, ProductSubCategory.T_SHIRTS),
+                    Triple("Hoodies", ProductDepartment.MENS, ProductSubCategory.HOODIES),
+                    Triple("Shorts", ProductDepartment.MENS, ProductSubCategory.SHORTS),
+                    Triple("Track Pant", ProductDepartment.MENS, ProductSubCategory.TRACK_PANT),
+                    Triple("Women", ProductDepartment.WOMEN, ProductSubCategory.ALL),
+                    Triple("WomenShorts", ProductDepartment.WOMEN, ProductSubCategory.WOMEN_SHORTS),
+                    Triple("Leggings", ProductDepartment.WOMEN, ProductSubCategory.LEGGINGS),
+                    Triple("T-Shirts/CropTop", ProductDepartment.WOMEN, ProductSubCategory.CROP_TOP_TEES)
+                )
+            }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                menuOptions.forEach { (label, dept, subCat) ->
+                    val selected = if (dept == ProductDepartment.ALL && subCat == ProductSubCategory.ALL) {
+                        uiState.selectedCategory == StoreCategory.ALL &&
+                            uiState.selectedDepartment == ProductDepartment.ALL &&
+                            uiState.selectedSubCategory == ProductSubCategory.ALL
+                    } else {
+                        uiState.selectedDepartment == dept && uiState.selectedSubCategory == subCat
+                    }
+                    FilterChip(
+                        selected = selected,
+                        onClick = {
+                            val override = if (dept == ProductDepartment.ALL) StoreCategory.ALL else null
+                            onSelectMenuFilter(dept, subCat, override)
+                        },
+                        label = {
+                            Text(
+                                text = label,
+                                style = MaterialTheme.typography.labelMedium
+                            )
+                        },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = FwwAccent,
+                            selectedLabelColor = Color.White,
+                            containerColor = Color.White,
+                            labelColor = FwwText
+                        ),
+                        border = FilterChipDefaults.filterChipBorder(
+                            enabled = true,
+                            selected = selected,
+                            borderColor = FwwBorder,
+                            selectedBorderColor = FwwAccent
+                        ),
+                        modifier = Modifier.testTag("subfilter_${label.lowercase().replace(" ", "_").replace("/", "_")}")
+                    )
+                }
+            }
+        }
+
         // Empty State or Product Grid
         if (productRows.isEmpty()) {
             item {
@@ -447,7 +516,7 @@ fun ShopScreen(
             }
         }
 
-        // Studio Lookbook Gallery (All 34 Real Photos)
+        // Studio Lookbook Gallery (All 53 Real Photos)
         item {
             StudioLookbookSection(
                 onProductClick = onQuickView
@@ -660,7 +729,7 @@ private fun HeroImageShowcase(modifier: Modifier = Modifier) {
             .background(FwwDarkCard)
     ) {
         Image(
-            painter = painterResource(id = R.drawable.img_hero_banner_1798695626046),
+            painter = painterResource(id = R.drawable.img_hero_banner_1798717128637),
             contentDescription = stringResource(R.string.cd_hero_banner),
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize()
@@ -846,9 +915,10 @@ private fun StudioLookbookSection(
         buildList {
             FitnessCatalogRepository.catalog.forEach { product ->
                 val filterKey = when (product.id) {
-                    109 -> "Women's Shorts"
+                    109, 113 -> "WomenShorts"
                     110 -> "Men's Shorts"
-                    102 -> "Leggings"
+                    102, 114 -> "Leggings"
+                    101, 112, 115 -> "T-Shirts & Tops"
                     else -> "Other"
                 }
                 val sources = if (product.colorOptions.isNotEmpty()) {
@@ -902,7 +972,7 @@ private fun StudioLookbookSection(
                 .padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            listOf("All", "Women's Shorts", "Men's Shorts", "Leggings").forEach { tab ->
+            listOf("All", "WomenShorts", "Men's Shorts", "Leggings", "T-Shirts & Tops").forEach { tab ->
                 val selected = tab == selectedFilter
                 FilterChip(
                     selected = selected,

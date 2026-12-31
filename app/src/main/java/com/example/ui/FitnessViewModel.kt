@@ -11,6 +11,8 @@ import com.example.model.CartItem
 import com.example.model.FitnessCalculationResult
 import com.example.model.FitnessGoal
 import com.example.model.Product
+import com.example.model.ProductDepartment
+import com.example.model.ProductSubCategory
 import com.example.model.StoreCategory
 import com.example.model.StoreSortOption
 import com.example.model.TrainingProgram
@@ -36,6 +38,8 @@ enum class AppDestination(val label: String) {
 
 data class StoreUiState(
     val selectedCategory: StoreCategory = StoreCategory.ALL,
+    val selectedDepartment: ProductDepartment = ProductDepartment.ALL,
+    val selectedSubCategory: ProductSubCategory = ProductSubCategory.ALL,
     val sortOption: StoreSortOption = StoreSortOption.FEATURED,
     val searchQuery: String = "",
     val isSearchVisible: Boolean = false,
@@ -69,6 +73,8 @@ class FitnessViewModel(application: Application) : AndroidViewModel(application)
     private val prefsRepo = StorePreferencesRepository(application)
 
     private val _selectedCategory = MutableStateFlow(StoreCategory.ALL)
+    private val _selectedDepartment = MutableStateFlow(ProductDepartment.ALL)
+    private val _selectedSubCategory = MutableStateFlow(ProductSubCategory.ALL)
     private val _sortOption = MutableStateFlow(StoreSortOption.FEATURED)
     private val _searchQuery = MutableStateFlow("")
     private val _isSearchVisible = MutableStateFlow(false)
@@ -103,18 +109,28 @@ class FitnessViewModel(application: Application) : AndroidViewModel(application)
 
     private val filteredProductsFlow = combine(
         _selectedCategory,
+        _selectedDepartment,
+        _selectedSubCategory,
         _sortOption,
         _searchQuery
-    ) { category, sort, query ->
+    ) { category, department, subCategory, sort, query ->
         val trimmed = query.trim().lowercase()
         var list = FitnessCatalogRepository.catalog
         if (category != StoreCategory.ALL) {
             list = list.filter { it.category == category }
         }
+        if (department != ProductDepartment.ALL) {
+            list = list.filter { it.department == department }
+        }
+        if (subCategory != ProductSubCategory.ALL) {
+            list = list.filter { it.subCategory == subCategory }
+        }
         if (trimmed.isNotEmpty()) {
             list = list.filter {
                 it.name.lowercase().contains(trimmed) ||
                     it.category.label.lowercase().contains(trimmed) ||
+                    it.department.label.lowercase().contains(trimmed) ||
+                    it.subCategory.label.lowercase().contains(trimmed) ||
                     it.description.lowercase().contains(trimmed)
             }
         }
@@ -145,8 +161,16 @@ class FitnessViewModel(application: Application) : AndroidViewModel(application)
         )
     }
 
-    val uiState: StateFlow<StoreUiState> = combine(
+    private val menuSelectionFlow = combine(
         _selectedCategory,
+        _selectedDepartment,
+        _selectedSubCategory
+    ) { category, department, subCategory ->
+        Triple(category, department, subCategory)
+    }
+
+    val uiState: StateFlow<StoreUiState> = combine(
+        menuSelectionFlow,
         _sortOption,
         _searchQuery,
         _isSearchVisible,
@@ -160,9 +184,12 @@ class FitnessViewModel(application: Application) : AndroidViewModel(application)
         calculatorStateFlow
     ) { values ->
         @Suppress("UNCHECKED_CAST")
+        val menuSel = values[0] as Triple<StoreCategory, ProductDepartment, ProductSubCategory>
         val calc = values[11] as CalculatorInputsState
         StoreUiState(
-            selectedCategory = values[0] as StoreCategory,
+            selectedCategory = menuSel.first,
+            selectedDepartment = menuSel.second,
+            selectedSubCategory = menuSel.third,
             sortOption = values[1] as StoreSortOption,
             searchQuery = values[2] as String,
             isSearchVisible = values[3] as Boolean,
@@ -188,6 +215,25 @@ class FitnessViewModel(application: Application) : AndroidViewModel(application)
 
     fun selectCategory(category: StoreCategory) {
         _selectedCategory.value = category
+        _selectedDepartment.value = ProductDepartment.ALL
+        _selectedSubCategory.value = ProductSubCategory.ALL
+    }
+
+    fun selectMenuFilter(
+        department: ProductDepartment = ProductDepartment.ALL,
+        subCategory: ProductSubCategory = ProductSubCategory.ALL,
+        categoryOverride: StoreCategory? = null
+    ) {
+        _selectedDepartment.value = department
+        _selectedSubCategory.value = subCategory
+        _selectedCategory.value = categoryOverride ?: if (
+            department == ProductDepartment.ALL && subCategory == ProductSubCategory.ALL
+        ) {
+            StoreCategory.ALL
+        } else {
+            StoreCategory.ACTIVEWEAR
+        }
+        _searchQuery.value = ""
     }
 
     fun selectSort(option: StoreSortOption) {
@@ -207,6 +253,8 @@ class FitnessViewModel(application: Application) : AndroidViewModel(application)
 
     fun resetFilters() {
         _selectedCategory.value = StoreCategory.ALL
+        _selectedDepartment.value = ProductDepartment.ALL
+        _selectedSubCategory.value = ProductSubCategory.ALL
         _searchQuery.value = ""
         _sortOption.value = StoreSortOption.FEATURED
     }

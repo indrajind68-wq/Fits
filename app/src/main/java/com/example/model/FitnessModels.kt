@@ -11,6 +11,23 @@ enum class StoreCategory(val label: String, val subtitle: String, val key: Strin
     NUTRITION("Shakers & Fuel", "Hydration & Protein", "Nutrition")
 }
 
+enum class ProductDepartment(val label: String) {
+    ALL("All"),
+    MENS("Mens"),
+    WOMEN("Women")
+}
+
+enum class ProductSubCategory(val label: String, val department: ProductDepartment) {
+    ALL("All", ProductDepartment.ALL),
+    T_SHIRTS("T-Shirts", ProductDepartment.MENS),
+    HOODIES("Hoodies", ProductDepartment.MENS),
+    SHORTS("Shorts", ProductDepartment.MENS),
+    TRACK_PANT("Track Pant", ProductDepartment.MENS),
+    WOMEN_SHORTS("WomenShorts", ProductDepartment.WOMEN),
+    LEGGINGS("Leggings", ProductDepartment.WOMEN),
+    CROP_TOP_TEES("T-Shirts/CropTop", ProductDepartment.WOMEN)
+}
+
 enum class StoreSortOption(val label: String) {
     FEATURED("Featured First"),
     TOP_RATED("Top Rated"),
@@ -42,7 +59,9 @@ data class Product(
     val description: String,
     val gallery: List<ProductImageSource>,
     val colorOptions: List<ProductColorOption> = emptyList(),
-    val highlights: List<String> = emptyList()
+    val highlights: List<String> = emptyList(),
+    val department: ProductDepartment = ProductDepartment.ALL,
+    val subCategory: ProductSubCategory = ProductSubCategory.ALL
 ) {
     val discountPercent: Int
         get() = if (mrp > price) (((mrp - price).toDouble() / mrp) * 100).toInt() else 0

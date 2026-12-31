@@ -16,6 +16,7 @@
     <string name="nav_calculator">BMI &amp; Diet</string>
     <string name="nav_programs">Programs</string>
     <string name="nav_wishlist">Saved</string>
+    <string name="cd_menu">Open menu</string>
     <string name="cd_search">Search fitness gear</string>
     <string name="cd_wishlist">Open wishlist</string>
     <string name="cd_cart">Open shopping cart</string>
