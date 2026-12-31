@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitnessWorksWorld — Train Beyond Limits | Gear, Activewear & Training</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f7fa;
+      --surface-2: #edf1f7;
+      --dark: #0b0e14;
+      --dark-card: #141923;
+      --text: #111827;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #ff3b1f;
+      --accent-hover: #e02a10;
+      --accent-soft: rgba(255, 59, 31, 0.1);
+      --success: #16a34a;
+      --gold: #f59e0b;
+      --radius: 12px;
+      --shadow: 0 14px 36px rgba(11, 14, 20, 0.08);
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .display-font {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= TOP ANNOUNCEMENT BAR ================= */
+    .promo-strip {
+      background: var(--dark);
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .promo-strip span b { color: #ff6b52; }
+
+    .coupon-chip {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px dashed rgba(255, 255, 255, 0.35);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      transition: var(--transition);
+    }
+
+    .coupon-chip:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ================= NAVBAR ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: -0.4px;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--dark) 0%, #1e293b 100%);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .brand-logo span.accent { color: var(--accent); }
+
+    nav.desktop-menu {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    nav.desktop-menu a {
+      font-size: 13.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text);
+      transition: var(--transition);
+      position: relative;
+      padding: 8px 0;
+    }
+
+    nav.desktop-menu a:hover { color: var(--accent); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-action {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      transition: var(--transition);
+    }
+
+    .icon-action:hover {
+      background: var(--surface);
+      color: var(--accent);
+    }
+
+    .count-pill {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 99px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+    }
+
+    .hamburger-btn { display: none; }
+
+    /* Search Drawer */
+    .search-drawer {
+      display: none;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+
+    .search-drawer.open { display: block; }
+
+    .search-box {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 11px 16px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-box input:focus { border-color: var(--dark); }
+
+    /* ================= BUTTONS ================= */
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 14px 28px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+      box-shadow: 0 8px 20px rgba(255, 59, 31, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost-light {
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 13px 26px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .btn-ghost-light:hover {
+      background: #fff;
+      color: var(--dark);
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      background: radial-gradient(circle at 80% 25%, rgba(255, 59, 31, 0.22), transparent 45%),
+                  linear-gradient(135deg, #090c11 0%, #141a24 100%);
+      color: #fff;
+      padding: 58px 0 68px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 59, 31, 0.14);
+      border: 1px solid rgba(255, 59, 31, 0.4);
+      color: #ff8a78;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 5.2vw, 64px);
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -1.2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span { color: var(--accent); }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 16.5px;
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .hero-metrics {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 22px;
+    }
+
+    .metric h3 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .metric span {
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
+
+    .hero-showcase {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-frame {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 4/4.8;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+      background: var(--dark-card);
+    }
+
+    .hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-badge-card {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      right: 18px;
+      background: rgba(11, 14, 20, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero-badge-card strong { display: block; font-size: 14.5px; color: #fff; }
+    .hero-badge-card small { font-size: 12px; color: #94a3b8; }
+    .hero-badge-card .tag {
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 7px;
+    }
+
+    /* ================= FEATURES BAR ================= */
+    .features-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 22px 0;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .feature-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .feature-box h4 { font-size: 13.5px; font-weight: 700; }
+    .feature-box p { font-size: 12px; color: var(--muted); }
+
+    /* ================= SECTIONS ================= */
+    .section-pad { padding: 66px 0; }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.4px;
+    }
+
+    .sec-head p { color: var(--muted); font-size: 14.5px; margin-top: 4px; }
+
+    /* ================= CATEGORY STRIP ================= */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .cat-tile {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .cat-tile:hover, .cat-tile.active {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+      transform: translateY(-3px);
+    }
+
+    .cat-tile .emoji { font-size: 26px; display: block; margin-bottom: 8px; }
+    .cat-tile h4 { font-size: 13.5px; font-weight: 700; }
+    .cat-tile span { font-size: 11.5px; color: var(--muted); }
+    .cat-tile:hover span, .cat-tile.active span { color: #cbd5e1; }
+
+    /* Filter Bar */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 28px;
+    }
+
+    .pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .filter-pill {
+      padding: 7px 16px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: #fff;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .filter-pill:hover, .filter-pill.active {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+
+    .sort-dropdown {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    /* ================= PRODUCT CARDS ================= */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .p-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .p-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: #cbd5e1;
+    }
+
+    .p-img-box {
+      position: relative;
+      aspect-ratio: 4/4.3;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .p-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.45s ease;
+    }
+
+    .p-card:hover .p-img-box img { transform: scale(1.06); }
+
+    .badge-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 5px;
+      text-transform: uppercase;
+    }
+
+    .badge-off {
+      position: absolute;
+      top: 12px;
+      left: 62px;
+      background: var(--dark);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 5px;
+    }
+
+    .photo-count-badge {
+      position: absolute;
+      bottom: 48px;
+      left: 10px;
+      background: rgba(11, 14, 20, 0.78);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .wish-circle {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      transition: var(--transition);
+    }
+
+    .wish-circle:hover { transform: scale(1.1); }
+
+    .qv-btn {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      background: rgba(11, 14, 20, 0.88);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px;
+      border-radius: 7px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: var(--transition);
+    }
+
+    .p-card:hover .qv-btn { opacity: 1; transform: translateY(0); }
+
+    .p-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .p-cat {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .p-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 40px;
+    }
+
+    .p-stars {
+      font-size: 12.5px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .p-stars span { color: var(--muted); font-size: 11.5px; }
+
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px var(--border);
+      transition: var(--transition);
+    }
+
+    .swatch-dot.active {
+      box-shadow: 0 0 0 2px var(--accent);
+      transform: scale(1.1);
+    }
+
+    .swatch-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .p-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: auto;
+      margin-bottom: 14px;
+    }
+
+    .p-now { font-size: 18px; font-weight: 800; color: var(--text); }
+    .p-mrp { font-size: 13px; color: var(--muted); text-decoration: line-through; }
+
+    .btn-add-cart {
+      width: 100%;
+      background: var(--dark);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 11px;
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+
+    .btn-add-cart:hover { background: var(--accent); }
+
+    /* ================= INTERACTIVE FITNESS CALCULATOR ================= */
+    .calc-section {
+      background: var(--dark);
+      color: #fff;
+      padding: 72px 0;
+    }
+
+    .calc-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .calc-form-card {
+      background: var(--dark-card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .calc-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .calc-input {
+      width: 100%;
+      padding: 11px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .calc-input option { color: #111; }
+    .calc-input:focus { border-color: var(--accent); }
+
+    .calc-result-box {
+      margin-top: 20px;
+      background: rgba(255, 59, 31, 0.12);
+      border: 1px solid rgba(255, 59, 31, 0.35);
+      border-radius: 12px;
+      padding: 18px;
+      display: none;
+    }
+
+    .calc-result-box.show { display: block; }
+
+    .calc-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .calc-stat {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .calc-stat strong { display: block; font-size: 18px; color: #ff8a78; }
+    .calc-stat small { font-size: 11px; color: #cbd5e1; }
+
+    /* ================= WORKOUT PROGRAMS ================= */
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .prog-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .prog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .prog-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .prog-body { padding: 20px; }
+    .prog-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .prog-body h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .prog-body p { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+
+    /* ================= REVIEWS ================= */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .review-card .stars { color: var(--gold); margin-bottom: 10px; font-size: 14px; }
+    .review-card p { font-size: 14px; color: var(--text); margin-bottom: 14px; font-style: italic; }
+    .reviewer { font-size: 13px; font-weight: 700; }
+    .reviewer span { color: var(--muted); font-weight: 500; }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: #07090d;
+      color: #cbd5e1;
+      padding: 64px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 36px;
+      margin-bottom: 42px;
+    }
+
+    footer h4 {
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    footer p { font-size: 13.5px; color: #94a3b8; }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 9px; }
+    footer ul li a { font-size: 13.5px; color: #94a3b8; transition: var(--transition); }
+    footer ul li a:hover { color: #fff; padding-left: 4px; }
+
+    .newsletter-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    /* ================= DRAWERS & MODALS ================= */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .backdrop.open { opacity: 1; visibility: visible; }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 100%;
+      max-width: 400px;
+      height: 100vh;
+      background: #fff;
+      z-index: 210;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 32px rgba(0, 0, 0, 0.2);
+      transition: right 0.3s ease;
+    }
+
+    .cart-drawer.open { right: 0; }
+
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-body { flex: 1; overflow-y: auto; padding: 18px 20px; }
+
+    .cart-row {
+      display: flex;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-row img {
+      width: 66px;
+      height: 74px;
+      border-radius: 8px;
+      object-fit: cover;
+      object-position: top center;
+      background: var(--surface);
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+
+    .qty-box button { width: 26px; height: 26px; font-weight: 700; }
+    .qty-box span { padding: 0 8px; font-size: 12.5px; font-weight: 700; }
+
+    .drawer-foot {
+      padding: 18px 20px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .sum-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      margin-bottom: 7px;
+    }
+
+    .sum-line.grand {
+      font-size: 17px;
+      font-weight: 800;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      margin-top: 8px;
+      background: #16a34a;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 12px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .btn-whatsapp:hover { background: #15803d; }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 240;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.65);
+    }
+
+    .modal.open { display: grid; }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-x {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface);
+      font-size: 18px;
+      font-weight: 700;
+      z-index: 4;
+    }
+
+    .qv-layout { display: grid; grid-template-columns: 1.05fr 0.95fr; }
+    .qv-gallery {
+      background: var(--surface);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .qv-main-wrap {
+      position: relative;
+      aspect-ratio: 1/1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+    .qv-main-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .qv-caption {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(11, 14, 20, 0.85);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .qv-thumbs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .qv-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      object-fit: cover;
+      object-position: top center;
+      border: 2px solid transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+      background: #fff;
+    }
+    .qv-thumb.active { border-color: var(--accent); }
+    .qv-info { padding: 28px; display: flex; flex-direction: column; justify-content: center; }
+
+    .variant-pills { display: flex; gap: 8px; margin: 10px 0 18px; flex-wrap: wrap; }
+    .v-pill {
+      padding: 7px 14px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .v-pill.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      left: -290px;
+      width: 275px;
+      height: 100vh;
+      background: #fff;
+      z-index: 220;
+      padding: 24px 20px;
+      transition: left 0.3s ease;
+    }
+    .mobile-drawer.open { left: 0; }
+    .mobile-drawer a {
+      display: block;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--dark);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1024px) {
+      .products-grid { grid-template-columns: repeat(3, 1fr); }
+      .cat-grid { grid-template-columns: repeat(3, 1fr); }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      nav.desktop-menu { display: none; }
+      .hamburger-btn { display: grid; }
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero p { margin: 0 auto 24px; }
+      .hero-ctas, .hero-metrics { justify-content: center; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .calc-wrapper { grid-template-columns: 1fr; }
+      .programs-grid, .reviews-grid { grid-template-columns: 1fr; }
+      .qv-layout { grid-template-columns: 1fr; }
+      .qv-btn { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 480px) {
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: 1fr; }
+      .form-grid-2 { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP PROMO STRIP -->
+  <div class="promo-strip">
+    <span>🔥 Welcome to <b>FitnessWorksWorld</b> — Flat 25% OFF First Order + Free Shipping Above ₹999!</span>
+    <button class="coupon-chip" onclick="copyCode()">CODE: FWW25</button>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav-inner">
+      <button class="icon-action hamburger-btn" onclick="toggleMobileNav()" aria-label="Menu">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+
+      <a href="#home" class="brand-logo">
+        <div class="brand-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 5v14M18 5v14M3 9v6M21 9v6M6 12h12"/>
+          </svg>
+        </div>
+        FITNESSWORKS<span class="accent">WORLD</span>
+      </a>
+
+      <nav class="desktop-menu">
+        <a href="#home">Home</a>
+        <a href="#shop" onclick="filterGear('all')">Shop All</a>
+        <a href="#shop" onclick="filterGear('Activewear')">Activewear</a>
+        <a href="#shop" onclick="filterGear('Equipment')">Equipment</a>
+        <a href="#calculator">BMI & Calories</a>
+        <a href="#programs">Programs</a>
+        <a href="#footer">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-action" onclick="toggleSearchBox()" title="Search">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </button>
+        <button class="icon-action" onclick="showWishToast()" title="Wishlist">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          <span class="count-pill" id="wish-count">0</span>
+        </button>
+        <button class="icon-action" onclick="toggleCart(true)" title="Cart">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span class="count-pill" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-drawer" id="search-drawer">
+      <div class="search-box">
+        <input type="text" id="search-field" placeholder="Search 2-in-1 shorts, leggings, compression tees, dumbbells, shakers..." oninput="runSearch()">
+        <button class="btn-primary" style="padding:10px 20px;" onclick="runSearch()">Search</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-pill">⚡ India's Complete Fitness Ecosystem</div>
+        <h1>UNLEASH YOUR <span>STRONGEST</span> SELF.</h1>
+        <p>From pro-grade activewear and home gym equipment to personalized calorie targets—FitnessWorksWorld powers every rep, run, and transformation.</p>
+
+        <div class="hero-ctas">
+          <a href="#shop" class="btn-primary">Shop Gear & Apparel →</a>
+          <a href="#calculator" class="btn-ghost-light">Free BMI & Diet Tool</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <h3>15,000+</h3>
+            <span>Athletes Equipped</span>
+          </div>
+          <div class="metric">
+            <h3>4.9 ★</h3>
+            <span>Verified Store Rating</span>
+          </div>
+          <div class="metric">
+            <h3>24 Hr</h3>
+            <span>Express Dispatch</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-showcase">
+        <div class="hero-frame">
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=85" alt="FitnessWorksWorld Gym Athlete" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22440%22 height=%22520%22><rect width=%22100%%22 height=%22100%%22 fill=%22%23141923%22/><text x=%2250%%22 y=%2250%%22 fill=%22%23fff%22 font-family=%22sans-serif%22 font-size=%2220%22 text-anchor=%22middle%22>FITNESSWORKSWORLD</text></svg>'">
+          <div class="hero-badge-card">
+            <div>
+              <strong>Pro Performance Drop</strong>
+              <small>Apparel • Lifting Belts • Bands</small>
+            </div>
+            <span class="tag">Up to 65% OFF</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST FEATURES -->
+  <div class="features-bar">
+    <div class="container features-grid">
+      <div class="feature-box">
+        <div class="feature-icon">🚚</div>
+        <div>
+          <h4>Free Pan-India Shipping</h4>
+          <p>On all orders above ₹999</p>
+        </div>
+      </div>
+      <div class="feature-box">
+        <div class="feature-icon">🛡️</div>
+        <div>
+          <h4>Gym-Tested Quality</h4>
+          <p>Heavy-duty stitching & grips</p>
+        </div>
+      </div>
+      <div class="feature-box">
+        <div class="feature-icon">💬</div>
+        <div>
+          <h4>WhatsApp Instant Order</h4>
+          <p>Quick COD & UPI support</p>
+        </div>
+      </div>
+      <div class="feature-box">
+        <div class="feature-icon">🔄</div>
+        <div>
+          <h4>7-Day Easy Exchange</h4>
+          <p>Zero hassle size replacement</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOP SECTION -->
+  <section class="section-pad" id="shop">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2>🔥 Trending Fitness Gear & Activewear</h2>
+          <p>Engineered for heavy lifts, cardio sessions, and everyday athletic comfort</p>
+        </div>
+      </div>
+
+      <!-- Category Cards -->
+      <div class="cat-grid">
+        <div class="cat-tile active" onclick="pickTile(this, 'all')">
+          <span class="emoji">🏆</span>
+          <h4>All Products</h4>
+          <span>Full Store</span>
+        </div>
+        <div class="cat-tile" onclick="pickTile(this, 'Activewear')">
+          <span class="emoji">👕</span>
+          <h4>Activewear</h4>
+          <span>Leggings, Shorts & Tees</span>
+        </div>
+        <div class="cat-tile" onclick="pickTile(this, 'Equipment')">
+          <span class="emoji">🏋️</span>
+          <h4>Home Equipment</h4>
+          <span>Bands & Dumbbells</span>
+        </div>
+        <div class="cat-tile" onclick="pickTile(this, 'Accessories')">
+          <span class="emoji">🧤</span>
+          <h4>Lifting Gear</h4>
+          <span>Belts, Straps & Gloves</span>
+        </div>
+        <div class="cat-tile" onclick="pickTile(this, 'Nutrition')">
+          <span class="emoji">🥤</span>
+          <h4>Shakers & Fuel</h4>
+          <span>Hydration & Protein</span>
+        </div>
+      </div>
+
+      <!-- Filter & Sort Bar -->
+      <div class="toolbar">
+        <div class="pill-group" id="pill-group">
+          <button class="filter-pill active" onclick="filterGear('all', this)">All</button>
+          <button class="filter-pill" onclick="filterGear('Activewear', this)">Activewear</button>
+          <button class="filter-pill" onclick="filterGear('Equipment', this)">Equipment</button>
+          <button class="filter-pill" onclick="filterGear('Accessories', this)">Lifting Accessories</button>
+          <button class="filter-pill" onclick="filterGear('Nutrition', this)">Shakers & Fuel</button>
+        </div>
+
+        <select class="sort-dropdown" id="sort-by" onchange="renderStore()">
+          <option value="default">Featured First</option>
+          <option value="rating">Top Rated</option>
+          <option value="low-high">Price: Low to High</option>
+          <option value="high-low">Price: High to Low</option>
+        </select>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="store-grid"></div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE BMI & CALORIE CALCULATOR -->
+  <section class="calc-section" id="calculator">
+    <div class="container calc-wrapper">
+      <div>
+        <div class="hero-pill">📊 Smart Fitness Tool</div>
+        <h2 style="font-size:clamp(28px,3.6vw,42px); font-weight:900; text-transform:uppercase; line-height:1.1; margin-bottom:14px;">
+          KNOW YOUR NUMBERS.<br><span style="color:var(--accent);">OWN YOUR RESULTS.</span>
+        </h2>
+        <p style="color:#cbd5e1; font-size:15px; margin-bottom:22px;">
+          Calculate your exact Body Mass Index (BMI), daily calorie target, and optimal protein intake in seconds—completely free for the FitnessWorksWorld community.
+        </p>
+        <ul style="list-style:none; color:#94a3b8; font-size:14px; display:grid; gap:10px;">
+          <li>✅ Personalized calorie target for Fat Loss or Lean Muscle</li>
+          <li>✅ Daily protein recommendation in grams</li>
+          <li>✅ Instant workout split suggestion</li>
+        </ul>
+      </div>
+
+      <div class="calc-form-card">
+        <form onsubmit="calculateFitness(event)">
+          <div class="form-grid-2">
+            <div>
+              <label class="calc-label">Height (cm)</label>
+              <input type="number" id="c-height" class="calc-input" placeholder="e.g. 175" required min="100" max="240">
+            </div>
+            <div>
+              <label class="calc-label">Weight (kg)</label>
+              <input type="number" id="c-weight" class="calc-input" placeholder="e.g. 72" required min="30" max="200">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label class="calc-label">Age (Years)</label>
+              <input type="number" id="c-age" class="calc-input" placeholder="e.g. 25" required min="14" max="85">
+            </div>
+            <div>
+              <label class="calc-label">Fitness Goal</label>
+              <select id="c-goal" class="calc-input">
+                <option value="loss">Fat Loss & Shred</option>
+                <option value="maintain">Stay Fit & Maintain</option>
+                <option value="gain">Muscle Gain & Bulk</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">Calculate My Plan ⚡</button>
+        </form>
+
+        <div class="calc-result-box" id="calc-result">
+          <strong id="calc-summary" style="font-size:14.5px; color:#fff;"></strong>
+          <div class="calc-stats-row">
+            <div class="calc-stat">
+              <strong id="res-bmi">--</strong>
+              <small id="res-bmi-cat">BMI</small>
+            </div>
+            <div class="calc-stat">
+              <strong id="res-cals">--</strong>
+              <small>Daily kcal</small>
+            </div>
+            <div class="calc-stat">
+              <strong id="res-prot">--</strong>
+              <small>Protein / Day</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAINING PROGRAMS -->
+  <section class="section-pad" id="programs">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2>🎯 Training Blueprints</h2>
+          <p>Structured workout splits designed by certified strength coaches</p>
+        </div>
+      </div>
+
+      <div class="programs-grid">
+        <div class="prog-card">
+          <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=700&q=80" alt="Hypertrophy training">
+          <div class="prog-body">
+            <div class="prog-tag">12 Weeks • Muscle Gain</div>
+            <h3>Push-Pull-Legs Hypertrophy</h3>
+            <p>6-day progressive overload split focused on compound strength and aesthetic muscle growth.</p>
+            <button class="filter-pill" style="background:var(--dark); color:#fff;" onclick="showToast('Program PDF link unlocked! Check downloads.')">Get Free Guide</button>
+          </div>
+        </div>
+
+        <div class="prog-card">
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=80" alt="Fat shred HIIT">
+          <div class="prog-body">
+            <div class="prog-tag">8 Weeks • Fat Shred</div>
+            <h3>Metabolic Conditioning & Core</h3>
+            <p>High-tempo kettlebell, dumbbell, and HIIT circuits to torch stubborn fat while keeping strength.</p>
+            <button class="filter-pill" style="background:var(--dark); color:#fff;" onclick="showToast('Program PDF link unlocked! Check downloads.')">Get Free Guide</button>
+          </div>
+        </div>
+
+        <div class="prog-card">
+          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=80" alt="Home mobility">
+          <div class="prog-body">
+            <div class="prog-tag">6 Weeks • Home Fitness</div>
+            <h3>Resistance Band Full-Body Flow</h3>
+            <p>Zero-gym home routine using resistance bands and bodyweight for flexibility and lean tone.</p>
+            <button class="filter-pill" style="background:var(--dark); color:#fff;" onclick="showToast('Program PDF link unlocked! Check downloads.')">Get Free Guide</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section-pad" style="padding-top:10px;">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2>⭐ Athlete Reviews</h2>
+          <p>Real feedback from the FitnessWorksWorld community across India</p>
+        </div>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"The compression tee and lifting straps are crazy good for the price. Sweat dries super fast even during heavy leg days!"</p>
+          <div class="reviewer">Rohan Verma <span>• Delhi NCR</span></div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Ordered the high-waist gym leggings and resistance band kit. Zero transparency and delivered in just 2 days."</p>
+          <div class="reviewer">Ananya Sharma <span>• Bengaluru</span></div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Loved the free BMI & protein calculator on the site! Bought the steel shaker and leather belt—solid build quality."</p>
+          <div class="reviewer">Kabir Patel <span>• Mumbai</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>FitnessWorksWorld</h4>
+          <p>Your all-in-one fitness ecosystem for performance activewear, home gym gear, lifting accessories, and science-backed training tools.</p>
+          <form class="newsletter-form" onsubmit="subscribeNews(event)">
+            <input type="email" required placeholder="Enter email for 25% OFF">
+            <button type="submit" class="btn-primary" style="padding:10px 16px; font-size:12px;">Join</button>
+          </form>
+        </div>
+
+        <div>
+          <h4>Shop Categories</h4>
+          <ul>
+            <li><a href="#shop" onclick="filterGear('Activewear')">Men & Women Activewear</a></li>
+            <li><a href="#shop" onclick="filterGear('Equipment')">Home Gym Equipment</a></li>
+            <li><a href="#shop" onclick="filterGear('Accessories')">Belts, Gloves & Straps</a></li>
+            <li><a href="#shop" onclick="filterGear('Nutrition')">Shakers & Hydration</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Tools & Support</h4>
+          <ul>
+            <li><a href="#calculator">BMI & Calorie Calculator</a></li>
+            <li><a href="#programs">Free Workout Plans</a></li>
+            <li><a href="#" onclick="toggleCart(true); return false;">View Shopping Cart</a></li>
+            <li><a href="#" onclick="copyCode(); return false;">Apply Coupon FWW25</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact Us</h4>
+          <ul>
+            <li><a href="mailto:support@fitnessworksworld.com">support@fitnessworksworld.com</a></li>
+            <li><a href="tel:+919800000000">+91 98XXX-XXXXX (Mon–Sat)</a></li>
+            <li><span>Sector 18, Noida / Delhi NCR, India</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 FitnessWorksWorld. All Rights Reserved.</span>
+        <span>Built for Strength, Discipline & Everyday Fitness.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="backdrop" id="backdrop" onclick="closeOverlays()"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="drawer-head">
+      <h3 style="font-size:16px; font-weight:800; text-transform:uppercase;">Your Cart (<span id="drawer-count">0</span>)</h3>
+      <button onclick="toggleCart(false)" style="font-size:22px; font-weight:700;">×</button>
+    </div>
+
+    <div class="drawer-body" id="cart-body">
+      <p style="text-align:center; color:var(--muted); margin-top:40px;">Your cart is empty.</p>
+    </div>
+
+    <div class="drawer-foot">
+      <div class="sum-line"><span>Subtotal</span><strong id="sub-amt">₹0</strong></div>
+      <div class="sum-line" style="color:var(--success);"><span>Discount (FWW25 - 25% OFF)</span><strong id="disc-amt">-₹0</strong></div>
+      <div class="sum-line grand"><span>Total Payable</span><span id="tot-amt">₹0</span></div>
+      <button class="btn-primary" style="width:100%; justify-content:center;" onclick="placeOrder()">Complete Order</button>
+      <button class="btn-whatsapp" onclick="orderWhatsApp()">💬 Order via WhatsApp</button>
+    </div>
+  </aside>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <strong class="display-font">FITNESSWORKSWORLD</strong>
+      <button onclick="toggleMobileNav()" style="font-size:22px;">×</button>
+    </div>
+    <a href="#home" onclick="toggleMobileNav()">Home</a>
+    <a href="#shop" onclick="filterGear('all'); toggleMobileNav()">Shop All Gear</a>
+    <a href="#shop" onclick="filterGear('Activewear'); toggleMobileNav()">Activewear</a>
+    <a href="#shop" onclick="filterGear('Equipment'); toggleMobileNav()">Gym Equipment</a>
+    <a href="#calculator" onclick="toggleMobileNav()">BMI & Calorie Tool</a>
+    <a href="#programs" onclick="toggleMobileNav()">Training Plans</a>
+    <a href="#footer" onclick="toggleMobileNav()">Contact Us</a>
+  </div>
+
+  <!-- QUICK VIEW MODAL -->
+  <div class="modal" id="qv-modal" onclick="if(event.target===this) closeQV()">
+    <div class="modal-box">
+      <button class="modal-x" onclick="closeQV()">×</button>
+      <div class="qv-layout" id="qv-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">Notification</div>
+
+  <script>
+    const IMG_BASE = "./public/assets/aistudio/";
+    const pImg = (file, caption = "") => ({ src: IMG_BASE + file, caption });
+
+    // ================= PRODUCT CATALOG (ALL 34 UPLOADED PHOTOS) =================
+    const catalog = [
+      {
+        id: 109,
+        name: "FWW Women's 2-in-1 Dual Layer Athletic Shorts",
+        category: "Activewear",
+        price: 649,
+        mrp: 1599,
+        rating: 4.9,
+        badge: "NEW",
+        variants: ["S", "M", "L", "XL", "XXL"],
+        image: IMG_BASE + "IMG-20261230-WA0080_eb1db85f.jpg",
+        desc: "Featherlight 4-way stretch outer shorts paired with an inner compression liner for squat-proof coverage, moisture wicking, and chafe-free training.",
+        colors: [
+          {
+            name: "Heather Grey",
+            hex: "#9ca3af",
+            gallery: [
+              pImg("IMG-20261230-WA0080_eb1db85f.jpg", "Athlete Fit • Heather Grey"),
+              pImg("IMG-20261230-WA0077_02844f69.jpg", "Front Close-Up • Heather Grey"),
+              pImg("IMG-20261230-WA0073_d3ac6fd5.jpg", "Back Fit • Heather Grey"),
+              pImg("IMG-20261230-WA0090_b507b9ff.jpg", "Squat Mobility Test"),
+              pImg("IMG-20261230-WA0074_d5821a92.jpg", "2-in-1 Dual Layer Features"),
+              pImg("IMG-20261230-WA0087_82008509.jpg", "Women's 2-in-1 Size Guide")
+            ]
+          },
+          {
+            name: "Jet Black",
+            hex: "#18181b",
+            gallery: [
+              pImg("IMG-20261230-WA0076_2c03c5f6.jpg", "Athlete Fit • Jet Black"),
+              pImg("IMG-20261230-WA0086_787e3ec3.jpg", "Front Close-Up • Jet Black"),
+              pImg("IMG-20261230-WA0081_68cf6ae0.jpg", "Back Fit • Jet Black"),
+              pImg("IMG-20261230-WA0083_975bbdcd.jpg", "Squat Mobility Test"),
+              pImg("IMG-20261230-WA0078_4c38ea2e.jpg", "2-in-1 Dual Layer Features"),
+              pImg("IMG-20261230-WA0079_e5a71d71.jpg", "Women's 2-in-1 Size Guide")
+            ]
+          },
+          {
+            name: "Olive Green",
+            hex: "#4b5535",
+            gallery: [
+              pImg("IMG-20261230-WA0089_fce7e5a1.jpg", "Athlete Fit • Olive Green"),
+              pImg("IMG-20261230-WA0075_9b41c07b.jpg", "Back Fit • Olive Green"),
+              pImg("IMG-20261230-WA0085_2f51a6d0.jpg", "2-in-1 Dual Layer Features"),
+              pImg("IMG-20261230-WA0088_66615d1f.jpg", "Plyo Box Jump • Fabric Matrix"),
+              pImg("IMG-20261230-WA0087_82008509.jpg", "Women's 2-in-1 Size Guide")
+            ]
+          }
+        ]
+      },
+      {
+        id: 110,
+        name: "FWW Men's 2-in-1 Dual Layer Workout Shorts",
+        category: "Activewear",
+        price: 699,
+        mrp: 1699,
+        rating: 4.9,
+        badge: "HOT",
+        variants: ["S", "M", "L", "XL", "XXL"],
+        image: IMG_BASE + "IMG-20261230-WA0062_d1d5384f.jpg",
+        desc: "Engineered for heavy leg days, HIIT, and sprints. Features a breathable split-hem outer shell, supportive compression liner, and bounce-free inner phone pocket.",
+        colors: [
+          {
+            name: "Charcoal Grey",
+            hex: "#4b5563",
+            gallery: [
+              pImg("IMG-20261230-WA0062_d1d5384f.jpg", "Built For More • Charcoal Grey"),
+              pImg("IMG-20261230-WA0060_858b62c1.jpg", "Hidden Inner Phone Pocket"),
+              pImg("IMG-20261230-WA0061_7684806c.jpg", "Elite Athlete • Detail Callouts"),
+              pImg("IMG-20261230-WA0058_c86c0a15.jpg", "Knit Liner Technology"),
+              pImg("IMG-20261230-WA0059_bfaef105.jpg", "Split-Hem Design • Charcoal"),
+              pImg("IMG-20261230-WA0064_490c7106.jpg", "Lunge Performance Test"),
+              pImg("IMG-20261230-WA0057_ee5f4314.jpg", "Move Freely • Premium Comfort"),
+              pImg("IMG-20261230-WA0056_639ccbf7.jpg", "Back Fit • Charcoal Grey"),
+              pImg("IMG-20261230-WA0063_b25b7c90.jpg", "Men's Shorts Size Chart & Measure Guide")
+            ]
+          },
+          {
+            name: "Jet Black",
+            hex: "#111827",
+            gallery: [
+              pImg("IMG-20261230-WA0051_d9b7e6ac.jpg", "Dual Layer • Jet Black"),
+              pImg("IMG-20261230-WA0060_858b62c1.jpg", "Hidden Inner Phone Pocket"),
+              pImg("IMG-20261230-WA0063_b25b7c90.jpg", "Men's Shorts Size Chart & Measure Guide")
+            ]
+          },
+          {
+            name: "Olive Green",
+            hex: "#3f4a2c",
+            gallery: [
+              pImg("IMG-20261230-WA0065_ed227fc4.jpg", "Phone Pocket • Olive Green"),
+              pImg("IMG-20261230-WA0063_b25b7c90.jpg", "Men's Shorts Size Chart & Measure Guide")
+            ]
+          }
+        ]
+      },
+      {
+        id: 102,
+        name: "Sculpt High-Waist Squat-Proof Gym Leggings",
+        category: "Activewear",
+        price: 699,
+        mrp: 1799,
+        rating: 4.8,
+        badge: "BEST",
+        variants: ["S", "M", "L", "XL", "XXL"],
+        image: IMG_BASE + "IMG-20261230-WA0072_269eb2b3.jpg",
+        desc: "Zero-transparency high-rise maroon leggings with buttery soft polyester-spandex stretch, 4-way mobility, and breathable quick-dry comfort.",
+        colors: [
+          {
+            name: "Deep Maroon",
+            hex: "#6b0f26",
+            gallery: [
+              pImg("IMG-20261230-WA0072_269eb2b3.jpg", "Front Fit • Maroon"),
+              pImg("IMG-20261230-WA0067_7fd09e39.jpg", "Back Fit • Maroon"),
+              pImg("IMG-20261230-WA0066_b294674a.jpg", "Move Freely • Key Benefits"),
+              pImg("IMG-20261230-WA0068_b8e01e38.jpg", "Performance Fabric Breakdown"),
+              pImg("IMG-20261230-WA0070_17246989.jpg", "Mobility & Hip Flexor Stretch"),
+              pImg("IMG-20261230-WA0069_fd860592.jpg", "Gym Lifestyle • Strong Today"),
+              pImg("IMG-20261230-WA0071_2421ee6f.jpg", "Women's Leggings Size Chart")
+            ]
+          }
+        ]
+      },
+      {
+        id: 101,
+        name: "FWW Pro Compression Dry-Fit T-Shirt",
+        category: "Activewear",
+        price: 599,
+        mrp: 1499,
+        rating: 4.9,
+        badge: "HOT",
+        variants: ["S", "M", "L", "XL"],
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80",
+        desc: "4-way stretch moisture-wicking compression tee built for intense lifting and cardio."
+      },
+      {
+        id: 103,
+        name: "Heavy-Duty Resistance Band Set (5 Levels)",
+        category: "Equipment",
+        price: 799,
+        mrp: 1999,
+        rating: 4.9,
+        badge: "SALE",
+        variants: ["Standard Set", "Pro + Anchors"],
+        image: "https://images.unsplash.com/photo-1598289431512-b97b0917affc?auto=format&fit=crop&w=700&q=80",
+        desc: "Natural latex resistance tubes up to 150 lbs tension with foam handles and door anchor."
+      },
+      {
+        id: 104,
+        name: "Pro Padded Leather Weightlifting Belt",
+        category: "Accessories",
+        price: 949,
+        mrp: 2299,
+        rating: 4.8,
+        badge: "PRO",
+        variants: ["M (28-32)", "L (33-36)", "XL (37-42)"],
+        image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=80",
+        desc: "Contoured lumbar support belt with double-prong steel buckle for squats and deadlifts."
+      },
+      {
+        id: 105,
+        name: "Matte Black Insulated Steel Shaker (750ml)",
+        category: "Nutrition",
+        price: 499,
+        mrp: 1199,
+        rating: 4.7,
+        badge: "NEW",
+        variants: ["750ml Black", "750ml Crimson"],
+        image: "https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=700&q=80",
+        desc: "Leak-proof stainless steel protein shaker with silent vortex mixer ball."
+      },
+      {
+        id: 106,
+        name: "FWW Tapered Athletic Track Pants",
+        category: "Activewear",
+        price: 649,
+        mrp: 1699,
+        rating: 4.7,
+        badge: "SALE",
+        variants: ["M", "L", "XL"],
+        image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80",
+        desc: "Breathable slim-taper joggers with zippered pockets for phone & keys."
+      },
+      {
+        id: 107,
+        name: "Hex Rubber Coated Dumbbells (Pair)",
+        category: "Equipment",
+        price: 1499,
+        mrp: 2999,
+        rating: 4.9,
+        badge: "HOT",
+        variants: ["5 kg Pair", "7.5 kg Pair", "10 kg Pair"],
+        image: "https://images.unsplash.com/photo-1586401100295-7a8096fd231a?auto=format&fit=crop&w=700&q=80",
+        desc: "Anti-roll hex heads with knurled chrome grip handles for home strength workouts."
+      },
+      {
+        id: 108,
+        name: "Cotton Heavy-Lift Wrist Wraps & Straps Combo",
+        category: "Accessories",
+        price: 399,
+        mrp: 999,
+        rating: 4.8,
+        badge: "VALUE",
+        variants: ["Free Size"],
+        image: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=700&q=80",
+        desc: "Extra-thick neoprene padded lifting straps and wrist support wraps for max pull days."
+      }
+    ];
+
+    const fallbackImg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='420'><rect width='100%' height='100%' fill='%23f1f5f9'/><text x='50%' y='50%' fill='%23475569' font-family='sans-serif' font-size='16' font-weight='bold' text-anchor='middle'>FITNESSWORKSWORLD</text></svg>";
+
+    let activeCat = 'all';
+    let cart = JSON.parse(localStorage.getItem('fww_cart')) || [];
+    let wishlist = JSON.parse(localStorage.getItem('fww_wish')) || [];
+    let selectedCardColor = {};
+    let activeVariant = '';
+    let activeColorName = '';
+
+    function getProductGallery(p, colorIdx = 0) {
+      if (p.colors && p.colors.length) {
+        return (p.colors[colorIdx] || p.colors[0]).gallery;
+      }
+      return [{ src: p.image, caption: p.name }];
+    }
+
+    function pickCardColor(prodId, colorIdx) {
+      selectedCardColor[prodId] = colorIdx;
+      renderStore();
+    }
+
+    // ================= RENDER PRODUCTS =================
+    function renderStore() {
+      const grid = document.getElementById('store-grid');
+      const sort = document.getElementById('sort-by').value;
+      const query = document.getElementById('search-field').value.trim().toLowerCase();
+
+      let items = [...catalog];
+
+      if (activeCat !== 'all') {
+        items = items.filter(p => p.category.toLowerCase() === activeCat.toLowerCase());
+      }
+
+      if (query) {
+        items = items.filter(p =>
+          p.name.toLowerCase().includes(query) ||
+          p.category.toLowerCase().includes(query) ||
+          p.desc.toLowerCase().includes(query)
+        );
+      }
+
+      if (sort === 'low-high') items.sort((a, b) => a.price - b.price);
+      else if (sort === 'high-low') items.sort((a, b) => b.price - a.price);
+      else if (sort === 'rating') items.sort((a, b) => b.rating - a.rating);
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:44px; background:var(--surface); border-radius:12px;">
+          <h3>No matching fitness gear found</h3>
+          <p style="color:var(--muted); margin:8px 0 16px;">Try clearing your search or choosing another category.</p>
+          <button class="btn-primary" onclick="filterGear('all')">Reset Store</button>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(p => {
+        const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+        const wished = wishlist.includes(p.id);
+        const cIdx = selectedCardColor[p.id] || 0;
+        const gallery = getProductGallery(p, cIdx);
+        const cover = gallery[0].src;
+        const colorObj = p.colors ? p.colors[cIdx] : null;
+        const colorLabel = colorObj ? colorObj.name : '';
+
+        return `
+          <div class="p-card">
+            <div class="p-img-box">
+              <img src="${cover}" alt="${p.name}" loading="lazy" onerror="this.src='${fallbackImg}'">
+              <span class="badge-tag">${p.badge}</span>
+              <span class="badge-off">-${off}%</span>
+              ${gallery.length > 1 ? `<span class="photo-count-badge">📷 ${gallery.length} Photos</span>` : ''}
+              <button class="wish-circle" onclick="toggleWish(${p.id})" title="Wishlist">${wished ? '❤️' : '🤍'}</button>
+              <button class="qv-btn" onclick="openQV(${p.id})">Quick View & Gallery</button>
+            </div>
+            <div class="p-body">
+              <div class="p-cat">${p.category}</div>
+              <h3 class="p-title">${p.name}</h3>
+              <div class="p-stars">★ ${p.rating.toFixed(1)} <span>/ 5.0</span></div>
+              ${p.colors ? `
+                <div class="swatch-row">
+                  ${p.colors.map((c, idx) => `
+                    <button class="swatch-dot ${idx === cIdx ? 'active' : ''}" style="background:${c.hex}" title="${c.name}" onclick="pickCardColor(${p.id}, ${idx})"></button>
+                  `).join('')}
+                  <span class="swatch-label">${colorLabel}</span>
+                </div>
+              ` : ''}
+              <div class="p-price-row">
+                <span class="p-now">₹${p.price.toLocaleString('en-IN')}</span>
+                <span class="p-mrp">₹${p.mrp.toLocaleString('en-IN')}</span>
+              </div>
+              <button class="btn-add-cart" onclick="addCart(${p.id}, '${p.variants[0]}', '${colorLabel}')">Add to Cart</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterGear(cat, btn = null) {
+      activeCat = cat;
+      document.getElementById('search-field').value = '';
+      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      else {
+        const found = Array.from(document.querySelectorAll('.filter-pill')).find(b => b.textContent.toLowerCase().includes(cat.toLowerCase()) || (cat === 'all' && b.textContent === 'All'));
+        if (found) found.classList.add('active');
+      }
+      renderStore();
+    }
+
+    function pickTile(el, cat) {
+      document.querySelectorAll('.cat-tile').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      filterGear(cat);
+    }
+
+    function runSearch() {
+      renderStore();
+      document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ================= CART & WISHLIST =================
+    function persist() {
+      localStorage.setItem('fww_cart', JSON.stringify(cart));
+      localStorage.setItem('fww_wish', JSON.stringify(wishlist));
+    }
+
+    function addCart(id, variant, colorName = '') {
+      const prod = catalog.find(x => x.id === id);
+      if (!prod) return;
+      const fullVariant = colorName ? `${colorName} • ${variant}` : variant;
+      const found = cart.find(i => i.id === id && i.variant === fullVariant);
+      const cIdx = prod.colors ? Math.max(0, prod.colors.findIndex(c => c.name === colorName)) : 0;
+      const thumb = getProductGallery(prod, cIdx)[0].src;
+      if (found) found.qty += 1;
+      else cart.push({ ...prod, image: thumb, variant: fullVariant, qty: 1 });
+
+      persist();
+      refreshCart();
+      showToast(`Added "${prod.name.slice(0, 24)}..." (${fullVariant})`);
+      toggleCart(true);
+    }
+
+    function updateQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      persist();
+      refreshCart();
+    }
+
+    function refreshCart() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cart-count').textContent = count;
+      document.getElementById('drawer-count').textContent = count;
+
+      const body = document.getElementById('cart-body');
+      if (cart.length === 0) {
+        body.innerHTML = `<p style="text-align:center; color:var(--muted); margin-top:40px;">Your cart is empty. Add some gear!</p>`;
+      } else {
+        body.innerHTML = cart.map((item, idx) => `
+          <div class="cart-row">
+            <img src="${item.image}" alt="${item.name}" onerror="this.src='${fallbackImg}'">
+            <div style="flex:1;">
+              <h5 style="font-size:13px; font-weight:700;">${item.name}</h5>
+              <div style="font-size:11.5px; color:var(--muted);">Option: <b>${item.variant}</b> • ₹${item.price}</div>
+              <div class="qty-box">
+                <button onclick="updateQty(${idx}, -1)">−</button>
+                <span>${item.qty}</span>
+                <button onclick="updateQty(${idx}, 1)">+</button>
+              </div>
+            </div>
+            <strong style="font-size:13.5px;">₹${(item.price * item.qty).toLocaleString('en-IN')}</strong>
+          </div>
+        `).join('');
+      }
+
+      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const disc = Math.round(sub * 0.25);
+      const tot = sub - disc;
+
+      document.getElementById('sub-amt').textContent = `₹${sub.toLocaleString('en-IN')}`;
+      document.getElementById('disc-amt').textContent = `-₹${disc.toLocaleString('en-IN')}`;
+      document.getElementById('tot-amt').textContent = `₹${tot.toLocaleString('en-IN')}`;
+    }
+
+    function placeOrder() {
+      if (!cart.length) return showToast("Cart is empty!");
+      const total = document.getElementById('tot-amt').textContent;
+      alert(`🎉 Order Confirmed at FitnessWorksWorld!\n\nPayable Total: ${total}\nDispatching within 24 hours.`);
+      cart = [];
+      persist();
+      refreshCart();
+      toggleCart(false);
+    }
+
+    function orderWhatsApp() {
+      if (!cart.length) return showToast("Add items to cart first!");
+      const list = cart.map(i => `• ${i.name} (${i.variant}) x${i.qty} = ₹${i.price * i.qty}`).join('%0A');
+      const total = document.getElementById('tot-amt').textContent;
+      const msg = `Hi FitnessWorksWorld! I want to order:%0A${list}%0A%0ATotal after FWW25: ${total}`;
+      window.open(`https://wa.me/919800000000?text=${msg}`, '_blank');
+    }
+
+    function toggleWish(id) {
+      if (wishlist.includes(id)) {
+        wishlist = wishlist.filter(x => x !== id);
+        showToast("Removed from Wishlist");
+      } else {
+        wishlist.push(id);
+        showToast("Saved to Wishlist ❤️");
+      }
+      persist();
+      document.getElementById('wish-count').textContent = wishlist.length;
+      renderStore();
+    }
+
+    function showWishToast() {
+      showToast(wishlist.length ? `You have ${wishlist.length} item(s) in your Wishlist!` : "Wishlist is empty. Tap 🤍 on any product!");
+    }
+
+    // ================= QUICK VIEW WITH MULTI-IMAGE GALLERY =================
+    function openQV(id, colorIdx = null) {
+      const p = catalog.find(x => x.id === id);
+      if (!p) return;
+      const cIdx = colorIdx !== null ? colorIdx : (selectedCardColor[id] || 0);
+      const gallery = getProductGallery(p, cIdx);
+      activeVariant = p.variants[0];
+      activeColorName = p.colors ? p.colors[cIdx].name : '';
+
+      document.getElementById('qv-body').innerHTML = `
+        <div class="qv-gallery">
+          <div class="qv-main-wrap">
+            <img id="qv-main-img" src="${gallery[0].src}" alt="${p.name}" onerror="this.src='${fallbackImg}'">
+            <span class="qv-caption" id="qv-img-caption">${gallery[0].caption || p.name}</span>
+          </div>
+          ${gallery.length > 1 ? `
+            <div class="qv-thumbs">
+              ${gallery.map((g, i) => `
+                <img src="${g.src}" class="qv-thumb ${i === 0 ? 'active' : ''}" onclick="setQVImage(this, '${g.src}', '${(g.caption || p.name).replace(/'/g, "\\'")}')">
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+        <div class="qv-info">
+          <div class="p-cat">${p.category}</div>
+          <h3 style="font-size:20px; font-weight:800; margin-bottom:10px;">${p.name}</h3>
+          <div style="display:flex; gap:10px; align-items:baseline; margin-bottom:12px;">
+            <span style="font-size:22px; font-weight:800; color:var(--accent);">₹${p.price}</span>
+            <span style="font-size:14px; color:var(--muted); text-decoration:line-through;">₹${p.mrp}</span>
+          </div>
+          <p style="font-size:13.5px; color:var(--muted); margin-bottom:14px;">${p.desc}</p>
+          ${p.colors ? `
+            <strong style="font-size:12px; text-transform:uppercase;">Color: ${activeColorName}</strong>
+            <div class="variant-pills">
+              ${p.colors.map((c, idx) => `
+                <button class="v-pill ${idx === cIdx ? 'active' : ''}" onclick="openQV(${p.id}, ${idx})">${c.name}</button>
+              `).join('')}
+            </div>
+          ` : ''}
+          <strong style="font-size:12px; text-transform:uppercase;">Choose Option / Size:</strong>
+          <div class="variant-pills">
+            ${p.variants.map((v, i) => `
+              <button class="v-pill size-pill ${i === 0 ? 'active' : ''}" onclick="setVariant(this, '${v}')">${v}</button>
+            `).join('')}
+          </div>
+          <button class="btn-primary" style="justify-content:center;" onclick="addCart(${p.id}, activeVariant, activeColorName); closeQV();">Add to Cart</button>
+        </div>
+      `;
+      document.getElementById('qv-modal').classList.add('open');
+    }
+
+    function setQVImage(el, src, caption) {
+      document.getElementById('qv-main-img').src = src;
+      document.getElementById('qv-img-caption').textContent = caption;
+      document.querySelectorAll('.qv-thumb').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function setVariant(el, val) {
+      activeVariant = val;
+      document.querySelectorAll('.size-pill').forEach(x => x.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function closeQV() { document.getElementById('qv-modal').classList.remove('open'); }
+
+    // ================= BMI & CALORIE CALCULATOR =================
+    function calculateFitness(e) {
+      e.preventDefault();
+      const h = parseFloat(document.getElementById('c-height').value);
+      const w = parseFloat(document.getElementById('c-weight').value);
+      const age = parseFloat(document.getElementById('c-age').value);
+      const goal = document.getElementById('c-goal').value;
+
+      const hMeters = h / 100;
+      const bmi = (w / (hMeters * hMeters)).toFixed(1);
+      let bmiLabel = "Healthy Weight";
+      if (bmi < 18.5) bmiLabel = "Underweight";
+      else if (bmi >= 25 && bmi < 30) bmiLabel = "Overweight";
+      else if (bmi >= 30) bmiLabel = "Obese";
+
+      const bmr = (10 * w) + (6.25 * h) - (5 * age) + 5;
+      let tdee = Math.round(bmr * 1.45);
+      let protein = Math.round(w * 1.8);
+      let advice = "Balanced strength & cardio 4x/week.";
+
+      if (goal === 'loss') {
+        tdee -= 450;
+        protein = Math.round(w * 2.0);
+        advice = "Calorie Deficit Plan: Pair 4x Lifting + 8k Daily Steps.";
+      } else if (goal === 'gain') {
+        tdee += 350;
+        protein = Math.round(w * 2.0);
+        advice = "Lean Bulk Plan: Progressive Overload 5x/week.";
+      }
+
+      document.getElementById('res-bmi').textContent = bmi;
+      document.getElementById('res-bmi-cat').textContent = bmiLabel;
+      document.getElementById('res-cals').textContent = tdee;
+      document.getElementById('res-prot').textContent = protein + "g";
+      document.getElementById('calc-summary').textContent = advice;
+      document.getElementById('calc-result').classList.add('show');
+    }
+
+    // ================= UI HELPERS =================
+    function toggleCart(open) {
+      document.getElementById('cart-drawer').classList.toggle('open', open);
+      document.getElementById('backdrop').classList.toggle('open', open);
+    }
+
+    function toggleMobileNav() {
+      const m = document.getElementById('mobile-drawer');
+      const open = !m.classList.contains('open');
+      m.classList.toggle('open', open);
+      document.getElementById('backdrop').classList.toggle('open', open);
+    }
+
+    function closeOverlays() {
+      document.getElementById('cart-drawer').classList.remove('open');
+      document.getElementById('mobile-drawer').classList.remove('open');
+      document.getElementById('backdrop').classList.remove('open');
+    }
+
+    function toggleSearchBox() {
+      const box = document.getElementById('search-drawer');
+      box.classList.toggle('open');
+      if (box.classList.contains('open')) document.getElementById('search-field').focus();
+    }
+
+    function copyCode() {
+      navigator.clipboard?.writeText('FWW25');
+      showToast("Coupon FWW25 copied! 25% OFF applied automatically in cart.");
+    }
+
+    function subscribeNews(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast("Welcome to FitnessWorksWorld! Check your inbox for FWW25.");
+    }
+
+    let toastClock;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastClock);
+      toastClock = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    // ================= INIT =================
+    document.getElementById('wish-count').textContent = wishlist.length;
+    renderStore();
+    refreshCart();
+  </script>
+</body>
+</html>
+```
