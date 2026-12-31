@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fitness Works — Train Beyond Limits | Gear, Activewear & Training</title>
+  <link rel="icon" type="image/jpeg" href="./public/assets/aistudio/IMG-20261230-WA0011_965e149e.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -117,14 +118,22 @@
     }
 
     .brand-mark {
-      width: 38px;
-      height: 38px;
+      width: 44px;
+      height: 44px;
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--dark) 0%, #1e293b 100%);
-      color: var(--accent);
+      background: #ffffff;
+      border: 1px solid var(--border);
       display: grid;
       place-items: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      padding: 2px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
     .brand-logo span.accent { color: var(--accent); }
@@ -1396,9 +1405,7 @@
 
       <a href="#home" class="brand-logo">
         <div class="brand-mark">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 5v14M18 5v14M3 9v6M21 9v6M6 12h12"/>
-          </svg>
+          <img src="./public/assets/aistudio/IMG-20261230-WA0011_965e149e.jpg" alt="Fitness Works Logo">
         </div>
         FITNESS <span class="accent">WORKS</span>
       </a>
@@ -1753,7 +1760,10 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h4>Fitness Works</h4>
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+            <img src="./public/assets/aistudio/IMG-20261230-WA0011_965e149e.jpg" alt="Fitness Works Logo" style="width:52px; height:52px; object-fit:contain; background:#fff; border-radius:10px; padding:3px;">
+            <h4 style="margin-bottom:0;">Fitness Works</h4>
+          </div>
           <p>Your all-in-one fitness ecosystem for performance activewear, home gym gear, lifting accessories, and science-backed training tools.</p>
           <form class="newsletter-form" onsubmit="subscribeNews(event)">
             <input type="email" required placeholder="Enter email for 25% OFF">
@@ -1823,7 +1833,10 @@
   <!-- MOBILE MENU -->
   <div class="mobile-drawer" id="mobile-drawer">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-      <strong class="display-font">FITNESS WORKS</strong>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <img src="./public/assets/aistudio/IMG-20261230-WA0011_965e149e.jpg" alt="Fitness Works Logo" style="width:34px; height:34px; object-fit:contain; border-radius:8px; border:1px solid var(--border); padding:2px;">
+        <strong class="display-font">FITNESS WORKS</strong>
+      </div>
       <button onclick="toggleMobileNav()" style="font-size:22px;">×</button>
     </div>
     <a href="#home" onclick="toggleMobileNav()">Home</a>

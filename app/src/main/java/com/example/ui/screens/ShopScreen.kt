@@ -1070,11 +1070,34 @@ private fun FooterSection(
                 .fillMaxWidth()
                 .padding(horizontal = 18.dp, vertical = 28.dp)
         ) {
-            Text(
-                text = "FITNESS WORKS",
-                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Black),
-                color = Color.White
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(Color.White)
+                        .padding(3.dp)
+                ) {
+                    ProductPhoto(
+                        source = ProductImageSource.Asset(
+                            assetPath = "aistudio/IMG-20261230-WA0011_965e149e.jpg",
+                            caption = "Fitness Works Logo"
+                        ),
+                        contentDescription = "Fitness Works Logo",
+                        contentScale = ContentScale.Fit,
+                        alignment = Alignment.Center,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
+                Text(
+                    text = "FITNESS WORKS",
+                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Black),
+                    color = Color.White
+                )
+            }
             Spacer(Modifier.height(6.dp))
             Text(
                 text = "Your all-in-one fitness ecosystem for performance activewear, home gym gear, lifting accessories, and science-backed training tools.",

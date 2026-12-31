@@ -79,18 +79,21 @@ fun BrandLogoMark(modifier: Modifier = Modifier) {
     ) {
         Box(
             modifier = Modifier
-                .size(36.dp)
+                .size(40.dp)
                 .clip(RoundedCornerShape(10.dp))
-                .background(
-                    Brush.linearGradient(listOf(FwwDark, Color(0xFF1E293B)))
-                ),
+                .background(Color.White)
+                .border(1.dp, FwwBorder, RoundedCornerShape(10.dp))
+                .padding(2.dp),
             contentAlignment = Alignment.Center
         ) {
-            Icon(
-                imageVector = Icons.Filled.FitnessCenter,
-                contentDescription = null,
-                tint = FwwAccent,
-                modifier = Modifier.size(20.dp)
+            AsyncImage(
+                model = ImageRequest.Builder(LocalContext.current)
+                    .data("file:///android_asset/aistudio/IMG-20261230-WA0011_965e149e.jpg")
+                    .crossfade(true)
+                    .build(),
+                contentDescription = "Fitness Works Logo",
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.fillMaxSize()
             )
         }
         Text(
