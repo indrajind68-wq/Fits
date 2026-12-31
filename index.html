@@ -1186,8 +1186,8 @@
 
     .footer-grid {
       display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
-      gap: 36px;
+      grid-template-columns: 1.35fr 0.75fr 0.9fr 1fr 1.1fr;
+      gap: 28px;
       margin-bottom: 42px;
     }
 
@@ -1614,11 +1614,6 @@
             <button type="button" class="nav-sub-item is-all" onclick="selectProductMenu('Women', 'all')"><span>View All Women</span><span>→</span></button>
           </div>
         </div>
-
-        <a href="#lookbook" onclick="closeNavDropdowns()">Gallery (53)</a>
-        <a href="#calculator" onclick="closeNavDropdowns()">BMI & Calories</a>
-        <a href="#programs" onclick="closeNavDropdowns()">Programs</a>
-        <a href="#footer" onclick="closeNavDropdowns()">Contact</a>
       </nav>
 
       <div class="nav-actions">
@@ -1639,7 +1634,7 @@
     <!-- Search Bar -->
     <div class="search-drawer" id="search-drawer">
       <div class="search-box">
-        <input type="text" id="search-field" placeholder="Search 2-in-1 shorts, leggings, compression tees, dumbbells, shakers..." oninput="runSearch()">
+        <input type="text" id="search-field" placeholder="Search 2-in-1 shorts, leggings, compression tees, hoodies, track pants..." oninput="runSearch()">
         <button class="btn-primary" style="padding:10px 20px;" onclick="runSearch()">Search</button>
       </div>
     </div>
@@ -1649,12 +1644,12 @@
   <section class="hero" id="home">
     <div class="container hero-grid">
       <div>
-        <div class="hero-pill">⚡ India's Complete Fitness Ecosystem</div>
+        <div class="hero-pill">⚡ Performance Activewear Collection</div>
         <h1>UNLEASH YOUR <span>STRONGEST</span> SELF.</h1>
-        <p>From pro-grade activewear and home gym equipment to personalized calorie targets—Fitness Works powers every rep, run, and transformation.</p>
+        <p>Pro-grade gym activewear crafted for heavy lifts, cardio sessions, and everyday comfort—engineered by Fitness Works.</p>
 
         <div class="hero-ctas">
-          <a href="#shop" class="btn-primary">Shop Gear & Apparel →</a>
+          <a href="#shop" class="btn-primary">Shop Activewear →</a>
           <a href="#lookbook" class="btn-ghost-light">View All 53 Photos</a>
         </div>
 
@@ -1731,50 +1726,9 @@
     <div class="container">
       <div class="sec-head">
         <div>
-          <h2>🔥 Trending Fitness Gear & Activewear</h2>
+          <h2>🔥 Fitness Works Activewear Collection</h2>
           <p>Swipe photos directly on each product card, switch colors, or open Quick View for full size charts</p>
         </div>
-      </div>
-
-      <!-- Category Cards -->
-      <div class="cat-grid">
-        <div class="cat-tile active" onclick="pickTile(this, 'all')">
-          <span class="emoji">🏆</span>
-          <h4>All Products</h4>
-          <span>Full Store</span>
-        </div>
-        <div class="cat-tile" onclick="pickTile(this, 'Activewear')">
-          <span class="emoji">👕</span>
-          <h4>Activewear</h4>
-          <span>Leggings, Shorts & Tees</span>
-        </div>
-        <div class="cat-tile" onclick="pickTile(this, 'Equipment')">
-          <span class="emoji">🏋️</span>
-          <h4>Home Equipment</h4>
-          <span>Bands & Dumbbells</span>
-        </div>
-        <div class="cat-tile" onclick="pickTile(this, 'Accessories')">
-          <span class="emoji">🧤</span>
-          <h4>Lifting Gear</h4>
-          <span>Belts, Straps & Gloves</span>
-        </div>
-        <div class="cat-tile" onclick="pickTile(this, 'Nutrition')">
-          <span class="emoji">🥤</span>
-          <h4>Shakers & Fuel</h4>
-          <span>Hydration & Protein</span>
-        </div>
-      </div>
-
-      <!-- Filter & Sort Bar -->
-      <div class="toolbar">
-        <div class="pill-group" id="pill-group">
-          <button class="filter-pill active" onclick="filterGear('all', this)">All</button>
-          <button class="filter-pill" onclick="filterGear('Activewear', this)">Activewear</button>
-          <button class="filter-pill" onclick="filterGear('Equipment', this)">Equipment</button>
-          <button class="filter-pill" onclick="filterGear('Accessories', this)">Lifting Accessories</button>
-          <button class="filter-pill" onclick="filterGear('Nutrition', this)">Shakers & Fuel</button>
-        </div>
-
         <select class="sort-dropdown" id="sort-by" onchange="renderStore()">
           <option value="default">Featured First</option>
           <option value="rating">Top Rated</option>
@@ -1898,52 +1852,8 @@
     </div>
   </section>
 
-  <!-- TRAINING PROGRAMS -->
-  <section class="section-pad" id="programs">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <h2>🎯 Training Blueprints</h2>
-          <p>Structured workout splits designed by certified strength coaches</p>
-        </div>
-      </div>
-
-      <div class="programs-grid">
-        <div class="prog-card">
-          <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=700&q=80" alt="Hypertrophy training">
-          <div class="prog-body">
-            <div class="prog-tag">12 Weeks • Muscle Gain</div>
-            <h3>Push-Pull-Legs Hypertrophy</h3>
-            <p>6-day progressive overload split focused on compound strength and aesthetic muscle growth.</p>
-            <button class="filter-pill" style="background:var(--dark); color:#fff;" onclick="showToast('Program PDF link unlocked! Check downloads.')">Get Free Guide</button>
-          </div>
-        </div>
-
-        <div class="prog-card">
-          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=80" alt="Fat shred HIIT">
-          <div class="prog-body">
-            <div class="prog-tag">8 Weeks • Fat Shred</div>
-            <h3>Metabolic Conditioning & Core</h3>
-            <p>High-tempo kettlebell, dumbbell, and HIIT circuits to torch stubborn fat while keeping strength.</p>
-            <button class="filter-pill" style="background:var(--dark); color:#fff;" onclick="showToast('Program PDF link unlocked! Check downloads.')">Get Free Guide</button>
-          </div>
-        </div>
-
-        <div class="prog-card">
-          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=80" alt="Home mobility">
-          <div class="prog-body">
-            <div class="prog-tag">6 Weeks • Home Fitness</div>
-            <h3>Resistance Band Full-Body Flow</h3>
-            <p>Zero-gym home routine using resistance bands and bodyweight for flexibility and lean tone.</p>
-            <button class="filter-pill" style="background:var(--dark); color:#fff;" onclick="showToast('Program PDF link unlocked! Check downloads.')">Get Free Guide</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- REVIEWS -->
-  <section class="section-pad" style="padding-top:10px;">
+  <section class="section-pad">
     <div class="container">
       <div class="sec-head">
         <div>
@@ -1955,7 +1865,7 @@
       <div class="reviews-grid">
         <div class="review-card">
           <div class="stars">★★★★★</div>
-          <p>"The dual-layer 2-in-1 shorts and lifting straps are crazy good for the price. Phone stays locked in the inner pocket during sprints!"</p>
+          <p>"The dual-layer 2-in-1 shorts are crazy good for the price. Phone stays locked in the inner pocket during sprints!"</p>
           <div class="reviewer">Rohan Verma <span>• Delhi NCR</span></div>
         </div>
         <div class="review-card">
@@ -1965,7 +1875,7 @@
         </div>
         <div class="review-card">
           <div class="stars">★★★★★</div>
-          <p>"Loved the free BMI & protein calculator on the site! Bought the steel shaker and leather belt—solid build quality."</p>
+          <p>"The full-sleeve compression tee and performance tank fit like a dream—breathable fabric even during intense workouts."</p>
           <div class="reviewer">Kabir Patel <span>• Mumbai</span></div>
         </div>
       </div>
@@ -1981,7 +1891,7 @@
             <img src="./public/assets/aistudio/IMG-20261230-WA0011_965e149e.jpg" alt="Fitness Works Logo" style="width:52px; height:52px; object-fit:contain; background:#fff; border-radius:10px; padding:3px;">
             <h4 style="margin-bottom:0;">Fitness Works</h4>
           </div>
-          <p>Your all-in-one fitness ecosystem for performance activewear, home gym gear, lifting accessories, and science-backed training tools.</p>
+          <p>Performance activewear crafted for strength, discipline, and everyday training.</p>
           <form class="newsletter-form" onsubmit="subscribeNews(event)">
             <input type="email" required placeholder="Enter email for 25% OFF">
             <button type="submit" class="btn-primary" style="padding:10px 16px; font-size:12px;">Join</button>
@@ -1989,23 +1899,29 @@
         </div>
 
         <div>
-          <h4>Shop Categories</h4>
+          <h4>Menu</h4>
           <ul>
-            <li><a href="#shop" onclick="filterGear('Activewear')">Men & Women Activewear</a></li>
-            <li><a href="#lookbook">All 53 Studio Photos</a></li>
-            <li><a href="#shop" onclick="filterGear('Equipment')">Home Gym Equipment</a></li>
-            <li><a href="#shop" onclick="filterGear('Accessories')">Belts, Gloves & Straps</a></li>
-            <li><a href="#shop" onclick="filterGear('Nutrition')">Shakers & Hydration</a></li>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#shop" onclick="selectProductMenu('all', 'all', 'all')">Products</a></li>
           </ul>
         </div>
 
         <div>
-          <h4>Tools & Support</h4>
+          <h4>Mens</h4>
           <ul>
-            <li><a href="#calculator">BMI & Calorie Calculator</a></li>
-            <li><a href="#programs">Free Workout Plans</a></li>
-            <li><a href="#" onclick="toggleCart(true); return false;">View Shopping Cart</a></li>
-            <li><a href="#" onclick="copyCode(); return false;">Apply Coupon FW25</a></li>
+            <li><a href="#shop" onclick="selectProductMenu('Mens', 'T-shirts')">T-Shirts</a></li>
+            <li><a href="#shop" onclick="selectProductMenu('Mens', 'Hoodies')">Hoodies</a></li>
+            <li><a href="#shop" onclick="selectProductMenu('Mens', 'Shorts')">Shorts</a></li>
+            <li><a href="#shop" onclick="selectProductMenu('Mens', 'Track pant')">Track Pant</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Women</h4>
+          <ul>
+            <li><a href="#shop" onclick="selectProductMenu('Women', 'Women shorts')">WomenShorts</a></li>
+            <li><a href="#shop" onclick="selectProductMenu('Women', 'Leggings')">Leggings</a></li>
+            <li><a href="#shop" onclick="selectProductMenu('Women', 'Crop top/T-shirts')">T-Shirts/CropTop</a></li>
           </ul>
         </div>
 
@@ -2014,7 +1930,7 @@
           <ul>
             <li><a href="mailto:support@fitnessworks.com">support@fitnessworks.com</a></li>
             <li><a href="tel:+919800000000">+91 98XXX-XXXXX (Mon–Sat)</a></li>
-            <li><span>Sector 18, Noida / Delhi NCR, India</span></li>
+            <li><span>Noida</span></li>
           </ul>
         </div>
       </div>
@@ -2079,12 +1995,6 @@
         <button type="button" class="mobile-sub-link" onclick="selectProductMenu('Women', 'Crop top/T-shirts'); toggleMobileNav()">T-Shirts/CropTop</button>
       </div>
     </div>
-
-    <a href="#lookbook" onclick="toggleMobileNav()">All 53 Studio Photos</a>
-    <a href="#shop" onclick="filterGear('Equipment'); toggleMobileNav()">Gym Equipment</a>
-    <a href="#calculator" onclick="toggleMobileNav()">BMI & Calorie Tool</a>
-    <a href="#programs" onclick="toggleMobileNav()">Training Plans</a>
-    <a href="#footer" onclick="toggleMobileNav()">Contact Us</a>
   </div>
 
   <!-- QUICK VIEW MODAL -->
@@ -2386,8 +2296,9 @@
         mrp: 2499,
         rating: 4.9,
         badge: "NEW",
+        isStudio: true,
         variants: ["S", "M", "L", "XL", "XXL"],
-        image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80",
+        image: IMG_BASE + "IMG-20261230-WA0011_965e149e.jpg",
         desc: "380 GSM French-terry athletic gym hoodie with dropped shoulder pump-fit and warm-up stretch."
       },
       {
@@ -2424,42 +2335,6 @@
         ]
       },
       {
-        id: 103,
-        name: "Heavy-Duty Resistance Band Set (5 Levels)",
-        category: "Equipment",
-        price: 799,
-        mrp: 1999,
-        rating: 4.9,
-        badge: "SALE",
-        variants: ["Standard Set", "Pro + Anchors"],
-        image: "https://images.unsplash.com/photo-1598289431512-b97b0917affc?auto=format&fit=crop&w=700&q=80",
-        desc: "Natural latex resistance tubes up to 150 lbs tension with foam handles and door anchor."
-      },
-      {
-        id: 104,
-        name: "Pro Padded Leather Weightlifting Belt",
-        category: "Accessories",
-        price: 949,
-        mrp: 2299,
-        rating: 4.8,
-        badge: "PRO",
-        variants: ["M (28-32)", "L (33-36)", "XL (37-42)"],
-        image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=80",
-        desc: "Contoured lumbar support belt with double-prong steel buckle for squats and deadlifts."
-      },
-      {
-        id: 105,
-        name: "Matte Black Insulated Steel Shaker (750ml)",
-        category: "Nutrition",
-        price: 499,
-        mrp: 1199,
-        rating: 4.7,
-        badge: "NEW",
-        variants: ["750ml Black", "750ml Crimson"],
-        image: "https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=700&q=80",
-        desc: "Leak-proof stainless steel protein shaker with silent vortex mixer ball."
-      },
-      {
         id: 106,
         name: "FW Tapered Athletic Track Pants",
         category: "Activewear",
@@ -2468,34 +2343,11 @@
         price: 649,
         mrp: 1699,
         rating: 4.7,
-        badge: "SALE",
+        badge: "NEW",
+        isStudio: true,
         variants: ["M", "L", "XL"],
-        image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80",
+        image: IMG_BASE + "IMG-20261230-WA0011_965e149e.jpg",
         desc: "Breathable slim-taper joggers with zippered pockets for phone & keys."
-      },
-      {
-        id: 107,
-        name: "Hex Rubber Coated Dumbbells (Pair)",
-        category: "Equipment",
-        price: 1499,
-        mrp: 2999,
-        rating: 4.9,
-        badge: "HOT",
-        variants: ["5 kg Pair", "7.5 kg Pair", "10 kg Pair"],
-        image: "https://images.unsplash.com/photo-1586401100295-7a8096fd231a?auto=format&fit=crop&w=700&q=80",
-        desc: "Anti-roll hex heads with knurled chrome grip handles for home strength workouts."
-      },
-      {
-        id: 108,
-        name: "Cotton Heavy-Lift Wrist Wraps & Straps Combo",
-        category: "Accessories",
-        price: 399,
-        mrp: 999,
-        rating: 4.8,
-        badge: "VALUE",
-        variants: ["Free Size"],
-        image: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=700&q=80",
-        desc: "Extra-thick neoprene padded lifting straps and wrist support wraps for max pull days."
       }
     ];
 

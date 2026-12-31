@@ -297,34 +297,6 @@ fun FitnessWorksApp(
                             testTag = "menu_women_${subCat.name.lowercase()}"
                         )
                     }
-
-                    Spacer(Modifier.height(10.dp))
-                    HorizontalDivider(color = FwwBorder)
-                    Spacer(Modifier.height(8.dp))
-
-                    AppDestination.entries.filter { it != AppDestination.SHOP }.forEach { dest ->
-                        val icon = when (dest) {
-                            AppDestination.CALCULATOR -> Icons.Outlined.Calculate
-                            AppDestination.PROGRAMS -> Icons.Outlined.FitnessCenter
-                            AppDestination.WISHLIST -> Icons.Outlined.FavoriteBorder
-                            AppDestination.SHOP -> Icons.Outlined.Storefront
-                        }
-                        NavigationDrawerItem(
-                            label = { Text(dest.label, fontWeight = FontWeight.SemiBold) },
-                            selected = currentDestination == dest,
-                            onClick = {
-                                currentDestination = dest
-                                scope.launch { drawerState.close() }
-                            },
-                            icon = { Icon(icon, contentDescription = null) },
-                            colors = NavigationDrawerItemDefaults.colors(
-                                selectedContainerColor = FwwAccentSoft,
-                                selectedIconColor = FwwAccent,
-                                selectedTextColor = FwwAccent
-                            ),
-                            modifier = Modifier.testTag("menu_${dest.name.lowercase()}")
-                        )
-                    }
                 }
             }
         }

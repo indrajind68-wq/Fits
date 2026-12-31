@@ -261,129 +261,63 @@ fun ShopScreen(
             TrustFeaturesRow()
         }
 
-        // Shop Header + Category Tiles
+        // Shop Header + Sort Toolbar
         item {
-            Column(
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 24.dp, bottom = 12.dp)
+                    .padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "TRENDING FITNESS GEAR & ACTIVEWEAR",
+                        text = "FITNESS WORKS ACTIVEWEAR",
                         style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Black),
                         color = FwwText
                     )
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        text = "Engineered for heavy lifts, cardio sessions, and everyday athletic comfort",
+                        text = "Engineered for heavy lifts, cardio sessions, and everyday comfort",
                         style = MaterialTheme.typography.bodyMedium,
                         color = FwwMuted
                     )
                 }
 
-                Spacer(Modifier.height(16.dp))
+                Spacer(Modifier.width(8.dp))
 
-                LazyRow(
-                    contentPadding = PaddingValues(horizontal = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    items(StoreCategory.entries) { category ->
-                        CategoryTileCard(
-                            category = category,
-                            selected = uiState.selectedCategory == category,
-                            onClick = { onSelectCategory(category) }
+                Box {
+                    OutlinedButton(
+                        onClick = { sortMenuExpanded = true },
+                        shape = RoundedCornerShape(8.dp),
+                        border = BorderStroke(1.dp, FwwBorder),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            containerColor = Color.White,
+                            contentColor = FwwText
+                        ),
+                        modifier = Modifier
+                            .height(48.dp)
+                            .testTag("sort_dropdown_button"),
+                        contentPadding = PaddingValues(horizontal = 12.dp)
+                    ) {
+                        Text(
+                            text = uiState.sortOption.label,
+                            style = MaterialTheme.typography.labelMedium,
+                            maxLines = 1
                         )
                     }
-                }
-            }
-        }
-
-        // Filter Pills & Sort Toolbar
-        item {
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                shape = RoundedCornerShape(12.dp),
-                color = FwwSurface,
-                border = BorderStroke(1.dp, FwwBorder)
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .weight(1f)
-                            .horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    DropdownMenu(
+                        expanded = sortMenuExpanded,
+                        onDismissRequest = { sortMenuExpanded = false }
                     ) {
-                        StoreCategory.entries.forEach { cat ->
-                            val selected = uiState.selectedCategory == cat
-                            FilterChip(
-                                selected = selected,
-                                onClick = { onSelectCategory(cat) },
-                                label = {
-                                    Text(
-                                        text = if (cat == StoreCategory.ALL) "All" else cat.label,
-                                        style = MaterialTheme.typography.labelMedium
-                                    )
-                                },
-                                colors = FilterChipDefaults.filterChipColors(
-                                    selectedContainerColor = FwwDark,
-                                    selectedLabelColor = Color.White,
-                                    containerColor = Color.White,
-                                    labelColor = FwwText
-                                ),
-                                border = FilterChipDefaults.filterChipBorder(
-                                    enabled = true,
-                                    selected = selected,
-                                    borderColor = FwwBorder,
-                                    selectedBorderColor = FwwDark
-                                )
+                        StoreSortOption.entries.forEach { option ->
+                            DropdownMenuItem(
+                                text = { Text(option.label) },
+                                onClick = {
+                                    onSelectSort(option)
+                                    sortMenuExpanded = false
+                                }
                             )
-                        }
-                    }
-
-                    Spacer(Modifier.width(8.dp))
-
-                    Box {
-                        OutlinedButton(
-                            onClick = { sortMenuExpanded = true },
-                            shape = RoundedCornerShape(8.dp),
-                            border = BorderStroke(1.dp, FwwBorder),
-                            colors = ButtonDefaults.outlinedButtonColors(
-                                containerColor = Color.White,
-                                contentColor = FwwText
-                            ),
-                            modifier = Modifier
-                                .height(48.dp)
-                                .testTag("sort_dropdown_button"),
-                            contentPadding = PaddingValues(horizontal = 12.dp)
-                        ) {
-                            Text(
-                                text = uiState.sortOption.label,
-                                style = MaterialTheme.typography.labelMedium,
-                                maxLines = 1
-                            )
-                        }
-                        DropdownMenu(
-                            expanded = sortMenuExpanded,
-                            onDismissRequest = { sortMenuExpanded = false }
-                        ) {
-                            StoreSortOption.entries.forEach { option ->
-                                DropdownMenuItem(
-                                    text = { Text(option.label) },
-                                    onClick = {
-                                        onSelectSort(option)
-                                        sortMenuExpanded = false
-                                    }
-                                )
-                            }
                         }
                     }
                 }
@@ -541,12 +475,7 @@ fun ShopScreen(
                         onSubscribeNewsletter("")
                     }
                 },
-                onOpenBmi = onOpenCalculatorTab,
-                onOpenPrograms = onOpenProgramsTab,
-                onCopyCoupon = {
-                    clipboard.setText(AnnotatedString("FW25"))
-                    onCopyCoupon()
-                }
+                onSelectMenu = onSelectMenuFilter
             )
         }
     }
@@ -1127,9 +1056,7 @@ private fun FooterSection(
     emailValue: String,
     onEmailChange: (String) -> Unit,
     onSubscribe: () -> Unit,
-    onOpenBmi: () -> Unit,
-    onOpenPrograms: () -> Unit,
-    onCopyCoupon: () -> Unit
+    onSelectMenu: (ProductDepartment, ProductSubCategory, StoreCategory?) -> Unit
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
@@ -1170,7 +1097,7 @@ private fun FooterSection(
             }
             Spacer(Modifier.height(6.dp))
             Text(
-                text = "Your all-in-one fitness ecosystem for performance activewear, home gym gear, lifting accessories, and science-backed training tools.",
+                text = "Performance activewear crafted for strength, discipline, and everyday training.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = FwwSlateMid
             )
@@ -1213,35 +1140,71 @@ private fun FooterSection(
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(16.dp)
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("TOOLS", style = MaterialTheme.typography.labelLarge, color = Color.White)
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("MENU", style = MaterialTheme.typography.labelLarge, color = Color.White)
                     Text(
-                        text = "BMI & Calorie Tool",
+                        text = "Home",
                         style = MaterialTheme.typography.bodySmall,
                         color = FwwSlateMid,
-                        modifier = Modifier.clickable(onClick = onOpenBmi).padding(vertical = 4.dp)
+                        modifier = Modifier
+                            .clickable { onSelectMenu(ProductDepartment.ALL, ProductSubCategory.ALL, StoreCategory.ALL) }
+                            .padding(vertical = 4.dp)
                     )
                     Text(
-                        text = "Free Workout Plans",
+                        text = "Products",
                         style = MaterialTheme.typography.bodySmall,
                         color = FwwSlateMid,
-                        modifier = Modifier.clickable(onClick = onOpenPrograms).padding(vertical = 4.dp)
-                    )
-                    Text(
-                        text = "Copy Coupon FW25",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = FwwAccentCoral,
-                        modifier = Modifier.clickable(onClick = onCopyCoupon).padding(vertical = 4.dp)
+                        modifier = Modifier
+                            .clickable { onSelectMenu(ProductDepartment.ALL, ProductSubCategory.ALL, StoreCategory.ALL) }
+                            .padding(vertical = 4.dp)
                     )
                 }
-                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("CONTACT US", style = MaterialTheme.typography.labelLarge, color = Color.White)
-                    Text(stringResource(R.string.support_email), style = MaterialTheme.typography.bodySmall, color = FwwSlateMid)
-                    Text(stringResource(R.string.support_phone), style = MaterialTheme.typography.bodySmall, color = FwwSlateMid)
-                    Text(stringResource(R.string.support_address), style = MaterialTheme.typography.bodySmall, color = FwwSlateMid)
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("MENS", style = MaterialTheme.typography.labelLarge, color = Color.White)
+                    listOf(
+                        ProductSubCategory.T_SHIRTS,
+                        ProductSubCategory.HOODIES,
+                        ProductSubCategory.SHORTS,
+                        ProductSubCategory.TRACK_PANT
+                    ).forEach { subCat ->
+                        Text(
+                            text = subCat.label,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = FwwSlateMid,
+                            modifier = Modifier
+                                .clickable { onSelectMenu(ProductDepartment.MENS, subCat, null) }
+                                .padding(vertical = 4.dp)
+                        )
+                    }
                 }
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("WOMEN", style = MaterialTheme.typography.labelLarge, color = Color.White)
+                    listOf(
+                        ProductSubCategory.WOMEN_SHORTS,
+                        ProductSubCategory.LEGGINGS,
+                        ProductSubCategory.CROP_TOP_TEES
+                    ).forEach { subCat ->
+                        Text(
+                            text = subCat.label,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = FwwSlateMid,
+                            modifier = Modifier
+                                .clickable { onSelectMenu(ProductDepartment.WOMEN, subCat, null) }
+                                .padding(vertical = 4.dp)
+                        )
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(16.dp))
+
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("CONTACT US", style = MaterialTheme.typography.labelLarge, color = Color.White)
+                Text(stringResource(R.string.support_email), style = MaterialTheme.typography.bodySmall, color = FwwSlateMid)
+                Text(stringResource(R.string.support_phone), style = MaterialTheme.typography.bodySmall, color = FwwSlateMid)
+                Text(stringResource(R.string.support_address), style = MaterialTheme.typography.bodySmall, color = FwwSlateMid)
             }
 
             Spacer(Modifier.height(20.dp))

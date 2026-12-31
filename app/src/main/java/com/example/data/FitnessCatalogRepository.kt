@@ -363,10 +363,7 @@ object FitnessCatalogRepository {
             variants = listOf("S", "M", "L", "XL", "XXL"),
             description = "380 GSM French-terry athletic gym hoodie with dropped shoulder pump-fit and warm-up stretch.",
             gallery = listOf(
-                ProductImageSource.Remote(
-                    "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80",
-                    "Mens Performance Hoodie"
-                )
+                asset("IMG-20261230-WA0011_965e149e.jpg", "Fitness Works Heavyweight Hoodie")
             )
         ),
         Product(
@@ -412,57 +409,6 @@ object FitnessCatalogRepository {
             )
         ),
         Product(
-            id = 103,
-            name = "Heavy-Duty Resistance Band Set (5 Levels)",
-            category = StoreCategory.EQUIPMENT,
-            price = 799,
-            mrp = 1999,
-            rating = 4.9,
-            badge = "SALE",
-            variants = listOf("Standard Set", "Pro + Anchors"),
-            description = "Natural latex resistance tubes up to 150 lbs tension with foam handles and door anchor.",
-            gallery = listOf(
-                ProductImageSource.Remote(
-                    "https://images.unsplash.com/photo-1598289431512-b97b0917affc?auto=format&fit=crop&w=700&q=80",
-                    "5-Level Latex Resistance Kit"
-                )
-            )
-        ),
-        Product(
-            id = 104,
-            name = "Pro Padded Leather Weightlifting Belt",
-            category = StoreCategory.ACCESSORIES,
-            price = 949,
-            mrp = 2299,
-            rating = 4.8,
-            badge = "PRO",
-            variants = listOf("M (28-32)", "L (33-36)", "XL (37-42)"),
-            description = "Contoured lumbar support belt with double-prong steel buckle for squats and deadlifts.",
-            gallery = listOf(
-                ProductImageSource.Remote(
-                    "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=80",
-                    "Contoured Lumbar Support"
-                )
-            )
-        ),
-        Product(
-            id = 105,
-            name = "Matte Black Insulated Steel Shaker (750ml)",
-            category = StoreCategory.NUTRITION,
-            price = 499,
-            mrp = 1199,
-            rating = 4.7,
-            badge = "NEW",
-            variants = listOf("750ml Black", "750ml Crimson"),
-            description = "Leak-proof stainless steel protein shaker with silent vortex mixer ball.",
-            gallery = listOf(
-                ProductImageSource.Remote(
-                    "https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=700&q=80",
-                    "Double-Wall Insulated Shaker"
-                )
-            )
-        ),
-        Product(
             id = 106,
             name = "FW Tapered Athletic Track Pants",
             category = StoreCategory.ACTIVEWEAR,
@@ -471,48 +417,11 @@ object FitnessCatalogRepository {
             price = 649,
             mrp = 1699,
             rating = 4.7,
-            badge = "SALE",
+            badge = "NEW",
             variants = listOf("M", "L", "XL"),
             description = "Breathable slim-taper joggers with zippered pockets for phone & keys.",
             gallery = listOf(
-                ProductImageSource.Remote(
-                    "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80",
-                    "Slim-Taper Athletic Joggers"
-                )
-            )
-        ),
-        Product(
-            id = 107,
-            name = "Hex Rubber Coated Dumbbells (Pair)",
-            category = StoreCategory.EQUIPMENT,
-            price = 1499,
-            mrp = 2999,
-            rating = 4.9,
-            badge = "HOT",
-            variants = listOf("5 kg Pair", "7.5 kg Pair", "10 kg Pair"),
-            description = "Anti-roll hex heads with knurled chrome grip handles for home strength workouts.",
-            gallery = listOf(
-                ProductImageSource.Remote(
-                    "https://images.unsplash.com/photo-1586401100295-7a8096fd231a?auto=format&fit=crop&w=700&q=80",
-                    "Anti-Roll Rubber Coated Hex Pair"
-                )
-            )
-        ),
-        Product(
-            id = 108,
-            name = "Cotton Heavy-Lift Wrist Wraps & Straps Combo",
-            category = StoreCategory.ACCESSORIES,
-            price = 399,
-            mrp = 999,
-            rating = 4.8,
-            badge = "VALUE",
-            variants = listOf("Free Size"),
-            description = "Extra-thick neoprene padded lifting straps and wrist support wraps for max pull days.",
-            gallery = listOf(
-                ProductImageSource.Remote(
-                    "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=700&q=80",
-                    "Neoprene Padded Lifting Straps"
-                )
+                asset("IMG-20261230-WA0011_965e149e.jpg", "Fitness Works Track Pants")
             )
         )
     )
@@ -565,7 +474,7 @@ object FitnessCatalogRepository {
     val reviews: List<AthleteReview> = listOf(
         AthleteReview(
             id = "r1",
-            quote = "\"The dual-layer 2-in-1 shorts and lifting straps are crazy good for the price. Phone stays locked in the inner pocket during sprints!\"",
+            quote = "\"The dual-layer 2-in-1 shorts are crazy good for the price. Phone stays locked in the inner pocket during sprints!\"",
             author = "Rohan Verma",
             city = "Delhi NCR"
         ),
@@ -577,7 +486,7 @@ object FitnessCatalogRepository {
         ),
         AthleteReview(
             id = "r3",
-            quote = "\"Loved the free BMI & protein calculator in the app! Bought the steel shaker and leather belt—solid build quality.\"",
+            quote = "\"The full-sleeve compression tee and performance tank fit like a dream—breathable fabric even during intense workouts.\"",
             author = "Kabir Patel",
             city = "Mumbai"
         )
